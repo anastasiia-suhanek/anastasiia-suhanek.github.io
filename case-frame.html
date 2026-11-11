@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<style>html.fx-develop::after,html.fx-dim::after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none}html.fx-develop::after{background:#fff;animation:fx-develop .9s cubic-bezier(.2,.7,.2,1) forwards}html.fx-dim::after{background:#0B0907;opacity:0;animation:fx-dim .45s ease-in forwards}@keyframes fx-develop{to{opacity:0}}@keyframes fx-dim{to{opacity:1}}</style>
+<script>(function(){var d=document.documentElement,m=matchMedia('(prefers-reduced-motion: reduce)').matches;try{if(sessionStorage.getItem('fx')==='develop'){sessionStorage.removeItem('fx');if(!m)d.classList.add('fx-develop')}}catch(e){}if(m)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.origin!==location.origin||!/\/hello\/(index\.html)?$/.test(a.pathname))return;e.preventDefault();d.classList.remove('fx-develop');d.classList.add('fx-dim');setTimeout(function(){location.href=a.href},450)});addEventListener('pageshow',function(){d.classList.remove('fx-dim')})})();</script>
+<link rel="canonical" href="https://anastasiia-suhanek.github.io/case-frame.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image-swiss.png", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-ru="Frame: из Figma в настоящий код — Анастасия Суханек">Frame – from Figma to real code – Anastasiia Sukhanek</title>
+<meta name="description" content="Case study: Frame, a tool that turns a Figma component into a design-system React component with a story and tests, then opens a pull request." data-ru="Кейс: Frame — инструмент, который превращает Figma-компонент в React-компонент из дизайн-системы со стори и тестами и открывает пул-реквест.">
+<meta name="author" content="Anastasiia Sukhanek">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Frame – from Figma to real code">
+<meta property="og:description" content="A tool that turns a Figma component into a design-system React component with a story and tests, then opens a pull request.">
+<meta property="og:image" content="https://anastasiia-suhanek.github.io/images/og/cover-frame.jpg?v=1">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Frame: from a Figma component to real code – 3 components, 81% of settings rebuilt, 27 tests passing">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="js/lang.js?v=3b05f971"></script>
+<script src="js/motion.js?v=feaea849"></script>
+<link rel="stylesheet" href="css/tokens.css?v=95974166">
+<link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
+<link rel="stylesheet" href="css/buttons.css?v=7ea5eaea">
+<link rel="stylesheet" href="css/base.css?v=3ed26907">
+<link rel="stylesheet" href="css/case.css?v=82423718">
+<link rel="stylesheet" href="css/site.css?v=b8223bf4">
+
+<style>
+img { max-width: 100%; display: block; }
+
+body {
+  font-family: var(--f-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-relaxed);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero h1 {
+  font-family: var(--f-display);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  margin-bottom: var(--space-5);
+  text-wrap: balance;
+}
+
+/* Pipeline: five steps, hairline connectors */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin-block: var(--space-7) var(--space-6);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.pipe-step {
+  padding: var(--space-5) var(--space-4);
+  border-left: 1px solid var(--border);
+  min-width: 0;
+}
+.pipe-step:first-child { border-left: 0; padding-left: 0; }
+.pipe-num {
+  display: block;
+  font-size: var(--ts-caption, 12px);
+  line-height: var(--lh-caption, 16px);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wide);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-2);
+}
+.pipe-step strong {
+  display: block;
+  font-size: var(--ts-body, 16px);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  margin-bottom: var(--space-1);
+}
+.pipe-step span.pipe-note {
+  display: block;
+  font-size: var(--ts-caption, 12px);
+  color: var(--text-mid);
+  line-height: var(--lh-caption, 16px);
+}
+
+/* Code sample: quiet surface, mono, scrolls on mobile */
+.code {
+  margin-block: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-alt);
+  overflow-x: auto;
+}
+.code pre {
+  margin: 0;
+  font-family: var(--f-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ts-caption, 12px);
+  line-height: var(--lh-caption, 16px);
+  color: var(--text-mid);
+  tab-size: 2;
+}
+.code .k { color: var(--accent); }
+.code .m { color: var(--text); }
+
+.commit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: baseline;
+  margin-top: var(--space-4);
+  font-size: var(--ts-body, 16px);
+  color: var(--text-mid);
+}
+.commit a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.commit a:hover { color: var(--accent); }
+
+html.swiss.g4 .section > :is(.pipeline, .case-figure) { grid-column: 1 / -1; }
+.case-figure { margin: var(--space-7) 0 0; }
+.case-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-2xl);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.case-figure figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--ts-caption, 12px);
+  color: var(--text-dim);
+  line-height: var(--lh-caption, 16px);
+}
+
+@media (max-width: 900px) {
+  .pipeline { grid-template-columns: 1fr; }
+  .pipe-step { border-left: 0; border-top: 1px solid var(--border); padding-inline: 0; }
+  .pipe-step:first-child { border-top: 0; }
+}
+</style>
+<link rel="stylesheet" href="css/glass.css?v=4812ed06">
+<link rel="stylesheet" href="css/swiss.css?v=cea25611">
+<link rel="stylesheet" href="css/grid.css?v=02c6a87c">
+<link rel="stylesheet" href="css/motion.css?v=187d3120">
+
+<!-- NAV -->
+<nav class="nav" id="main-nav"></nav>
+<script src="js/nav.js?v=5e2fdde5"></script>
+<main>
+
+<!-- HERO -->
+<div class="container">
+  <section class="hero">
+    <p class="hero-eyebrow"><span lang="en" class="t-en">Frame · Personal project · 2026</span><span lang="ru" class="t-ru">Frame · личный проект · 2026</span></p>
+    <h1>
+      <span lang="en" class="t-en">Frame: from a Figma component to real code</span>
+      <span lang="ru" class="t-ru">Frame: из компонента Figma в настоящий код</span>
+    </h1>
+    <p lang="en" class="hero-desc t-en">Tools that turn Figma into code usually stop at a rough draft: plain blocks instead of our components, colours typed by hand, no tests. I built Frame to finish the job. It reads a component from Figma, builds it from our design system, adds a story and a test, runs the checks and opens a pull request. Every number on this page comes from the tool running on a real design system</p>
+    <p lang="ru" class="hero-desc t-ru">Инструменты, которые превращают Figma в код, обычно останавливаются на черновике: простые блоки вместо наших компонентов, цвета вручную, без тестов. Я сделала Frame, чтобы доделывать работу. Он читает компонент из Figma, собирает его из нашей дизайн-системы, добавляет стори и тест, прогоняет проверки и открывает пул-реквест. Все цифры на странице — из прогона на реальной дизайн-системе</p>
+    <dl class="case-facts">
+      <div><dt><span lang="en" class="t-en">My role</span><span lang="ru" class="t-ru">Моя роль</span></dt><dd><span lang="en" class="t-en">Product designer and builder: what the tool does, the rules that turn Figma settings into our components, how it asks before changing anything, the copy and the checks</span><span lang="ru" class="t-ru">Продуктовый дизайнер и автор инструмента: что делает инструмент, правила перевода настроек Figma в наши компоненты, как он спрашивает перед изменениями, тексты и проверки</span></dd></div>
+      <div><dt><span lang="en" class="t-en">Team</span><span lang="ru" class="t-ru">Команда</span></dt><dd><span lang="en" class="t-en">Solo, with Claude as an assistant</span><span lang="ru" class="t-ru">Соло, Claude как ассистент</span></dd></div>
+      <div><dt><span lang="en" class="t-en">Timeline</span><span lang="ru" class="t-ru">Сроки</span></dt><dd><span lang="en" class="t-en">November 2026, two weeks</span><span lang="ru" class="t-ru">ноябрь 2026, две недели</span></dd></div>
+      <div><dt><span lang="en" class="t-en">Platforms</span><span lang="ru" class="t-ru">Платформы</span></dt><dd><span lang="en" class="t-en">Figma API, React, Storybook, a command-line tool and a plugin for AI assistants</span><span lang="ru" class="t-ru">Figma API, React, Storybook, инструмент командной строки и плагин для AI-ассистентов</span></dd></div>
+    </dl>
+  </section>
+</div>
+
+<!-- OUTCOME STRIP -->
+<div class="outcome-strip">
+  <div class="container">
+    <div class="outcome-item">
+      <div class="outcome-num">3</div>
+      <div class="outcome-label"><span lang="en" class="t-en">components built from Figma, 18 variants in total</span><span lang="ru" class="t-ru">компонента собрано из Figma, 18 вариантов всего</span></div>
+    </div>
+    <div class="outcome-item">
+      <div class="outcome-num">81%</div>
+      <div class="outcome-label"><span lang="en" class="t-en">on average, how much of each component's settings the tool can rebuild</span><span lang="ru" class="t-ru">в среднем столько настроек каждого компонента инструмент воспроизводит</span></div>
+    </div>
+    <div class="outcome-item">
+      <div class="outcome-num">27</div>
+      <div class="outcome-label"><span lang="en" class="t-en">checks pass: tests, types and lint</span><span lang="ru" class="t-ru">проверки проходят: тесты, типы и линт</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTEXT -->
+<div class="container">
+  <section class="section">
+    <p lang="en" class="section-label t-en">Context</p>
+    <p lang="ru" class="section-label t-ru">Контекст</p>
+    <h2>
+      <span lang="en" class="t-en">The same component lives in two places</span>
+      <span lang="ru" class="t-ru">Один компонент живёт в двух местах</span>
+    </h2>
+    <p lang="en" class="t-en">A design system works only when Figma and code match. Every new component has to be built twice: once in Figma with variants and settings, once in React with the same settings, a story, tests and review. The second half is where design time disappears</p>
+    <p lang="ru" class="t-ru">Дизайн-система работает, только когда Figma и код совпадают. Каждый новый компонент приходится делать дважды: в Figma — с вариантами и настройками, в React — с теми же настройками, стори, тестами и ревью. На второй половине и уходит дизайнерское время</p>
+  </section>
+</div>
+
+<!-- PROBLEM -->
+<div class="container">
+  <section class="section">
+    <p lang="en" class="section-label t-en">Problem</p>
+    <p lang="ru" class="section-label t-ru">Проблема</p>
+    <h2>
+      <span lang="en" class="t-en">The hard part starts after the export</span>
+      <span lang="ru" class="t-ru">Самое сложное начинается после экспорта</span>
+    </h2>
+    <p lang="en" class="t-en">Figma MCP, Anima, Locofy and similar tools are good at turning a frame into code. But someone still has to replace plain blocks with design-system components, swap hex colours for tokens, add variants, a story and tests. The expensive part is not the first draft – it is everything before a pull request can be merged</p>
+    <p lang="ru" class="t-ru">Figma MCP, Anima, Locofy и похожие инструменты хорошо превращают фрейм в код. Но потом всё равно нужно заменить простые блоки на компоненты дизайн-системы, hex-цвета — на токены, добавить варианты, стори и тесты. Дорогая часть — не первый черновик, а всё, что нужно сделать до мержа пул-реквеста</p>
+    <p lang="en" class="t-en">The other problem is proof. AI tools are sold with demos, not numbers: how much of a component the tool actually rebuilt, what checks pass, how much is left to fix</p>
+    <p lang="ru" class="t-ru">Вторая проблема — доказательства. AI-инструменты продают демо, а не цифрами: сколько компонента реально собрано, какие проверки проходят и сколько осталось чинить</p>
+  </section>
+</div>
+
+<!-- APPROACH -->
+<div class="container">
+  <section class="section">
+    <p lang="en" class="section-label t-en">Approach</p>
+    <p lang="ru" class="section-label t-ru">Подход</p>
+    <h2>
+      <span lang="en" class="t-en">Figma settings become our components</span>
+      <span lang="ru" class="t-ru">Настройки Figma становятся нашими компонентами</span>
+    </h2>
+    <p lang="en" class="t-en">Frame reads a component from Figma, turns its settings and variants into a short description and matches them to the real components in our design system. The result is not a pile of divs: it is a component built from design-system parts, a story for each Figma variant and a small test for the behaviour</p>
+    <p lang="ru" class="t-ru">Frame читает компонент из Figma, превращает его настройки и варианты в короткое описание и сопоставляет их с реальными компонентами нашей дизайн-системы. На выходе не набор div'ов: компонент, собранный из частей дизайн-системы, стори на каждый вариант Figma и небольшой тест на поведение</p>
+
+    <div class="pipeline">
+      <div class="pipe-step"><span class="pipe-num">01</span><strong>Figma</strong><span lang="en" class="pipe-note t-en">Settings, variants, defaults</span><span lang="ru" class="pipe-note t-ru">Настройки, варианты, дефолты</span></div>
+      <div class="pipe-step"><span class="pipe-num">02</span><strong>Rules</strong><span lang="en" class="pipe-note t-en">Figma settings → our components</span><span lang="ru" class="pipe-note t-ru">Настройки Figma → наши компоненты</span></div>
+      <div class="pipe-step"><span class="pipe-num">03</span><strong>Code</strong><span lang="en" class="pipe-note t-en">React component, story, test</span><span lang="ru" class="pipe-note t-ru">React-компонент, стори, тест</span></div>
+      <div class="pipe-step"><span class="pipe-num">04</span><strong>Checks</strong><span lang="en" class="pipe-note t-en">Types, lint, colours, tests</span><span lang="ru" class="pipe-note t-ru">Типы, линт, цвета, тесты</span></div>
+      <div class="pipe-step"><span class="pipe-num">05</span><strong>PR</strong><span lang="en" class="pipe-note t-en">Preview, approval, branch, review</span><span lang="ru" class="pipe-note t-ru">Превью, подтверждение, ветка, ревью</span></div>
+    </div>
+
+    <p lang="en" class="t-en">The rules are written by hand on purpose. A Figma variant becomes a design-system variant, a yes/no setting becomes a flag, a swapped icon becomes an icon name. That makes the result predictable and testable while the tool supports only a few components</p>
+    <p lang="ru" class="t-ru">Правила написаны вручную намеренно. Вариант Figma становится вариантом дизайн-системы, настройка «да/нет» — флагом, заменяемая иконка — именем иконки. Так результат предсказуем и проверяем, пока инструмент поддерживает немного компонентов</p>
+
+    <div class="code">
+      <pre><span class="k">"Type"</span>:  { <span class="k">"via"</span>: "variant", <span class="k">"target"</span>: "variant",
+           <span class="k">"map"</span>: { Primary: "primary", Secondary: "secondary",
+                    Ghost: "ghost" } },
+<span class="k">"State"</span>: { <span class="k">"via"</span>: "state",
+           <span class="k">"map"</span>: { Default: null, Pressed: "pressed",
+                    Disabled: "disabled", Loading: "loading" } }</pre>
+    </div>
+  </section>
+</div>
+
+<!-- DECISIONS -->
+<div class="container">
+  <section class="section">
+    <p lang="en" class="section-label t-en">Key decisions</p>
+    <p lang="ru" class="section-label t-ru">Ключевые решения</p>
+    <h2>
+      <span lang="en" class="t-en">Four decisions that shaped the tool</span>
+      <span lang="ru" class="t-ru">Четыре решения, которые задали инструмент</span>
+    </h2>
+    <div class="decisions">
+      <div class="decision">
+        <span class="decision-num">01</span>
+        <div>
+          <h3 lang="en" class="t-en">Every component goes to a pull request</h3>
+          <h3 lang="ru" class="t-ru">Каждый компонент доходит до пул-реквеста</h3>
+          <p lang="en" class="t-en">A batch of half-working components is useless. Button, List item and Bottom sheet each go through the whole cycle: build, check, review, pull request. A narrow scope is what makes the result usable</p>
+          <p lang="ru" class="t-ru">Пачка наполовину рабочих компонентов бесполезна. Button, List item и Bottom sheet проходят весь цикл: сборка, проверки, ревью, пул-реквест. Узкий скоуп и делает результат пригодным</p>
+        </div>
+      </div>
+      <div class="decision">
+        <span class="decision-num">02</span>
+        <div>
+          <h3 lang="en" class="t-en">Colours and spacing come from the system</h3>
+          <h3 lang="ru" class="t-ru">Цвета и отступы берутся из системы</h3>
+          <p lang="en" class="t-en">The tool never guesses colours or spacing from a screenshot. It reads Figma settings and expresses them through our existing components and tokens, so the result cannot drift from the system</p>
+          <p lang="ru" class="t-ru">Инструмент не угадывает цвета и отступы по скриншоту. Он читает настройки Figma и выражает их через наши готовые компоненты и токены, поэтому результат не расходится с системой</p>
+        </div>
+      </div>
+      <div class="decision">
+        <span class="decision-num">03</span>
+        <div>
+          <h3 lang="en" class="t-en">The tool shows a diff before writing</h3>
+          <h3 lang="ru" class="t-ru">Инструмент показывает дифф перед записью</h3>
+          <p lang="en" class="t-en">Frame shows a diff, never writes on its own and creates a branch only after a clear yes. The same rule works in the AI-assistant plugin: the write step previews by default and never commits by itself</p>
+          <p lang="ru" class="t-ru">Frame показывает дифф, ничего не пишет сам и создаёт ветку только после явного «да». То же правило в плагине для AI-ассистентов: шаг записи по умолчанию только показывает превью и никогда не коммитит сам</p>
+        </div>
+      </div>
+      <div class="decision">
+        <span class="decision-num">04</span>
+        <div>
+          <h3 lang="en" class="t-en">Every run ends with a report</h3>
+          <h3 lang="ru" class="t-ru">Каждый прогон заканчивается отчётом</h3>
+          <p lang="en" class="t-en">A script rebuilds every component and scores it: how much of the settings it covers, whether types and lint pass, whether any colours or spacing were typed by hand, how many placeholders are left, whether the tests pass. A component is done only when the report is green</p>
+          <p lang="ru" class="t-ru">Скрипт заново собирает каждый компонент и считает: сколько настроек покрыто, проходят ли типы и линт, не заданы ли цвета и отступы вручную, сколько осталось заглушек, проходят ли тесты. Компонент готов, только когда отчёт зелёный</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- OUTPUT -->
+<div class="container">
+  <section class="section">
+    <p lang="en" class="section-label t-en">Output</p>
+    <p lang="ru" class="section-label t-ru">Что получается</p>
+    <h2>
+      <span lang="en" class="t-en">The generated components in Storybook</span>
+      <span lang="ru" class="t-ru">Сгенерированные компоненты в Storybook</span>
+    </h2>
+    <p lang="en" class="t-en">Everything below is rendered by Storybook from the generated code: 12 Button variants, four List item variants and two Bottom sheets. The sheets show real text. The generated default still has placeholders, because the title and subtitle sit inside Figma variants and are not read yet</p>
+    <p lang="ru" class="t-ru">Всё ниже отрендерено Storybook из сгенерированного кода: 12 вариантов Button, четыре варианта List item и два Bottom sheet. У листов настоящий текст. В сгенерированном дефолте пока заглушки: заголовок и подзаголовок зашиты в варианты Figma и ещё не читаются</p>
+    <figure class="case-figure">
+      <img style="aspect-ratio: auto 1076 / 1400;" src="images/frame/gallery.png" alt="Generated design-system components: 12 Button variants, 4 List item variants and 2 Bottom sheets" data-alt-ru="Сгенерированные компоненты дизайн-системы: 12 вариантов Button, 4 варианта List item и 2 Bottom sheet" loading="lazy">
+      <figcaption>
+        <span lang="en" class="t-en">The generated components in Storybook. Each Figma variant became a story; a small test checks the behaviour, and the story shows it renders</span>
+        <span lang="ru" class="t-ru">Сгенерированные компоненты в Storybook. Каждый вариант Figma стал стори: небольшой тест проверяет поведение, стори показывает, что всё рендерится</span>
+      </figcaption>
+    </figure>
+  </section>
+</div>
+
+<!-- RESULTS -->
+<div class="container">
+  <section class="section">
+    <p lang="en" class="section-label t-en">Results</p>
+    <p lang="ru" class="section-label t-ru">Результаты</p>
+    <h2>
+      <span lang="en" class="t-en">Three components, 27 tests, one pull request</span>
+      <span lang="ru" class="t-ru">Три компонента, 27 тестов, один пул-реквест</span>
+    </h2>
+
+    <div class="ledger">
+      <div class="ledger-row header">
+        <span><span lang="en" class="t-en">Component</span><span lang="ru" class="t-ru">Компонент</span></span>
+        <span><span lang="en" class="t-en">Variants</span><span lang="ru" class="t-ru">Варианты</span></span>
+        <span><span lang="en" class="t-en">What the tool can rebuild</span><span lang="ru" class="t-ru">Что инструмент воспроизводит</span></span>
+      </div>
+      <div class="ledger-row">
+        <span>Button</span><span>12</span><span>86%</span>
+      </div>
+      <div class="ledger-row">
+        <span>List item</span><span>4</span><span>100%</span>
+      </div>
+      <div class="ledger-row">
+        <span>Bottom sheet</span><span>2</span><span>57%</span>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-tile">
+        <div class="metric-num">0</div>
+        <div lang="en" class="metric-label t-en">colours or spacing typed by hand in the generated code</div>
+        <div lang="ru" class="metric-label t-ru">цветов и отступов, заданных вручную в сгенерированном коде</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-num">27</div>
+        <div lang="en" class="metric-label t-en">stories and small tests pass, together with types and lint</div>
+        <div lang="ru" class="metric-label t-ru">стори и небольших тестов проходят вместе с проверкой типов и линтом</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-num">+164</div>
+        <div lang="en" class="metric-label t-en">lines in six files, from Figma to a pull request</div>
+        <div lang="ru" class="metric-label t-ru">строк в шести файлах — от Figma до пул-реквеста</div>
+      </div>
+    </div>
+
+    <div class="commit">
+      <span lang="en" class="t-en">Open pull request in the design-system repo:</span><span lang="ru" class="t-ru">Открытый пул-реквест в репозитории дизайн-системы:</span>
+      <a href="https://github.com/anastasiia-suhanek/design-system/pull/1">design-system#1</a>
+    </div>
+
+    <div class="tradeoff">
+      <div class="tradeoff-label"><span lang="en" class="t-en">Limits</span><span lang="ru" class="t-ru">Ограничения</span></div>
+      <p lang="en" class="t-en">Frame does not use a model yet. The rules are written by hand and cover three of the eight components, so scaling is manual and the cost per component is close to zero. Bottom sheet is at 57%: its title and subtitle sit inside Figma variants and are not read yet. There is no comparison with Figma MCP yet – that is the next measurement</p>
+      <p lang="ru" class="t-ru">Frame пока не использует модель. Правила написаны вручную и покрывают три компонента из восьми, поэтому масштабирование ручное, а стоимость компонента близка к нулю. У Bottom sheet 57%: заголовок и подзаголовок зашиты в варианты Figma и ещё не читаются. Сравнения с Figma MCP пока нет — это следующее измерение</p>
+    </div>
+  </section>
+</div>
+
+<!-- REFLECTION -->
+<div class="container">
+  <section class="section">
+    <p lang="en" class="section-label t-en">Reflection</p>
+    <p lang="ru" class="section-label t-ru">Рефлексия</p>
+    <h2>
+      <span lang="en" class="t-en">Checks made the result mergeable</span>
+      <span lang="ru" class="t-ru">Проверки сделали результат готовым к мержу</span>
+    </h2>
+    <p lang="en" class="t-en">Making the code was the easy part. What made the result trustworthy was everything around it: clear rules, a story for each variant, a test that fails when behaviour changes, and a report that says what is missing. For a design-to-code tool the product is not a prettier draft – it is confidence that the result can be merged</p>
+    <p lang="ru" class="t-ru">Сделать код оказалось простой частью. Доверие к результату дало всё вокруг него: понятные правила, стори на каждый вариант, тест, который падает при изменении поведения, и отчёт о том, чего не хватает. Для design-to-code продукт — не более красивый черновик, а уверенность, что результат можно смержить</p>
+    <p lang="en" class="t-en">Next: grow the set to 20–30 real components, compare the tool with Figma MCP, and only then add a model for components that rules cannot handle</p>
+    <p lang="ru" class="t-ru">Дальше: расширить набор до 20–30 реальных компонентов, сравнить инструмент с Figma MCP и только потом добавить модель для компонентов, которые правилами не описать</p>
+  </section>
+</div>
+
+<!-- NEXT -->
+<div class="container">
+  <section class="next-case">
+    <p lang="en" class="next-label t-en">Next case</p>
+    <p lang="ru" class="next-label t-ru">Следующий кейс</p>
+    <a href="case-profee-verification.html" class="next-link">
+      <span lang="en" class="t-en">KYC verification: from email to app&nbsp;<span class="next-arrow" aria-hidden="true">→</span></span><span lang="ru" class="t-ru">KYC-верификация: из письма в приложение&nbsp;<span class="next-arrow" aria-hidden="true">→</span></span>
+    </a>
+  </section>
+</div>
+
+</main>
+<script src="js/case.js?v=3589a31a"></script>
+<script src="js/scroll-reveal.js?v=b709bbaf" defer></script>
+<script src="js/count.js?v=bba18f48" data-goatcounter="https://anastasiia.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' defer></script>
+<script src="js/track.js?v=b0e0d87b" defer></script>

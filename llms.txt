@@ -22,6 +22,7 @@ Pronunciation: Su-KHA-nek, stress on the «a» (Суха́нек)
 - [Profee Cards](https://anastasiia-suhanek.github.io/case-profee-cards.html): Cards area rebuilt on iOS and Android, ×2 active senders open the Cards tab
 - [Top up in the transfer](https://anastasiia-suhanek.github.io/case-profee-topup.html): a Top up button right in the payment step, ×3.3 more senders top up on Android
 - [Gamification at Sber](https://anastasiia-suhanek.github.io/case-sber-spasibo.html): games and tasks in the SberSpasibo loyalty programme, up to ×3 bonus redemption
+- [Frame](https://anastasiia-suhanek.github.io/case-frame.html): from a Figma component to a design-system React component with a story and tests, then a pull request; 81% of the settings rebuilt on average, 27 tests passing
 
 ## Other views
 

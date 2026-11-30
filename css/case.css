@@ -739,3 +739,33 @@ html.has-lightbox { overflow: hidden; }
   .to-top { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; font-size: 18px; letter-spacing: 0; }
   .to-top-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* Three-line brief at the top of a case: problem → what I did → what changed */
+.case-brief {
+  margin: var(--space-7) 0 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: var(--space-4);
+}
+.case-brief > div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--space-5);
+  align-items: baseline;
+}
+.case-brief dt {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.case-brief dd {
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  color: var(--text);
+}
+@media (max-width: 640px) {
+  .case-brief > div { grid-template-columns: 1fr; gap: var(--space-1); }
+}

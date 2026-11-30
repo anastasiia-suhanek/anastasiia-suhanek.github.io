@@ -6,11 +6,11 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image-swiss.png", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-ru="KYC-верификация: из письма в приложение — Анастасия Суханек">KYC verification: from email to app – Anastasiia Sukhanek</title>
-<meta name="description" content="Case study: 10 KYC verification entry points in the Profee app and web, rebuilt as one design system component. Verification questions to support per new user fell by 54%, and more new users got verified on each platform once the card arrived" data-ru="Кейс: 10 сценариев верификации в Profee собраны в один понятный компонент. Вопросов о верификации в поддержку стало вдвое меньше, а там, где появилась карточка, новички чаще проходят проверку">
+<meta name="description" content="Case study: 10 KYC verification entry points in the Profee app and web, rebuilt as one design system component. Verification tickets per new user fell by 54%" data-ru="Кейс: 10 точек входа в верификацию Profee собраны в один компонент. Обращений о верификации на 1 000 новичков стало на 54% меньше">
 <meta name="author" content="Anastasiia Sukhanek">
 <meta property="og:type" content="article">
 <meta property="og:title" content="KYC verification: from email to app – Anastasiia Sukhanek">
-<meta property="og:description" content="Case study: 10 KYC verification entry points in the Profee app and web, rebuilt as one design system component. Verification questions to support per new user fell by 54%, and more new users got verified on each platform once the card arrived">
+<meta property="og:description" content="Case study: 10 KYC verification entry points in the Profee app and web, rebuilt as one design system component. Verification tickets per new user fell by 54%">
 <meta property="og:image" content="https://anastasiia-suhanek.github.io/images/og/cover-profee-verification.jpg?v=3">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
 <link rel="stylesheet" href="css/buttons.css?v=7ea5eaea">
 <link rel="stylesheet" href="css/base.css?v=3ed26907">
-<link rel="stylesheet" href="css/case.css?v=82423718">
+<link rel="stylesheet" href="css/case.css?v=66a26158">
 <link rel="stylesheet" href="css/site.css?v=b8223bf4">
 
 <style>
@@ -288,7 +288,7 @@ body {
 <link rel="stylesheet" href="css/theme-profee.css?v=575b22b4">
 <link rel="stylesheet" href="css/kyc-map.css?v=02f211b2">
 <link rel="stylesheet" href="css/swiss.css?v=cea25611">
-<link rel="stylesheet" href="css/grid.css?v=02c6a87c">
+<link rel="stylesheet" href="css/grid.css?v=097db4b5">
 <link rel="stylesheet" href="css/motion.css?v=187d3120">
 
 <!-- NAV -->
@@ -304,8 +304,13 @@ body {
       <span lang="en" class="t-en">KYC verification: from email to app</span>
       <span lang="ru" class="t-ru">KYC‑верификация: из письма в приложение</span>
     </h1>
-    <p lang="en" class="hero-desc t-en">You can’t send money without KYC. But when people hit verification with no explanation, they leave or write to support. I mapped every place we ask for verification and redesigned how each one starts. Verification questions to support halved</p>
-    <p lang="ru" class="hero-desc t-ru">Без KYC-верификации переводить деньги нельзя. Но когда человек упирается в неё без внятного объяснения, он уходит или пишет в поддержку. Я собрала все сценарии, где просят пройти верификацию, и переделала точку входа в каждом. Вопросов о верификации в поддержку стало вдвое меньше</p>
+    <p lang="en" class="hero-desc t-en">You can’t send money without KYC. But when people hit verification with no explanation, they leave or write to support.</p>
+    <p lang="ru" class="hero-desc t-ru">Без KYC-верификации переводить деньги нельзя. Но когда человек упирается в неё без внятного объяснения, он уходит или пишет в поддержку.</p>
+    <dl class="case-brief">
+      <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">Verification lived in ten places, each explained differently. People dropped out or wrote to support.</span><span lang="ru" class="t-ru">Верификация жила в десяти местах, и в каждом её объясняли по-своему. Люди бросали её или писали в поддержку.</span></dd></div>
+      <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">One entry point in three forms — a card, a bottom sheet, a status banner — built into the design system and rolled out platform by platform.</span><span lang="ru" class="t-ru">Одна точка входа в трёх формах — карточка, шторка, баннер статуса — заведена в дизайн-систему и раскатана по платформам поэтапно.</span></dd></div>
+      <div><dt><span lang="en" class="t-en">What changed</span><span lang="ru" class="t-ru">Что изменилось</span></dt><dd><span lang="en" class="t-en">59% of card viewers click the main button. Verification tickets per 1,000 new users fell by 54%.</span><span lang="ru" class="t-ru">59% тех, кто видит карточку, нажимают главную кнопку. Обращений о верификации на 1 000 новичков стало на 54% меньше.</span></dd></div>
+    </dl>
     <dl class="case-facts">
       <div><dt><span lang="en" class="t-en">My role</span><span lang="ru" class="t-ru">Моя роль</span></dt><dd><span lang="en" class="t-en">The only designer on the project, working under the head of design. I dug out every scenario together with the UX writer and the KYC team and built a huge Figma map from them that we still keep up to date. I came up with one component in three forms, built it into our new design system and designed every iOS, Android and web screen. Worked closely with developers on what to show and when. Reviewed the front end and went through the metrics after launch</span><span lang="ru" class="t-ru">Единственный дизайнер на проекте, работала под руководством хеда дизайна. Сценарии раскапывала вместе с UX-редактором и командой KYC и собрала из них огромную карту в Figma — мы до сих пор её обновляем. Придумала один компонент в трёх формах, завела его в новую дизайн-систему и спроектировала все экраны iOS, Android и веба. Плотно работала с разработкой над тем, что и когда показывать. Делала ревью фронта и разбирала метрики после запуска</span></dd></div>
       <div><dt><span lang="en" class="t-en">Team</span><span lang="ru" class="t-ru">Команда</span></dt><dd><span lang="en" class="t-en">Product manager, UX writer, KYC team, head of design (my manager) for guidance and review, iOS and Android developers, backend and QA</span><span lang="ru" class="t-ru">Продакт-менеджер, UX-редактор, команда KYC, хед дизайна (мой руководитель) — поддержка и ревью, iOS- и Android-разработчики, бэкенд и QA</span></dd></div>
@@ -789,8 +794,8 @@ body {
     <p lang="en" class="section-label t-en">Results</p>
     <p lang="ru" class="section-label t-ru">Результаты</p>
     <h2>
-      <span lang="en" class="t-en">Verification questions to support halved</span>
-      <span lang="ru" class="t-ru">Вопросов о верификации в поддержку стало вдвое меньше</span>
+      <span lang="en" class="t-en">Verification questions to support: 52% fewer</span>
+      <span lang="ru" class="t-ru">Обращений о верификации в поддержку стало на 52% меньше</span>
     </h2>
     <p lang="en" class="t-en">Tickets tagged as verification, June–July 2025 against November–December 2025. There were 52% fewer of them, while new users grew by 5% – so per 1,000 new users:</p>
     <p lang="ru" class="t-ru">Обращения с тегами верификации за июнь–июль и ноябрь–декабрь 2025. Их стало на 52% меньше, а новичков пришло на 5% больше — поэтому на каждую тысячу новичков:</p>

@@ -1,12 +1,12 @@
 # Anastasiia Sukhanek (Анастасия Суханек)
 
-> Senior product designer in Prague, open to remote roles worldwide. 8 years in design: fintech, telecom, e-commerce. Designs the moments where people decide to keep going or give up – payments, verification, error states – and measures the result. Builds design systems in Figma and in code (tokens, React, Storybook). Czech permanent residence, no visa sponsorship needed. English B2, Russian native
+> Senior product designer in Prague, open to remote roles worldwide. 8 years in design: fintech, telecom, e-commerce. Takes tangled flows apart and turns them into one structure the team can ship: payments, verification, transfer statuses, design systems. Works inside a product team, where priorities are clear and the flow is hers to get right. Czech permanent residence, no visa sponsorship needed. English B2, Russian native
 
 Pronunciation: Su-KHA-nek, stress on the «a» (Суха́нек)
 
 ## Looking for
 
-- Senior Product Designer role in fintech, payments or any product with tricky flows, with a team that looks at the numbers
+- Senior Product Designer role in fintech or payments — I do my best work when priorities are clear: the structure and quality of the flow are mine
 - Remote worldwide or in Prague
 
 ## Experience
@@ -20,7 +20,7 @@ Pronunciation: Su-KHA-nek, stress on the «a» (Суха́нек)
 - [KYC verification: from email to app](https://anastasiia-suhanek.github.io/case-profee-verification.html): 10 verification entry points rebuilt as one design system component, −54% verification questions to support
 - [Transfer statuses](https://anastasiia-suhanek.github.io/case-profee-statuses.html): an Updates timeline for transfers, ~70% tap “Continue transfer” within a day
 - [Profee Cards](https://anastasiia-suhanek.github.io/case-profee-cards.html): Cards area rebuilt on iOS and Android, ×2 active senders open the Cards tab
-- [Top up in the transfer](https://anastasiia-suhanek.github.io/case-profee-topup.html): a Top up button right in the payment step, ×3.3 more senders top up on Android
+- [Top up in the transfer](https://anastasiia-suhanek.github.io/case-profee-topup.html): a Top up button right in the payment step, ×3.2 more senders top up on Android
 - [Gamification at Sber](https://anastasiia-suhanek.github.io/case-sber-spasibo.html): games and tasks in the SberSpasibo loyalty programme, up to ×3 bonus redemption
 - [Frame](https://anastasiia-suhanek.github.io/case-frame.html): from a Figma component to a design-system React component with a story and tests, then a pull request; 81% of the settings rebuilt on average, 27 tests passing
 

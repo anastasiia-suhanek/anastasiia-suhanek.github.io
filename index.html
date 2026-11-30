@@ -315,7 +315,7 @@ html.swiss .hero .rb { margin-top: 72px; border-top: 1px solid var(--text); }
 .rb-facets {
   width: 100%;
   max-width: var(--max-w);
-  margin: var(--space-6) auto 0;
+  margin: var(--space-12) auto 0;
   padding-inline: var(--gutter);
   box-sizing: border-box;
   display: flex;
@@ -324,8 +324,10 @@ html.swiss .hero .rb { margin-top: 72px; border-top: 1px solid var(--text); }
   font-size: var(--fs-sm);
   color: var(--text-dim);
 }
+.rb-facets > span { font-size: var(--fs-xs); letter-spacing: var(--ls-wide); text-transform: uppercase; color: var(--text-dim); }
 .rb-facets a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 .rb-facets a:hover { color: var(--accent); }
+@media (max-width: 640px) { .rb-facets > span { flex-basis: 100%; } }
 @media (prefers-reduced-motion: reduce) { .rb-bar { transition: none; } }
 @media (max-width: 900px) {
   /* Tablet and phone: the case first, then its result – bars across, the number with its label under them.

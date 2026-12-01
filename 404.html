@@ -7,6 +7,11 @@
 <title data-ru="Страница не найдена – Анастасия Суханек">Page not found – Anastasiia Sukhanek</title>
 <meta name="description" content="There is no page at this address." data-ru="По этому адресу ничего нет.">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page not found – Anastasiia Sukhanek">
+<meta property="og:description" content="There is no page at this address.">
+<meta property="og:image" content="https://anastasiia-suhanek.github.io/og-image-swiss.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -20,7 +25,7 @@
 <style>
   /* 404 in the site's own voice: a plain statement, one way back. Nothing to decode. */
   .nf {
-    min-height: calc(100svh - 72px);
+    min-height: calc(100svh - var(--nav-height));
     width: min(100% - 2 * var(--gutter), var(--max-w) - 2 * var(--gutter));
     margin-inline: auto;
     display: grid;
@@ -30,7 +35,7 @@
   .nf-kicker {
     font-size: var(--fs-xs);
     font-weight: var(--fw-semibold);
-    letter-spacing: 0.02em;
+    letter-spacing: var(--ls-normal);
     color: var(--accent);
   }
   .nf h1 {
@@ -53,7 +58,7 @@
   .nf-btn {
     display: inline-flex; align-items: center; gap: var(--space-2);
     padding: var(--space-3) var(--space-5);
-    border: 1px solid var(--border-strong); border-radius: 999px;
+    border: 1px solid var(--border-strong); border-radius: var(--r-pill);
     font-size: var(--fs-sm); text-decoration: none; color: var(--text);
     transition: border-color .2s, color .2s;
   }

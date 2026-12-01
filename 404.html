@@ -40,14 +40,15 @@
     text-transform: uppercase;
     color: var(--accent);
   }
+  /* Same type treatment as the case headings: tight leading, medium weight */
   .nf h1 {
     margin: var(--space-5) 0 var(--space-5);
     max-width: 18ch;
     font-family: var(--f-display);
-    font-size: var(--fs-h1);
-    font-weight: var(--fw-semibold);
-    line-height: var(--lh-tight);
-    letter-spacing: var(--ls-tight);
+    font-size: clamp(40px, 4.4vw, 64px);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-none);
+    letter-spacing: var(--ls-display);
     text-wrap: balance;
   }
   .nf p {

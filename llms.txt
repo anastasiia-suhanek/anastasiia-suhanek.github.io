@@ -26,7 +26,6 @@ Pronunciation: Su-KHA-nek, stress on the «a» (Суха́нек)
 
 ## Other views
 
-- [Showreel](https://anastasiia-suhanek.github.io/hello/): the whole path on one page
 - [Design systems](https://anastasiia-suhanek.github.io/systems/): two-layer tokens in Figma Variables, components whose properties match code
 - [Design engineer](https://anastasiia-suhanek.github.io/engineer/): tokens, React components, Storybook with accessibility tests, AI agents for UX copy (localisation ×4 faster)
 - [Design system in code](https://anastasiia-suhanek.github.io/design-system/): live Storybook

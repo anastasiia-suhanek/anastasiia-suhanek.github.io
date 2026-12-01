@@ -32,14 +32,16 @@
     align-content: center;
     padding-block: var(--space-20);
   }
-  .nf-kicker {
+  /* More specific than `.nf p`: the label must stay at the eyebrow size */
+  .nf .nf-kicker {
     font-size: var(--fs-xs);
     font-weight: var(--fw-semibold);
-    letter-spacing: var(--ls-normal);
+    letter-spacing: var(--ls-wider);
+    text-transform: uppercase;
     color: var(--accent);
   }
   .nf h1 {
-    margin: var(--space-5) 0 var(--space-4);
+    margin: var(--space-5) 0 var(--space-5);
     max-width: 18ch;
     font-family: var(--f-display);
     font-size: var(--fs-h1);

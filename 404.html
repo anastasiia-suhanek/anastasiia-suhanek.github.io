@@ -76,12 +76,19 @@
   /* The entrance follows the site's motion language: a short rise, then the copy */
   @keyframes nfRise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
   @keyframes nfFade { from { opacity: 0; } to { opacity: 1; } }
-  .nf-code { opacity: 0; animation: nfRise .7s cubic-bezier(.16, 1, .3, 1) .05s forwards; }
+  /* A slow drift of the portrait inside the digits — visible whenever you look, not just on arrival */
+  @keyframes nfDrift { from { background-position: 100% 36%; } to { background-position: 100% 48%; } }
+  .nf-code {
+    opacity: 0;
+    animation:
+      nfRise .9s cubic-bezier(.16, 1, .3, 1) .05s forwards,
+      nfDrift 11s ease-in-out 1s infinite alternate;
+  }
   .nf p { opacity: 0; animation: nfFade .5s ease .3s forwards; }
   .nf-actions { opacity: 0; animation: nfFade .5s ease .42s forwards; }
   .nf-btn { transition: border-color .2s, color .2s, background-color .2s; }
   @media (prefers-reduced-motion: reduce) {
-    .nf-code, .nf p, .nf-actions { animation: none; opacity: 1; }
+    .nf-code, .nf p, .nf-actions { animation: nfDrift 0s; opacity: 1; }
   }
 </style>
 <link rel="stylesheet" href="/css/glass.css">

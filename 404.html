@@ -78,7 +78,6 @@
   @keyframes nfFade { from { opacity: 0; } to { opacity: 1; } }
   .nf-code {
     opacity: 0;
-    font-variant-numeric: tabular-nums;
     animation: nfRise .55s ease .05s forwards;
   }
   .nf p { opacity: 0; animation: nfFade .5s ease .3s forwards; }
@@ -96,7 +95,7 @@
 <script src="/js/nav.js"></script>
 <main>
     <section class="nf">
-      <h1 class="nf-code" aria-label="404"><span id="nf-num">404</span></h1>
+      <h1 class="nf-code" aria-label="404">404</h1>
       <p>
         <span lang="en" class="t-en">It happens — the link is old or the page moved. The work is one click away.</span>
         <span lang="ru" class="t-ru">Так бывает: ссылка устарела или страница переехала. Работа — в одном клике.</span>
@@ -113,23 +112,6 @@
       </div>
     </section>
 </main>
-<script>
-/* The number counts up like the case figures on the home page: 000 → 404 in 1.1s, ease-out.
-   The real 404 stays in the markup for crawlers and for anyone with reduced motion. */
-(function () {
-  var el = document.getElementById('nf-num');
-  if (!el || !window.requestAnimationFrame) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var start = null, dur = 1100;
-  el.textContent = '000';
-  requestAnimationFrame(function step(now) {
-    if (start === null) start = now;
-    var t = Math.min(1, (now - start) / dur);
-    el.textContent = String(Math.round(404 * (1 - Math.pow(1 - t, 3)))).padStart(3, '0');
-    if (t < 1) requestAnimationFrame(step);
-  });
-})();
-</script>
 </html>
 <script src="js/count.js?v=bba18f48" data-goatcounter="https://anastasiia.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' defer></script>
 <script src="js/track.js?v=b0e0d87b" defer></script>

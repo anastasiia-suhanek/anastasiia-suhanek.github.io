@@ -32,24 +32,28 @@
     align-content: center;
     padding-block: var(--space-20);
   }
-  /* More specific than `.nf p`: the label must stay at the eyebrow size */
-  .nf .nf-kicker {
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-semibold);
-    letter-spacing: var(--ls-wider);
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  /* Same type treatment as the case headings: tight leading, medium weight */
-  .nf h1 {
-    margin: var(--space-5) 0 var(--space-5);
-    max-width: 18ch;
+  /* The number is the picture: the same portrait-through-letters recipe as the name on the home page */
+  .nf-code {
+    margin: var(--space-4) 0 var(--space-6);
     font-family: var(--f-display);
-    font-size: clamp(40px, 4.4vw, 64px);
-    font-weight: var(--fw-medium);
-    line-height: var(--lh-none);
-    letter-spacing: var(--ls-display);
-    text-wrap: balance;
+    font-size: clamp(120px, 24vw, 280px);
+    font-weight: 800;
+    line-height: 0.78;
+    letter-spacing: -0.06em;
+    color: var(--text);
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .nf-code {
+      background-image: url(/images/name-face.jpg);
+      background-image: image-set(url(/images/name-face.webp) type('image/webp'), url(/images/name-face.jpg) type('image/jpeg'));
+      background-size: 250% auto;
+      background-position: 100% 40%;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
   }
   .nf p {
     max-width: 44ch;
@@ -77,11 +81,7 @@
 <script src="/js/nav.js"></script>
 <main>
     <section class="nf">
-      <p class="nf-kicker">404</p>
-      <h1>
-        <span lang="en" class="t-en">There’s no page at this address</span>
-        <span lang="ru" class="t-ru">По этому адресу ничего нет</span>
-      </h1>
+      <h1 class="nf-code" aria-label="404">404</h1>
       <p>
         <span lang="en" class="t-en">It happens — the link is old or the page moved. The work is one click away.</span>
         <span lang="ru" class="t-ru">Так бывает: ссылка устарела или страница переехала. Работа — в одном клике.</span>

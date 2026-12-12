@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">4 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">1/4 info</a><span class="filter-pill ok" aria-disabled="true">21 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">3 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">7 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">4/7 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/7 without API description</a><span class="filter-pill ok" aria-disabled="true">48 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">3 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -823,6 +823,141 @@ type?: &#39;message&#39; | &#39;functional&#39; = &#39;message&#39;</code></pre>
   </div>
 </article>
 <article
+  id="frame-bottom-sheet"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="BottomSheet">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> BottomSheet</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-1-frame-bottom-sheet-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-frame-bottom-sheet-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/generated/BottomSheet.generated.stories.tsx">frame-bottom-sheet · ./src/generated/BottomSheet.generated.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-frame-bottom-sheet-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-frame-bottom-sheet-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { GeneratedBottomSheet as BottomSheet, GeneratedBottomSheetMatrix } from 'design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;BottomSheet
+    type=&quot;message&quot;
+    illustration=&quot;cat&quot;
+    closable
+    subtitle=&quot;TODO: subtitle&quot;
+    title=&quot;TODO: title&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Message</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypeMessage = () =&gt; &lt;BottomSheet
+    type=&quot;message&quot;
+    illustration=&quot;cat&quot;
+    closable
+    subtitle=&quot;TODO: subtitle&quot;
+    title=&quot;TODO: title&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Functional</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypeFunctional = () =&gt; &lt;BottomSheet
+    type=&quot;functional&quot;
+    illustration=&quot;cat&quot;
+    closable
+    subtitle=&quot;TODO: subtitle&quot;
+    title=&quot;TODO: title&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Matrix</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Matrix = () =&gt; &lt;GeneratedBottomSheetMatrix /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Contract</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Contract = () =&gt; &lt;BottomSheet
+    type=&quot;message&quot;
+    illustration=&quot;cat&quot;
+    closable
+    subtitle=&quot;TODO: subtitle&quot;
+    title=&quot;TODO: title&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-button"
   class="card 
   no-error
@@ -837,9 +972,9 @@ type?: &#39;message&#39; | &#39;functional&#39; = &#39;message&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Button</h2>
       <div class="badges">
-        <label for="c-1-components-button-props" class="badge ok as-toggle">7 prop types</label>
-        <label for="c-1-components-button-info" class="badge info as-toggle">1 info</label>
-        <label for="c-1-components-button-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-2-components-button-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-2-components-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-components-button-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -852,11 +987,11 @@ type?: &#39;message&#39; | &#39;functional&#39; = &#39;message&#39;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-1-components-button-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-1-components-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-2-components-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-components-button-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-1-components-button-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-2-components-button-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1021,6 +1156,221 @@ import { Fragment } from 'react';</code></pre>
   </div>
 </article>
 <article
+  id="frame-button"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="Button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Button</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-3-frame-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-frame-button-stories" class="badge ok as-toggle">15 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/generated/Button.generated.stories.tsx">frame-button · ./src/generated/Button.generated.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-frame-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-frame-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { GeneratedButton as Button, GeneratedButtonMatrix } from 'design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Button variant=&quot;primary&quot;&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Primary State Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypePrimaryStateDefault = () =&gt; &lt;Button variant=&quot;primary&quot;&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Primary State Pressed</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypePrimaryStatePressed = () =&gt; &lt;Button variant=&quot;primary&quot; pressed&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Primary State Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypePrimaryStateDisabled = () =&gt; &lt;Button variant=&quot;primary&quot; disabled&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Primary State Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypePrimaryStateLoading = () =&gt; &lt;Button variant=&quot;primary&quot; loading&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Secondary State Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypeSecondaryStateDefault = () =&gt; &lt;Button variant=&quot;secondary&quot;&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Secondary State Pressed</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypeSecondaryStatePressed = () =&gt; &lt;Button variant=&quot;secondary&quot; pressed&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Secondary State Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypeSecondaryStateDisabled = () =&gt; &lt;Button variant=&quot;secondary&quot; disabled&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Secondary State Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypeSecondaryStateLoading = () =&gt; &lt;Button variant=&quot;secondary&quot; loading&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Ghost State Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypeGhostStateDefault = () =&gt; &lt;Button variant=&quot;ghost&quot;&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Ghost State Pressed</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypeGhostStatePressed = () =&gt; &lt;Button variant=&quot;ghost&quot; pressed&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Ghost State Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypeGhostStateDisabled = () =&gt; &lt;Button variant=&quot;ghost&quot; disabled&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Type Ghost State Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TypeGhostStateLoading = () =&gt; &lt;Button variant=&quot;ghost&quot; loading&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Matrix</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Matrix = () =&gt; &lt;GeneratedButtonMatrix /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Contract</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Contract = () =&gt; &lt;Button variant=&quot;primary&quot;&gt;Action button&lt;/Button&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-full-screen-message"
   class="card 
   no-error
@@ -1035,9 +1385,9 @@ import { Fragment } from 'react';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FullscreenMessage</h2>
       <div class="badges">
-        <label for="c-2-components-full-screen-message-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-4-components-full-screen-message-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-2-components-full-screen-message-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-4-components-full-screen-message-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1052,10 +1402,10 @@ success, a blocking check, an empty state with an action</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-2-components-full-screen-message-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-4-components-full-screen-message-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-2-components-full-screen-message-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-4-components-full-screen-message-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1179,9 +1529,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ListItem</h2>
       <div class="badges">
-        <label for="c-3-components-list-item-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-5-components-list-item-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-3-components-list-item-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-5-components-list-item-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -1195,10 +1545,10 @@ title: string</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-3-components-list-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-5-components-list-item-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-3-components-list-item-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-5-components-list-item-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1358,6 +1708,189 @@ valueSubheading?: string</code></pre>
     follower
     alignment=&quot;top&quot;
     {...(globals.locale === &#39;ru&#39; ? parameters.ru : {})} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="frame-list-item"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="ListItem">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ListItem</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-6-frame-list-item-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-frame-list-item-stories" class="badge ok as-toggle">7 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/generated/ListItem.generated.stories.tsx">frame-list-item · ./src/generated/ListItem.generated.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-6-frame-list-item-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-frame-list-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { GeneratedListItemMatrix, GeneratedListItem as ListItem } from 'design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;ListItem
+    title=&quot;Header&quot;
+    subheading=&quot;Subheading&quot;
+    value=&quot;Text M&quot;
+    valueSubheading=&quot;Subheading&quot;
+    lead=&quot;flag&quot;
+    follower
+    density=&quot;normal&quot;
+    alignment=&quot;center&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Density Normal Alignment Center</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DensityNormalAlignmentCenter = () =&gt; &lt;ListItem
+    title=&quot;Header&quot;
+    subheading=&quot;Subheading&quot;
+    value=&quot;Text M&quot;
+    valueSubheading=&quot;Subheading&quot;
+    lead=&quot;flag&quot;
+    follower
+    density=&quot;normal&quot;
+    alignment=&quot;center&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Density Tight Alignment Center</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DensityTightAlignmentCenter = () =&gt; &lt;ListItem
+    title=&quot;Header&quot;
+    subheading=&quot;Subheading&quot;
+    value=&quot;Text M&quot;
+    valueSubheading=&quot;Subheading&quot;
+    lead=&quot;flag&quot;
+    follower
+    density=&quot;tight&quot;
+    alignment=&quot;center&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Density Normal Alignment Top</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DensityNormalAlignmentTop = () =&gt; &lt;ListItem
+    title=&quot;Header&quot;
+    subheading=&quot;Subheading&quot;
+    value=&quot;Text M&quot;
+    valueSubheading=&quot;Subheading&quot;
+    lead=&quot;flag&quot;
+    follower
+    density=&quot;normal&quot;
+    alignment=&quot;top&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Density Tight Alignment Top</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DensityTightAlignmentTop = () =&gt; &lt;ListItem
+    title=&quot;Header&quot;
+    subheading=&quot;Subheading&quot;
+    value=&quot;Text M&quot;
+    valueSubheading=&quot;Subheading&quot;
+    lead=&quot;flag&quot;
+    follower
+    density=&quot;tight&quot;
+    alignment=&quot;top&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Matrix</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Matrix = () =&gt; &lt;GeneratedListItemMatrix /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Contract</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Contract = () =&gt; &lt;ListItem
+    title=&quot;Header&quot;
+    subheading=&quot;Subheading&quot;
+    value=&quot;Text M&quot;
+    valueSubheading=&quot;Subheading&quot;
+    lead=&quot;flag&quot;
+    follower
+    density=&quot;normal&quot;
+    alignment=&quot;center&quot; /&gt;;</code></pre>
               
             </div>
         </div>

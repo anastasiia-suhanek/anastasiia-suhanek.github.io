@@ -88,16 +88,19 @@
   --lh-normal:  1.5;   /* UI, captions */
   --lh-relaxed: 1.75;  /* body copy */
 
-  /* font-weight — only weights loaded from Google Fonts */
+  /* font-weight — only weights the style's font loads (Manrope 300–600, Inter 300–700, Onest 400–800) */
   --fw-light:    300;   /* display caps */
   --fw-regular:  400;
   --fw-medium:   500;
   --fw-semibold: 600;
-  --fw-heavy:    800;   /* glowing display numbers only */
+  --fw-bold:     700;   /* Warm (Onest) titles */
+  --fw-heavy:    800;   /* glowing display numbers; Warm headings and numbers */
 
   /* letter-spacing */
+  --ls-tighter: -0.04em; /* Swiss display ≥ 64px: big numbers, about titles */
   --ls-display: -0.03em; /* hero name */
   --ls-tight:   -0.02em; /* serif headings */
+  --ls-lead:    -0.005em; /* Swiss lead 20px: case leads wrap on it, 0 leaves widows */
   --ls-normal:  0;
   --ls-wide:    0.06em;  /* small labels */
   --ls-wider:   0.1em;   /* uppercase labels, nav name */

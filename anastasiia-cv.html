@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <meta charset="UTF-8">
-<style>html.fx-develop::after,html.fx-dim::after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none}html.fx-develop::after{background:#fff;animation:fx-develop .9s cubic-bezier(.2,.7,.2,1) forwards}html.fx-dim::after{background:#0B0907;opacity:0;animation:fx-dim .45s ease-in forwards}@keyframes fx-develop{to{opacity:0}}@keyframes fx-dim{to{opacity:1}}</style>
-<script>(function(){var d=document.documentElement,m=matchMedia('(prefers-reduced-motion: reduce)').matches;try{if(sessionStorage.getItem('fx')==='develop'){sessionStorage.removeItem('fx');if(!m)d.classList.add('fx-develop')}}catch(e){}if(m)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.origin!==location.origin||!/\/hello\/(index\.html)?$/.test(a.pathname))return;e.preventDefault();d.classList.remove('fx-develop');d.classList.add('fx-dim');setTimeout(function(){location.href=a.href},450)});addEventListener('pageshow',function(){d.classList.remove('fx-dim')})})();</script>
 <link rel="canonical" href="https://anastasiia-suhanek.github.io/anastasiia-cv.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image-swiss.png", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-en="Anastasiia Sukhanek – CV">Anastasiia Sukhanek – CV</title>
 <meta name="description" content="CV of Anastasiia Sukhanek, Senior Product Designer (fintech, payments). Prague · Remote, worldwide. Profee, Beeline, SberSpasibo" data-ru="Резюме Анастасии Суханек — Senior продуктового дизайнера в финтехе и платежах. Прага · удалённо, из любой страны. Profee, Билайн, СберСпасибо">
@@ -11,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Anastasiia Sukhanek – CV">
 <meta property="og:description" content="CV of Anastasiia Sukhanek, Senior Product Designer (fintech, payments). Prague · Remote, worldwide. Profee, Beeline, SberSpasibo">
-<meta property="og:image" content="https://anastasiia-suhanek.github.io/og-image-swiss.png?v=2">
+<meta property="og:image" content="https://anastasiia-suhanek.github.io/og-image.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,6 +17,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/inter.css?v=25d99c35">
+<link rel="stylesheet" href="fonts/warm.css?v=dbc58f1b">
 <script>
 /* One CV, two languages: opens in the language the visitor chose on the site */
 (function () {
@@ -381,6 +380,22 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
 }
 @media screen and (max-width: 580px) { html.g4 .job-co { font-size: 24px !important; line-height: 32px !important; } }
 @media screen and (max-width: 480px) { html.g4 .print-bar .cv-back, html .print-bar .cv-back { font-size: 16px !important; line-height: 24px !important; } }
+/* ━━ Warm on screen (2026-12-12): the site's paper, ink, coral and Onest, so the CV reads as part of the site.
+   Print keeps the white Swiss sheet above: the PDF is a document for HR, not a page */
+@media screen {
+  :root {
+    --bg: #F8F0E3; --text: #1F1B16; --text-mid: #4A433B; --text-dim: #675E53; --rule: #E2D7C6; --accent: #BD3F28;
+    --f: 'Onest', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  html.g4 { --f: 'Onest', 'Helvetica Neue', Helvetica, Arial, sans-serif; --name-fit: 0.1070; }
+  html.g4[lang="ru"] { --name-fit: 0.1084; }   /* Onest 800 at -0.04em, measured like the Inter values */
+  html.g4 .name { letter-spacing: -0.04em; }
+  ::selection { background: #FFD66B; color: var(--text); }
+  .print-btn::after { color: inherit; }
+  .print-btn:hover { color: var(--accent); }
+}
+/* The download link as the site's outlined pill; on phones it stays a plain «PDF ↓», the bar has no room */
+@media screen and (min-width: 481px) { .print-btn { border: 2px solid var(--text); border-radius: 999px; padding: 8px 16px; } }
 </style>
 
 <div class="doc" data-lang="en" lang="en">
@@ -494,7 +509,7 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
       <!-- Profile -->
       <section>
         <p class="sec-label">Profile</p>
-        <p class="summary">Product designer, eight years — the last two in fintech, on money transfers at Profee: verification, cards, transfer statuses, top-ups. I like the part most people avoid: taking ten verification entry points apart and leaving one component. The PM holds the priorities; I hold the structure and whether it ships. Support tickets about verification fell by <span class="m">54%</span> per 1,000 new users.</p>
+        <p class="summary">Product designer, eight years – the last two in fintech, on money transfers at Profee: verification, cards, transfer statuses, top-ups. I like the part most people avoid: taking ten verification entry points apart and leaving one component. The PM holds the priorities; I hold the structure and whether it ships. Support tickets about verification fell by <span class="m">54%</span> per 1,000 new users</p>
       </section>
 
       <!-- Experience -->
@@ -506,14 +521,13 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
           <div class="job-top">
             <span class="job-co">Profee</span>
             <span class="job-dates">
-              Mar 2025 – Present
-              <span class="badge-now">Current</span>
+              Mar 2025 – Oct 2026
             </span>
           </div>
           <p class="job-title">Product Designer · Fintech / Remittance &amp; Payments</p>
           <ul class="bullets">
             <li>Full product design cycle under the head of design: research and JTBD, hypotheses, prototyping, usability testing, launch, metrics review in Amplitude – including platform-by-platform comparisons during staggered rollouts</li>
-            <li>Building Profee’s new design system since summer 2025: components, tokens and Figma Variables, kept in sync with front-end developers. Sample rebuilt in React and Storybook: <a href="https://anastasiia-suhanek.github.io/design-system/">anastasiia-suhanek.github.io/design-system</a></li>
+            <li>Built Profee’s new design system from summer 2025: components, tokens and Figma Variables, kept in sync with front-end developers. Sample rebuilt in React and Storybook: <a href="https://anastasiia-suhanek.github.io/design-system/">anastasiia-suhanek.github.io/design-system</a></li>
             <li>Built Claude-based agents for UX copy together with the head of design: writing to the editorial policy, localisation into 13 languages, strings committed straight into iOS, Android and web repos as merge-ready branches, Figma checks against production strings and the design system; the team moved off Phrase</li>
             <li>Shipped 2025–2026: KYC verification, cards on iOS and Android, transfer statuses, wallet top-up inside the transfer, loyalty and cashback, currency tools, Uzbekistan launch</li>
             <li>Ran A/B experiments and unmoderated usability tests in Wynde with paid panel respondents; presented findings company-wide</li>
@@ -522,10 +536,10 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
           <div class="outcomes">
             <p class="outcomes-hd">Key Outcomes</p>
             <ul class="outcomes-list">
-              <li>KYC: 10 verification entry points in one in-app component → more than half of people who see it click through; more new users verified where the card appeared, up to <span class="m">+1.4 pp</span>; verification tickets per 1,000 new users <span class="m">−54%</span></li>
-              <li>Transfer statuses: timeline with inline action cards → <span class="m">~70%</span> tap “Continue transfer” within a day, median <span class="m">9 s</span></li>
+              <li>KYC: 10 verification entry points in one in-app component → verification tickets per 1,000 new users <span class="m">−54%</span>, more than halved</li>
+              <li>Transfer statuses: timeline with inline action cards → <span class="m">~70%</span> tap “Continue transfer” within a day</li>
               <li>Cards: rebuilt the product area on iOS and Android → share of active senders opening the Cards tab <span class="m">×2</span> in four months</li>
-              <li>Wallet top-up right in the payment step → share of senders topping up on Android <span class="m">×3.2</span> (2.1% → 6.7%), staggered launch with iOS as control</li>
+              <li>Wallet top-up right in the payment step → share of senders topping up on Android <span class="m">≈×1.8</span> against iOS, which got the button a month later</li>
               <li>AI agents for copy → localising a feature, merge-ready branch included: <span class="m">1 day → ~2 hours</span></li>
               <li>Redesigned payment error handling → Conversion Rate <span class="m">+10%</span>, flow completion rate <span class="m">+5%</span></li>
               <li>Pre-transfer hint screen for new users → first payment conversion <span class="m">+6%</span></li>
@@ -706,7 +720,7 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
 
       <section>
         <p class="sec-label">Профиль</p>
-        <p class="summary">Продуктовый дизайнер, восемь лет — последние два в финтехе, на денежных переводах в Profee: верификация, карты, статусы, пополнение. Люблю то, от чего обычно уклоняются: десять входов в верификацию разобрать и оставить из них один компонент. Приоритеты у продакта, у меня — структура и качество. Обращений в поддержку о верификации стало на <span class="m">54%</span> меньше на 1 000 новичков.</p>
+        <p class="summary">Продуктовый дизайнер, восемь лет — последние два в финтехе, на денежных переводах в Profee: верификация, карты, статусы, пополнение. Люблю то, от чего обычно уклоняются: десять входов в верификацию разобрать и оставить из них один компонент. Приоритеты у продакта, у меня — структура и качество. Обращений в поддержку о верификации стало на <span class="m">54%</span> меньше на 1 000 новичков</p>
       </section>
 
       <section>
@@ -716,26 +730,25 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
           <div class="job-top">
             <span class="job-co">Profee</span>
             <span class="job-dates">
-              март 2025 — н. в.
-              <span class="badge-now">Сейчас</span>
+              март 2025 — октябрь 2026
             </span>
           </div>
           <p class="job-title">Продуктовый дизайнер · финтех, денежные переводы и платежи</p>
           <ul class="bullets">
-            <li>Полный цикл продуктового дизайна под руководством хеда дизайна: исследование и JTBD, гипотезы, прототипы, юзабилити-тесты, запуск, разбор метрик в Amplitude — в том числе сравниваю платформы при поэтапном запуске</li>
-            <li>С лета 2025 строю новую дизайн-систему Profee: компоненты, токены и Figma Variables, синхронизирую их с фронтендом. Образец на React и Storybook: <a href="https://anastasiia-suhanek.github.io/design-system/?globals=locale:ru">anastasiia-suhanek.github.io/design-system</a></li>
+            <li>Полный цикл продуктового дизайна под руководством хеда дизайна: исследование и JTBD, гипотезы, прототипы, юзабилити-тесты, запуск, разбор метрик в Amplitude — в том числе сравнивала платформы при поэтапном запуске</li>
+            <li>С лета 2025 строила новую дизайн-систему Profee: компоненты, токены и Figma Variables, синхронизировала их с фронтендом. Образец на React и Storybook: <a href="https://anastasiia-suhanek.github.io/design-system/?globals=locale:ru">anastasiia-suhanek.github.io/design-system</a></li>
             <li>Вместе с хедом дизайна собрала агентов на Claude для UX-текстов: пишут по редполитике, переводят на 13 языков, записывают строки прямо в репозитории iOS, Android и веба готовыми к мерджу ветками, сверяют Figma со строками в проде и с дизайн-системой; команда отказалась от Phrase</li>
             <li>Запуски 2025–2026: KYC-верификация, карты на iOS и Android, статусы переводов, пополнение кошелька в переводе, лояльность и кешбэк, инструменты валют, выход на рынок Узбекистана</li>
-            <li>Провожу A/B-эксперименты и немодерируемые юзабилити-тесты в Wynde на платной панели респондентов, представляю выводы всей компании</li>
-            <li>Собрала мастер-файл Figma для всех команд; придумала «Чистый четверг» — раз в две недели разбираем с разработчиками UI/UX-долги</li>
+            <li>Проводила A/B-эксперименты и немодерируемые юзабилити-тесты в Wynde на платной панели респондентов, представляла выводы всей компании</li>
+            <li>Собрала мастер-файл Figma для всех команд; придумала «Чистый четверг» — раз в две недели разбирали с разработчиками UI/UX-долги</li>
           </ul>
           <div class="outcomes">
             <p class="outcomes-hd">Ключевые результаты</p>
             <ul class="outcomes-list">
-              <li>KYC: 10 точек входа в верификацию — в одном компоненте в приложении → больше половины увидевших нажимают; там, где появилась карточка, новички чаще проходили верификацию — до <span class="m">+1,4 п. п.</span>; обращений о верификации на тысячу новичков <span class="m">−54%</span></li>
-              <li>Статусы переводов: история перевода с карточками действий → <span class="m">~70%</span> нажимают «Продолжить перевод» в течение суток, медиана — <span class="m">9 с</span></li>
+              <li>KYC: 10 точек входа в верификацию — в одном компоненте в приложении → обращений о верификации на тысячу новичков <span class="m">−54%</span>, больше чем вдвое меньше</li>
+              <li>Статусы переводов: история перевода с карточками действий → <span class="m">~70%</span> нажимают «Продолжить перевод» в течение суток</li>
               <li>Карты: пересобрала продуктовый раздел на iOS и Android → доля активных отправителей, которые заходят во вкладку «Карты», <span class="m">×2</span> за четыре месяца</li>
-              <li>Пополнение кошелька прямо на шаге оплаты → доля отправителей, которые пополняют кошелёк на Android, <span class="m">×3,2</span> (2,1% → 6,7%); iOS с поэтапным запуском — контрольная группа</li>
+              <li>Пополнение кошелька прямо на шаге оплаты → доля отправителей, которые пополняют кошелёк на Android, <span class="m">≈×1,8</span> против iOS, где кнопка появилась на месяц позже</li>
               <li>AI-агенты для текстов → локализация фичи вместе с веткой для мерджа: <span class="m">день → ~2 часа</span></li>
               <li>Редизайн обработки ошибок оплаты → конверсия <span class="m">+10%</span>, доля завершённых сценариев <span class="m">+5%</span></li>
               <li>Экран-подсказка перед первым переводом → конверсия в первый платёж <span class="m">+6%</span></li>

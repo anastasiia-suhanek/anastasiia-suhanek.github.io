@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://anastasiia-suhanek.github.io/case-eaveai.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EaveAI – Anastasiia Sukhanek</title>
+<meta name="description" content="Case study: redesign of EaveAI, a Telegram mini app for tracking X Spaces – navigation, host profiles and a clearer subscription.">
+<meta name="author" content="Anastasiia Sukhanek">
+<meta property="og:type" content="article">
+<meta property="og:title" content="EaveAI – Anastasiia Sukhanek">
+<meta property="og:description" content="Case study: redesign of EaveAI, a Telegram mini app for tracking X Spaces – navigation, host profiles and a clearer subscription.">
+<meta property="og:image" content="https://anastasiia-suhanek.github.io/images/og/cover-eaveai.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="629">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="js/lang.js?v=6d974462"></script>
+<script src="js/motion.js?v=feaea849"></script>
+<link rel="stylesheet" href="css/tokens.css?v=0ee5f2a5">
+<link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
+<link rel="stylesheet" href="css/buttons.css?v=7ea5eaea">
+<link rel="stylesheet" href="css/base.css?v=3ed26907">
+<link rel="stylesheet" href="css/case.css?v=e6d260ea">
+<link rel="stylesheet" href="css/site.css?v=79093008">
+
+<style>
+img { max-width: 100%; display: block; }
+
+body {
+  font-family: var(--f-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-relaxed);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+
+/* HERO */
+
+.hero h1 {
+  font-family: var(--f-display);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  margin-bottom: var(--space-5);
+  text-wrap: balance;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-md);
+  color: var(--text-mid);
+  font-weight: var(--fw-medium);
+}
+
+/* OUTCOME STRIP */
+
+
+/* SECTIONS */
+
+/* INSIGHT */
+
+/* BOARD FIGURE (same as Cards case) */
+.board-figure { margin: var(--space-7) 0 var(--space-6); }
+.board-figure a img { display: block; width: 100%; height: auto; border-radius: var(--r-lg); border: 1px solid var(--border); cursor: zoom-in; }
+.board-figure figcaption { margin-top: var(--space-2); font-size: var(--fs-xs); color: var(--text-dim); line-height: var(--lh-snug); }
+.board-figure figcaption a { color: var(--text-mid); text-decoration: underline; text-underline-offset: 2px; }
+.board-figure figcaption a:hover { color: var(--accent); }
+
+/* SCREENS SCROLL */
+/* Screen groups inside a section: on the text column, not a centred shrink-wrapped box */
+.section > .screen-group-head { margin-inline: 0; max-width: none; }
+
+/* SPLIT: text + phone side-by-side */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: var(--space-12);
+  align-items: start;
+  margin-block: var(--space-7);
+}
+
+.split-phone img {
+  width: 100%;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+/* Filmed clip on the right: dimmed like the Cards hero video */
+.split--video { grid-template-columns: 1fr 360px; gap: var(--space-8); align-items: start; }
+.split-video { border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--border); }
+.split-video video { display: block; width: 100%; height: auto; filter: brightness(0.75) saturate(0.85); }
+
+/* WEB SECTION */
+
+/* TODO */
+
+/* NEXT */
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .container, .container-wide { padding-inline: var(--gutter-sm); }
+      .split { grid-template-columns: 1fr; }
+  .split-phone { display: none; }
+  .split-video { max-width: 400px; margin-inline: auto; width: 100%; }
+}
+
+@media (max-width: 580px) {
+    .hero h1 { font-size: var(--fs-2xl); }
+        .status-table { font-size: var(--fs-md); }
+  .status-table th, .status-table td { padding: var(--space-3) var(--space-3); }
+}
+
+</style>
+<link rel="stylesheet" href="css/glass.css?v=4812ed06">
+<link rel="stylesheet" href="css/swiss.css?v=44d8a808">
+<link rel="stylesheet" href="css/grid.css?v=df4cd46a">
+<link rel="stylesheet" href="css/motion.css?v=187d3120">
+<link rel="stylesheet" href="css/warm.css?v=8282831e">
+
+<!-- NAV -->
+<nav class="nav" id="main-nav"></nav>
+<script src="js/nav.js?v=2f773883"></script>
+
+<!-- HERO -->
+<div class="container">
+  <section class="hero">
+    <p class="hero-eyebrow"><span lang="en" class="t-en">EaveAI · Freelance · 2025</span><span lang="ru" class="t-ru">EaveAI · фриланс · 2025</span></p>
+    <h1>
+      <span lang="en" class="t-en">EaveAI: a Telegram mini app for X Spaces</span>
+      <span lang="ru" class="t-ru">EaveAI: мини-приложение в Telegram для X Spaces</span>
+    </h1>
+    <p lang="en" class="hero-desc t-en">A designer I know invited me to their studio for a project: a client wanted their Telegram bot redesigned. EaveAI tracks Spaces – live audio rooms on X, mostly about crypto – and tells you when the hosts you follow go live. The beta was a bare bot. A list of handles, a counter and a plan page. I redesigned the mini app so people can find a Space worth joining and understand what the paid plan gives them</p>
+    <p lang="ru" class="hero-desc t-ru">Знакомый дизайнер позвал меня в свою студию на проект: заказчик хотел редизайн своего бота в Telegram. EaveAI следит за Spaces — аудиокомнатами в X, чаще всего про крипту — и подсказывает, когда выходят в эфир хосты, на которых ты подписан. Бета была голым ботом. Список ников, счётчик и страница тарифа. Я переделала мини-приложение, чтобы в нём было легко найти Space, в который стоит зайти, и понять, что даёт платный тариф</p>
+    <dl class="case-facts">
+      <div><dt><span lang="en" class="t-en">My role</span><span lang="ru" class="t-ru">Моя роль</span></dt><dd><span lang="en" class="t-en">UX/UI designer, freelance: structure and navigation, the home screen with live Spaces, host profiles, filtering by topic, the subscription flow and the visual style</span><span lang="ru" class="t-ru">UX/UI-дизайнер на фрилансе: структура и навигация, главная с идущими Spaces, профили хостов, фильтр по темам, сценарий подписки и визуальный стиль</span></dd></div>
+      <div><dt><span lang="en" class="t-en">Timeline</span><span lang="ru" class="t-ru">Сроки</span></dt><dd>2025</dd></div>
+      <div><dt><span lang="en" class="t-en">Platform</span><span lang="ru" class="t-ru">Платформа</span></dt><dd>Telegram Mini App</dd></div>
+    </dl>
+  </section>
+</div>
+
+<!-- CONTEXT -->
+<div class="container">
+  <section class="section">
+    <p lang="en" class="section-label t-en">Before</p>
+    <p lang="ru" class="section-label t-ru">До</p>
+    <h2>
+      <span lang="en" class="t-en">A list of handles and a counter</span>
+      <span lang="ru" class="t-ru">Список ников и счётчик</span>
+    </h2>
+    <p lang="en" class="t-en">It was hard to find your way around the beta: no filtering, a weak hierarchy where every row looked the same, and a subscription page that didn’t say what you pay for. To see what a host talks about, you had to open them one by one</p>
+    <p lang="ru" class="t-ru">В бете было сложно сориентироваться. Ни фильтров, ни внятной иерархии. Все строки выглядели одинаково, а страница подписки не объясняла, за что платишь. Чтобы понять, о чём говорит хост, приходилось открывать всех по очереди</p>
+    <p lang="en" class="t-en">The client came with a brief. It asked to keep everything the beta already does and add eight new features. They wanted a prototype with every state. And a note: “Don’t be afraid to shuffle things around”</p>
+    <p lang="ru" class="t-ru">К бете заказчик принёс бриф. В нём просили сохранить всё, что уже есть, и добавить восемь новых функций, от меток хостов до сигналов в реальном времени для премиума. Нужен был прототип со всеми состояниями. И приписка: «Не бойтесь всё переставить»</p>
+
+    <h3 lang="en" class="t-en">What the design had to do</h3>
+    <h3 lang="ru" class="t-ru">Что должен был сделать дизайн</h3>
+    <ol lang="en" class="goals t-en">
+      <li>Make the app easy to find your way around: a clear hierarchy and simple navigation</li>
+      <li>Help people find Spaces on the topics they care about</li>
+      <li>Refresh the look: a dark theme with neon accents</li>
+      <li>Make the subscription clear: what each plan gives and what you pay for</li>
+    </ol>
+    <ol lang="ru" class="goals t-ru">
+      <li>Сделать так, чтобы в приложении было легко сориентироваться: понятная иерархия и простая навигация</li>
+      <li>Помочь найти Spaces на нужные темы</li>
+      <li>Обновить визуальный стиль: тёмная тема с неоновыми акцентами</li>
+      <li>Сделать понятной подписку: что даёт каждый тариф и за что платишь</li>
+    </ol>
+  </section>
+</div>
+
+<div class="container">
+  <div class="screens-scroll">
+    <div class="screens-row">
+      <div class="screen-item">
+        <img style="aspect-ratio: auto 651 / 1406;" src="images/eave/before-welcome.png" alt="Beta: welcome screen with an owl illustration and one Space below" data-alt-ru="Бета: приветствие с иллюстрацией совы и одним Space внизу" loading="lazy">
+        <div class="screen-cap">
+          <strong lang="en" class="t-en">Welcome</strong>
+          <strong lang="ru" class="t-ru">Приветствие</strong>
+          <span lang="en" class="t-en">A big illustration and one Space at the bottom</span>
+          <span lang="ru" class="t-ru">Большая иллюстрация и один Space внизу</span>
+        </div>
+      </div>
+      <div class="screen-item">
+        <img style="aspect-ratio: auto 651 / 1406;" src="images/eave/before-hosts.png" alt="Beta: search and a plain list of host handles" data-alt-ru="Бета: поиск и простой список ников хостов" loading="lazy">
+        <div class="screen-cap">
+          <strong lang="en" class="t-en">Hosts</strong>
+          <strong lang="ru" class="t-ru">Хосты</strong>
+          <span lang="en" class="t-en">Handles in a list – no topics, no way to filter</span>
+          <span lang="ru" class="t-ru">Ники списком — без тем и без фильтров</span>
+        </div>
+      </div>
+      <div class="screen-item">
+        <img style="aspect-ratio: auto 651 / 1406;" src="images/eave/before-host.png" alt="Beta: host page with bio and recent Spaces" data-alt-ru="Бета: страница хоста с описанием и недавними Spaces" loading="lazy">
+        <div class="screen-cap">
+          <strong lang="en" class="t-en">Host</strong>
+          <strong lang="ru" class="t-ru">Хост</strong>
+          <span lang="en" class="t-en">Bio and Spaces, all at the same weight</span>
+          <span lang="ru" class="t-ru">Описание и Spaces — всё одного веса</span>
+        </div>
+      </div>
+      <div class="screen-item">
+        <img style="aspect-ratio: auto 651 / 1406;" src="images/eave/before-tracking.png" alt="Beta: tracking screen with a hosts counter and one tracked host" data-alt-ru="Бета: экран отслеживания со счётчиком хостов и одним хостом" loading="lazy">
+        <div class="screen-cap">
+          <strong lang="en" class="t-en">Tracking</strong>
+          <strong lang="ru" class="t-ru">Отслеживание</strong>
+          <span lang="en" class="t-en">A counter and an Add Host button</span>
+          <span lang="ru" class="t-ru">Счётчик и кнопка Add Host</span>
+        </div>
+      </div>
+      <div class="screen-item">
+        <img style="aspect-ratio: auto 651 / 1406;" src="images/eave/before-plan.png" alt="Beta: subscription page with plan name, period and Upgrade button" data-alt-ru="Бета: страница подписки с названием тарифа, сроком и кнопкой Upgrade" loading="lazy">
+        <div class="screen-cap">
+          <strong lang="en" class="t-en">Subscription</strong>
+          <strong lang="ru" class="t-ru">Подписка</strong>
+          <span lang="en" class="t-en">A plan name and dates – nothing about what you get</span>
+          <span lang="ru" class="t-ru">Название тарифа и даты — ни слова о том, что он даёт</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOLUTION -->
+<div class="container">
+  <section class="section">
+    <p lang="en" class="section-label t-en">Solution</p>
+    <p lang="ru" class="section-label t-ru">Решение</p>
+    <h2>
+      <span lang="en" class="t-en">Start from what’s live now</span>
+      <span lang="ru" class="t-ru">Начать с того, что идёт сейчас</span>
+    </h2>
+    <div class="decisions">
+      <div class="decision">
+        <span class="decision-num">01</span>
+        <div>
+          <h3 lang="en" class="t-en">Live Spaces on the home screen</h3>
+          <h3 lang="ru" class="t-ru">Идущие Spaces на главной</h3>
+          <p lang="en" class="t-en">The home screen opens with the Spaces live right now. Each card has the title, topics, speakers, number of listeners and a Listen button. The tracked hosts counter is one line at the top</p>
+          <p lang="ru" class="t-ru">Главная начинается с Spaces, которые идут прямо сейчас. На карточке название, темы, спикеры, число слушателей и кнопка «Слушать». Счётчик отслеживаемых хостов — одна строка наверху</p>
+        </div>
+      </div>
+      <div class="decision">
+        <span class="decision-num">02</span>
+        <div>
+          <h3 lang="en" class="t-en">Hosts you can read at a glance</h3>
+          <h3 lang="ru" class="t-ru">Хоста видно с первого взгляда</h3>
+          <p lang="en" class="t-en">A host profile shows topic tags, a short bio and average listeners. In Tracking, a new topic filter helps find hosts who talk about what you care about</p>
+          <p lang="ru" class="t-ru">В профиле хоста — теги тем, короткое описание и среднее число слушателей. А во вкладке «Отслеживание» новый фильтр по темам помогает найти хостов, которые говорят о нужном</p>
+        </div>
+      </div>
+      <div class="decision">
+        <span class="decision-num">03</span>
+        <div>
+          <h3 lang="en" class="t-en">The paywall where there’s something to unlock</h3>
+          <h3 lang="ru" class="t-ru">Пейвол там, где есть что открыть</h3>
+          <p lang="en" class="t-en">The client wanted standard-plan users to see that premium features exist, just switched off. The upgrade shows up on the content itself: a locked Space says “You need a premium”, and past Spaces sit behind “Upgrade required”</p>
+          <p lang="ru" class="t-ru">Заказчик хотел, чтобы на обычном тарифе было видно, что премиум-функции есть, просто они выключены. Предложение подписки появляется прямо на контенте: у закрытого Space написано «Нужен премиум», а прошедшие Spaces — за плашкой «Нужен апгрейд»</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-group-head">
+      <div>
+        <h3><span lang="en" class="t-en">Home and live Spaces</span><span lang="ru" class="t-ru">Главная и эфиры</span></h3>
+      </div>
+    </div>
+    <div class="screens-scroll">
+      <div class="screens-row">
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/after-home.jpg" alt="After: home on the first visit with the EaveAI logo, a Hosts Tracked line and live Spaces below" data-alt-ru="После: главная при первом входе с логотипом EaveAI, строкой «Hosts Tracked» и идущими Spaces ниже" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Home, first visit</strong>
+            <strong lang="ru" class="t-ru">Главная, первый вход</strong>
+            <span lang="en" class="t-en">Live Spaces right under the tracked hosts line</span>
+            <span lang="ru" class="t-ru">Идущие Spaces сразу под строкой отслеживаемых хостов</span>
+          </div>
+        </div>
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/after-live-list.jpg" alt="After: list of live Spaces with topics, speakers and Listen buttons" data-alt-ru="После: список идущих Spaces с темами, спикерами и кнопками «Слушать»" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Live Spaces</strong>
+            <strong lang="ru" class="t-ru">Идущие Spaces</strong>
+            <span lang="en" class="t-en">Topics and speakers on each card, one button to listen</span>
+            <span lang="ru" class="t-ru">На каждой карточке темы и спикеры, кнопка одна — «Слушать»</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-group-head">
+      <div>
+        <h3><span lang="en" class="t-en">Hosts and topics</span><span lang="ru" class="t-ru">Хосты и темы</span></h3>
+      </div>
+    </div>
+    <div class="screens-scroll">
+      <div class="screens-row">
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/after-tracking.jpg" alt="After: Tracking with 3 of 30 hosts tracked and an Add hosts list with topic chips" data-alt-ru="После: отслеживание, 3 хоста из 30 и список «Add hosts» с чипами тем" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Tracking</strong>
+            <strong lang="ru" class="t-ru">Отслеживание</strong>
+            <span lang="en" class="t-en">Tracked hosts on top, new ones below with a topic filter</span>
+            <span lang="ru" class="t-ru">Сверху отслеживаемые хосты, ниже новые с фильтром по темам</span>
+          </div>
+        </div>
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/after-topics.jpg" alt="After: topics sheet with meme tokens checked" data-alt-ru="После: шторка тем, отмечены meme tokens" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Topic filter</strong>
+            <strong lang="ru" class="t-ru">Фильтр по темам</strong>
+            <span lang="en" class="t-en">Pick topics to narrow the list of hosts</span>
+            <span lang="ru" class="t-ru">Отмечаешь темы, и список хостов сужается</span>
+          </div>
+        </div>
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/after-host.jpg" alt="After: host profile with topic tags, average listeners, Follow and Go to space" data-alt-ru="После: профиль хоста с тегами тем, средним числом слушателей, «Подписаться» и «Перейти в Space»" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Host profile</strong>
+            <strong lang="ru" class="t-ru">Профиль хоста</strong>
+            <span lang="en" class="t-en">Topics and audience at a glance, past Spaces behind the upgrade</span>
+            <span lang="ru" class="t-ru">Темы и аудитория с первого взгляда, прошедшие Spaces — за апгрейдом</span>
+          </div>
+        </div>
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/after-hosts.jpg" alt="After: hosts sheet with follow toggles" data-alt-ru="После: шторка хостов с переключателями подписки" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Hosts</strong>
+            <strong lang="ru" class="t-ru">Хосты</strong>
+            <span lang="en" class="t-en">Follow or unfollow right from the list</span>
+            <span lang="ru" class="t-ru">Подписаться или отписаться прямо из списка</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-group-head">
+      <div>
+        <h3><span lang="en" class="t-en">Premium and payment</span><span lang="ru" class="t-ru">Премиум и оплата</span></h3>
+      </div>
+    </div>
+    <div class="screens-scroll">
+      <div class="screens-row">
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/after-locked.jpg" alt="After: home with a “you need a premium” banner and a locked live Space" data-alt-ru="После: главная с плашкой «you need a premium» и закрытым идущим Space" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Locked Space</strong>
+            <strong lang="ru" class="t-ru">Закрытый Space</strong>
+            <span lang="en" class="t-en">The upgrade shows up on the Space you wanted to join</span>
+            <span lang="ru" class="t-ru">Предложение подписки — на том Space, куда хотел зайти</span>
+          </div>
+        </div>
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/after-plans.jpg" alt="After: Standard and Premium plans with features, price and a $EAVE holding option" data-alt-ru="После: тарифы Standard и Premium с функциями, ценой и доступом за токены $EAVE" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Plans</strong>
+            <strong lang="ru" class="t-ru">Тарифы</strong>
+            <span lang="en" class="t-en">How many hosts you can track and what each plan includes</span>
+            <span lang="ru" class="t-ru">Сколько хостов можно отслеживать и что входит в каждый тариф</span>
+          </div>
+        </div>
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/after-payment.jpg" alt="After: payment method sheet with $EAVE Holdings and Crypto Payment" data-alt-ru="После: шторка способа оплаты, $EAVE Holdings и Crypto Payment" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Payment method</strong>
+            <strong lang="ru" class="t-ru">Способ оплаты</strong>
+            <span lang="en" class="t-en">Hold $EAVE tokens or pay in crypto</span>
+            <span lang="ru" class="t-ru">Держать токены $EAVE или заплатить криптой</span>
+          </div>
+        </div>
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/after-checkout.jpg" alt="After: checkout sheet with the Standard plan, crypto payment, a $25 total and Pay Now" data-alt-ru="После: шторка оформления с тарифом Standard, оплатой криптой, суммой $25 и Pay Now" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Checkout</strong>
+            <strong lang="ru" class="t-ru">Оформление</strong>
+            <span lang="en" class="t-en">Plan, method and total before you pay</span>
+            <span lang="ru" class="t-ru">Тариф, способ и сумма до оплаты</span>
+          </div>
+        </div>
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/after-qr.jpg" alt="After: QR checkout asking for 0.01 ETH, with Copy link and a 14:30 timer" data-alt-ru="После: оплата по QR, 0,01 ETH, «Copy link» и таймер 14:30" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Pay in ETH</strong>
+            <strong lang="ru" class="t-ru">Оплата в ETH</strong>
+            <span lang="en" class="t-en">A QR code, the exact amount and a timer</span>
+            <span lang="ru" class="t-ru">QR-код, точная сумма и таймер</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- OUTCOME -->
+<div class="container">
+  <section class="section">
+    <p lang="en" class="section-label t-en">Outcome</p>
+    <p lang="ru" class="section-label t-ru">Итог</p>
+    <h2>
+      <span lang="en" class="t-en">Design handed over to the client</span>
+      <span lang="ru" class="t-ru">Дизайн передан заказчику</span>
+    </h2>
+    <p lang="en" class="t-en">I handed over the whole redesign. The structure, all the screens, the subscription flow, the visual style and every state the brief asked for, down to loading, an error, an empty search and a very long nickname. Development was on the client’s side, so I have no data on how it performed</p>
+    <p lang="ru" class="t-ru">Я передала редизайн целиком. Структура, все экраны, сценарий подписки, визуальный стиль и все состояния, которые просил бриф, вплоть до загрузки, ошибки, пустого поиска и слишком длинного ника. Разработкой занималась команда заказчика, поэтому данных о том, как он сработал, у меня нет</p>
+
+    <div class="screens-scroll">
+      <div class="screens-row">
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/state-loading.jpg" alt="State: loading screen with the EaveAI logo and a spinner" data-alt-ru="Состояние: загрузка с логотипом EaveAI и индикатором" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Loading</strong>
+            <strong lang="ru" class="t-ru">Загрузка</strong>
+            <span lang="en" class="t-en">The logo and a spinner</span>
+            <span lang="ru" class="t-ru">Логотип и индикатор загрузки</span>
+          </div>
+        </div>
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/state-error.jpg" alt="State: “Can’t be loaded” screen with a Go to chat button" data-alt-ru="Состояние: экран «Can’t be loaded» с кнопкой «Go to chat»" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Error</strong>
+            <strong lang="ru" class="t-ru">Ошибка</strong>
+            <span lang="en" class="t-en">Try later or write to the support chat</span>
+            <span lang="ru" class="t-ru">Попробовать позже или написать в чат поддержки</span>
+          </div>
+        </div>
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/state-no-results.jpg" alt="State: host search for “Memecoins” with no results" data-alt-ru="Состояние: поиск хостов по «Memecoins» без результатов" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Empty search</strong>
+            <strong lang="ru" class="t-ru">Пустой поиск</strong>
+            <span lang="en" class="t-en">Nothing found for “Memecoins”</span>
+            <span lang="ru" class="t-ru">По запросу «Memecoins» ничего не нашлось</span>
+          </div>
+        </div>
+        <div class="screen-item">
+          <img style="aspect-ratio: auto 750 / 1624;" src="images/eave/state-long-nick.jpg" alt="State: profile with a long nickname, Premium subscription and a support block" data-alt-ru="Состояние: профиль с длинным ником, подпиской Premium и блоком поддержки" loading="lazy">
+          <div class="screen-cap">
+            <strong lang="en" class="t-en">Long nickname</strong>
+            <strong lang="ru" class="t-ru">Длинный ник</strong>
+            <span lang="en" class="t-en">The handle still fits next to the hosts counter</span>
+            <span lang="ru" class="t-ru">Ник помещается рядом со счётчиком хостов</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- NEXT -->
+<div class="container">
+  <section class="next-case">
+    <p lang="en" class="next-label t-en">Next case</p>
+    <p lang="ru" class="next-label t-ru">Следующий кейс</p>
+    <a href="case-profee-verification.html" class="next-link">
+      <span lang="en" class="t-en">KYC verification: from email to app&nbsp;<span class="next-arrow" aria-hidden="true">→</span></span><span lang="ru" class="t-ru">KYC-верификация: из письма в приложение&nbsp;<span class="next-arrow" aria-hidden="true">→</span></span>
+    </a>
+  </section>
+</div>
+<script src="js/case.js?v=3589a31a"></script>
+<script src="js/scroll-reveal.js?v=5f20c115" defer></script>
+
+<script src="js/eggs.js?v=db37c77f" defer></script>
+<script src="js/count.js?v=bba18f48" data-goatcounter="https://anastasiia.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' defer></script>
+<script src="js/track.js?v=b0e0d87b" defer></script>

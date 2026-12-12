@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <meta charset="UTF-8">
-<style>html.fx-develop::after,html.fx-dim::after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none}html.fx-develop::after{background:#fff;animation:fx-develop .9s cubic-bezier(.2,.7,.2,1) forwards}html.fx-dim::after{background:#0B0907;opacity:0;animation:fx-dim .45s ease-in forwards}@keyframes fx-develop{to{opacity:0}}@keyframes fx-dim{to{opacity:1}}</style>
-<script>(function(){var d=document.documentElement,m=matchMedia('(prefers-reduced-motion: reduce)').matches;try{if(sessionStorage.getItem('fx')==='develop'){sessionStorage.removeItem('fx');if(!m)d.classList.add('fx-develop')}}catch(e){}if(m)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.origin!==location.origin||!/\/hello\/(index\.html)?$/.test(a.pathname))return;e.preventDefault();d.classList.remove('fx-develop');d.classList.add('fx-dim');setTimeout(function(){location.href=a.href},450)});addEventListener('pageshow',function(){d.classList.remove('fx-dim')})})();</script>
 <link rel="canonical" href="https://anastasiia-suhanek.github.io/case-profee-statuses.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image-swiss.png", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-ru="Статусы переводов — Анастасия Суханек">Transfer statuses – Anastasiia Sukhanek</title>
 <meta name="description" content="Case study: an Updates timeline for Profee transfers – full transfer history and inline action cards, app and web" data-ru="Кейс: история перевода в Profee — полная хронология и карточки действий прямо в ней, в приложении и на сайте">
@@ -18,14 +16,14 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/lang.js?v=3b05f971"></script>
+<script src="js/lang.js?v=6d974462"></script>
 <script src="js/motion.js?v=feaea849"></script>
-<link rel="stylesheet" href="css/tokens.css?v=95974166">
+<link rel="stylesheet" href="css/tokens.css?v=0ee5f2a5">
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
 <link rel="stylesheet" href="css/buttons.css?v=7ea5eaea">
 <link rel="stylesheet" href="css/base.css?v=3ed26907">
-<link rel="stylesheet" href="css/case.css?v=66a26158">
-<link rel="stylesheet" href="css/site.css?v=b8223bf4">
+<link rel="stylesheet" href="css/case.css?v=e6d260ea">
+<link rel="stylesheet" href="css/site.css?v=79093008">
 
 <style>
 img { max-width: 100%; display: block; }
@@ -125,29 +123,30 @@ body {
 </style>
 <link rel="stylesheet" href="css/glass.css?v=4812ed06">
 <link rel="stylesheet" href="css/theme-profee.css?v=575b22b4">
-<link rel="stylesheet" href="css/swiss.css?v=cea25611">
-<link rel="stylesheet" href="css/grid.css?v=097db4b5">
+<link rel="stylesheet" href="css/swiss.css?v=44d8a808">
+<link rel="stylesheet" href="css/grid.css?v=df4cd46a">
 <link rel="stylesheet" href="css/motion.css?v=187d3120">
+<link rel="stylesheet" href="css/warm.css?v=8282831e">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>
-<script src="js/nav.js?v=5e2fdde5"></script>
+<script src="js/nav.js?v=2f773883"></script>
 <main>
 
 <!-- HERO -->
 <div class="container">
   <section class="hero">
-    <p class="hero-eyebrow">Profee · <span lang="en" class="t-en">Oct – Dec 2025</span><span lang="ru" class="t-ru">октябрь–декабрь 2025</span></p>
+    <p class="hero-eyebrow"><a class="eyebrow-link" href="profee.html">← Profee</a> · <span lang="en" class="t-en">Oct 2025 – Apr 2026</span><span lang="ru" class="t-ru">октябрь 2025 — апрель 2026</span></p>
     <h1>
       <span lang="en" class="t-en">Transfer statuses – where’s my money?</span>
       <span lang="ru" class="t-ru">Статусы переводов: где сейчас деньги</span>
     </h1>
-    <p lang="en" class="hero-desc t-en">International transfers pass through several systems and can get delayed, fail or need something from the sender on the way. The transfer screen showed only the current status – no history and nothing about what came next. I added an Updates tab with the full history of every transfer, put the actions it needs right into that history, and later added a home-screen block that brings people back to a transfer waiting for them</p>
-    <p lang="ru" class="hero-desc t-ru">Международный перевод проходит через несколько систем и по дороге может задержаться, сорваться или потребовать чего-то от пользователя. Экран перевода показывал только текущий статус — без истории и без того, что будет дальше. Я добавила вкладку «Статусы» со всей историей перевода, встроила в неё действия, которых перевод ждёт от человека, а позже — блок на главной, который возвращает к такому переводу</p>
+    <p lang="en" class="hero-desc t-en">Money is a touchy subject. Someone sends a transfer and closes the app. They come back and the transfer is stuck, because it needs a BLIK code. But the old screen showed a single status line, and you couldn’t tell where the transfer had stopped. I added an Updates tab with the transfer’s history and built the action the transfer is waiting for right into it. Later came a home-screen block that brings people back to such a transfer</p>
+    <p lang="ru" class="hero-desc t-ru">Деньги — тема щепетильная. Человек отправил перевод и закрыл приложение. Вернулся, а перевод завис, потому что нужно ввести код BLIK. Только старый экран показывал одну строку статуса, и где перевод застрял, было не понять. Я добавила вкладку «Статусы» с историей перевода и встроила в неё действие, которого перевод ждёт. А позже сделала блок на главной, который возвращает к такому переводу</p>
     <dl class="case-brief">
-      <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">The transfer screen showed only the current status: no history, nothing about what came next.</span><span lang="ru" class="t-ru">Экран перевода показывал только текущий статус: ни истории, ни того, что будет дальше.</span></dd></div>
-      <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">An Updates tab with the full history and the actions a transfer waits for, then a home-screen block that brings people back.</span><span lang="ru" class="t-ru">Вкладка «Статусы» со всей историей перевода и действиями, которых он ждёт, а позже блок на главной, который возвращает к переводу.</span></dd></div>
-      <div><dt><span lang="en" class="t-en">What changed</span><span lang="ru" class="t-ru">Что изменилось</span></dt><dd><span lang="en" class="t-en">About 70% tap “Continue transfer” within a day of seeing the card.</span><span lang="ru" class="t-ru">Около 70% нажимают «Продолжить перевод» в течение суток после того, как увидели карточку.</span></dd></div>
+      <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">The transfer screen showed only the current status: no history, nothing about what came next</span><span lang="ru" class="t-ru">Экран перевода показывал только текущий статус: ни истории, ни того, что будет дальше</span></dd></div>
+      <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">An Updates tab with the full history and the actions a transfer waits for, then a home-screen block that brings people back</span><span lang="ru" class="t-ru">Вкладка «Статусы» со всей историей перевода и действиями, которых он ждёт, а позже блок на главной, который возвращает к переводу</span></dd></div>
+      <div><dt><span lang="en" class="t-en">What changed</span><span lang="ru" class="t-ru">Что изменилось</span></dt><dd><span lang="en" class="t-en">About 70% tap “Continue transfer” within a day of seeing the card</span><span lang="ru" class="t-ru">Около 70% нажимают «Продолжить перевод» в течение суток после того, как увидели карточку</span></dd></div>
     </dl>
     <dl class="case-facts">
       <div><dt><span lang="en" class="t-en">My role</span><span lang="ru" class="t-ru">Моя роль</span></dt><dd><span lang="en" class="t-en">Product designer: the Updates / Details tabs, the transfer timeline, inline action cards, the home-screen block, app and web screens, and the timeline copy with the UX writer. Scope and priorities agreed with the PM</span><span lang="ru" class="t-ru">Продуктовый дизайнер: вкладки «Статусы» и «Детали», таймлайн перевода, карточки действий, блок на главной, экраны приложения и веба, тексты таймлайна с UX-редактором. Объём и приоритеты — вместе с продактом</span></dd></div>
@@ -176,8 +175,8 @@ body {
 <p lang="en" class="t-en">People confirmed it, saw “Processing your transfer” and switched to another app. Whatever happened next – a delay, a refund, a request for a BLIK code – happened while they were gone</p>
         <h3 lang="ru" class="t-ru">Пока перевод шёл, человек уходил</h3>
 <p lang="ru" class="t-ru">Человек подтверждал его, видел «Обрабатываем перевод» и уходил в другое приложение. Всё, что случалось дальше — задержка, возврат, запрос кода BLIK, — происходило без него</p>
-        <p lang="en" class="t-en">When they came back, the screen showed a single line: the current status. No history – what had already happened, where the transfer was stuck, what was coming next. Yet the status screen is opened most often while a transfer is still in progress – 59% of views – exactly when that one line said the least</p>
-        <p lang="ru" class="t-ru">А когда он возвращался, на экране была одна-единственная строка — текущий статус. Никакой истории: что уже произошло, где перевод застрял, что будет дальше. При этом чаще всего экран статуса открывают, пока перевод ещё идёт, — 59% просмотров. Как раз тогда одна строка и говорила меньше всего</p>
+        <p lang="en" class="t-en">And when they came back, there was one line on the screen. The current status. Nothing about what had already happened, where the transfer got stuck or what came next. And people open this screen most often while the transfer is still in progress</p>
+        <p lang="ru" class="t-ru">А когда он возвращался, на экране была одна строка. Текущий статус. Не было видно, что уже произошло, где перевод застрял и что будет дальше. И чаще всего экран открывают как раз тогда, когда перевод ещё идёт</p>
 
         <blockquote lang="en" class="insight t-en">Two problems: people couldn’t see what was happening with the transfer, and didn’t know when it was waiting for them</blockquote>
         <blockquote lang="ru" class="insight t-ru">Проблем было две: человек не видел, что происходит с переводом, и не знал, когда перевод ждёт его</blockquote>
@@ -188,6 +187,21 @@ body {
         </video>
       </div>
     </div>
+
+    <h3 lang="en" class="t-en">What the design had to do</h3>
+    <h3 lang="ru" class="t-ru">Что должен был сделать дизайн</h3>
+    <p lang="en" class="t-en">We wanted more transfers to reach the end, and people to know at any moment what stage their money was at</p>
+    <p lang="ru" class="t-ru">Хотелось, чтобы больше переводов доходило до конца, а человек в любой момент знал, на каком этапе его деньги</p>
+    <ol lang="en" class="goals t-en">
+      <li>Show where the transfer is now and what has already happened to it</li>
+      <li>Make it clear when the transfer is waiting for the person, and let them act right there</li>
+      <li>Keep the familiar screen with the transfer details for people who come for a receipt or the fee</li>
+    </ol>
+    <ol lang="ru" class="goals t-ru">
+      <li>Показать, где сейчас перевод и что с ним уже было</li>
+      <li>Дать понять, когда перевод ждёт человека, и дать сделать нужное действие прямо там</li>
+      <li>Сохранить привычный экран с данными перевода для тех, кто пришёл за квитанцией или комиссией</li>
+    </ol>
   </section>
 
   <!-- STATUS MAP -->
@@ -198,10 +212,10 @@ body {
       <span lang="en" class="t-en">Status codes mapped to five steps</span>
       <span lang="ru" class="t-ru">Коды статусов, сведённые в пять шагов</span>
     </h2>
-    <p lang="en" class="t-en">Before drawing the timeline, I had to work out what it was made of. A transfer has two technical statuses – the debit and the credit – with codes from 1 to 90, plus separate refund statuses. Together with the backend team, I split the codes into ranges and turned them into steps a person understands: transfer created, checking it’s safe, taking the money, the recipient’s bank has it, done. Failure, refund and money returned are separate branches</p>
-    <p lang="ru" class="t-ru">Прежде чем рисовать таймлайн, нужно было понять, из чего он состоит. У перевода два технических статуса — списания и зачисления — с кодами от 1 до 90, плюс отдельные статусы возврата. Вместе с бэкендом я разложила коды по диапазонам и свела их в шаги, понятные человеку: перевод создан, проверяем, что он безопасен, списываем деньги, банк получателя их получил, готово. Сбой, возврат и «деньги вернулись» — отдельные ветки</p>
-    <p lang="en" class="t-en">Six different user actions hide in those codes: answering questions, entering a BLIK code, accepting an agreement (SEPA), passing 3DS, finishing on a partner’s site, confirming in a banking app. I made them one pattern – a yellow card at the step where the transfer stopped, with its own title and the same single button. On the board it’s still “Confirm payment”; in the final version it became “Continue transfer”</p>
-    <p lang="ru" class="t-ru">В этих кодах прячутся шесть разных действий пользователя: ответить на вопросы, ввести код BLIK, принять соглашение (SEPA), пройти 3DS, завершить оплату на сайте партнёра, подтвердить в банковском приложении. Я свела их в один паттерн — жёлтая карточка на шаге, где перевод остановился, свой заголовок и одна и та же кнопка. На схеме она ещё называется Confirm payment, в финальной версии — «Продолжить перевод»</p>
+    <p lang="en" class="t-en">A transfer has two technical statuses, the debit and the credit, with codes from 1 to 90, plus separate refund statuses. The front end uses these codes to decide what to show. We got on a call with the developers, and they went through the codes one by one. Then, together with the backend team, I split the codes into ranges and turned them into steps a person understands: transfer created, checking it’s safe, taking the money, the recipient’s bank has it, done. Failure, refund and money returned are separate branches</p>
+    <p lang="ru" class="t-ru">У перевода два технических статуса, списания и зачисления, с кодами от 1 до 90, плюс отдельные статусы возврата. По этим кодам фронт и понимает, что показать. Мы собрались на созвоне с разработчиками, и они объясняли код за кодом. Потом вместе с бэкендом я разложила коды по диапазонам и свела их в шаги, понятные человеку: перевод создан, проверяем, что он безопасен, списываем деньги, банк получателя их получил, готово. Сбой, возврат и «деньги вернулись» — отдельные ветки</p>
+    <p lang="en" class="t-en">Six different user actions hide in those codes: answering questions, entering a BLIK code, accepting a SEPA agreement, passing 3DS, finishing on a partner’s site or confirming in a banking app. I made them one pattern. A yellow card at the step where the transfer stopped, with its own title and always the same button</p>
+    <p lang="ru" class="t-ru">В этих кодах прячутся шесть разных действий пользователя: ответить на вопросы, ввести код BLIK, принять соглашение SEPA, пройти 3DS, завершить оплату на сайте партнёра или подтвердить в банковском приложении. Я свела их в один паттерн. Жёлтая карточка на том шаге, где перевод остановился, свой заголовок и всегда одна и та же кнопка</p>
 
     <figure class="board-figure">
       <a href="images/statuses/process-status-map.png" target="_blank" rel="noopener">
@@ -232,10 +246,10 @@ body {
       <span lang="en" class="t-en">The Updates and Details tabs</span>
       <span lang="ru" class="t-ru">Вкладки «Статусы» и «Детали»</span>
     </h2>
-    <p lang="en" class="t-en">People open a transfer with one of two questions: <em>“what’s happening?”</em> – they want the story – or <em>“what are the details?”</em> – the transaction number, fee, payment method</p>
-    <p lang="ru" class="t-ru">Открывая перевод, человек ищет ответ на один из двух вопросов. Иногда — <em>«что с переводом?»</em>: нужна история, последовательность событий. Иногда — <em>«какие у него данные?»</em>: номер операции, комиссия, способ оплаты</p>
-    <p lang="en" class="t-en">The old screen answered only the second one. I kept it as the <strong>Details</strong> tab and added <strong>Updates</strong> next to it – the story of the transfer. The tab switch sits right under the amount, so both answers are one tap apart. The web version got the same tabs, timeline and action cards</p>
-    <p lang="ru" class="t-ru">Старый экран отвечал только на второй. Я оставила его вкладкой <strong>«Детали»</strong> и добавила рядом <strong>«Статусы»</strong> — историю перевода. Переключатель стоит сразу под суммой, так что до любого ответа одно нажатие. В веб-версии — те же вкладки, таймлайн и карточки</p>
+    <p lang="en" class="t-en">People open a transfer with one of two questions. The first is <em>“what’s happening?”</em>, and then they want the story. The second is <em>“what are the details?”</em>: the transaction number, fee, payment method</p>
+    <p lang="ru" class="t-ru">Открывая перевод, человек ищет ответ на один из двух вопросов. Первый — <em>«что с переводом?»</em>, и тогда нужна история. Второй — <em>«какие у него данные?»</em>, то есть номер операции, комиссия, способ оплаты</p>
+    <p lang="en" class="t-en">The old screen answered only the second one. And it answered it fine: at most it needed to be brought into the design system, and we left that for another task. So I kept it as the <strong>Details</strong> tab and added <strong>Updates</strong> next to it – the story of the transfer. A separate tab, so people wouldn’t get confused or hit with all the updates at once</p>
+    <p lang="ru" class="t-ru">Старый экран отвечал только на второй. И отвечал нормально: его стоило разве что привести к дизайн-системе, а это мы отложили на другую задачу. Поэтому я оставила его вкладкой <strong>«Детали»</strong> и добавила рядом <strong>«Статусы»</strong> — историю перевода. Отдельной вкладкой, чтобы люди не путались и на них не сваливались все обновления сразу</p>
 
     <div class="decisions">
       <div class="decision">
@@ -243,8 +257,8 @@ body {
         <div>
           <h3 lang="en" class="t-en">Updates tab – the story</h3>
           <h3 lang="ru" class="t-ru">Вкладка «Статусы» — история</h3>
-          <p lang="en" class="t-en">Every step has a time and a plain label – “We sent EUR”, “Recipient’s bank or wallet declined the payment”. Completed steps are green, the current one stands out, future ones are grey. Open a transfer days later and the whole sequence is there, including where it stopped and why</p>
-          <p lang="ru" class="t-ru">У каждого шага время и простая подпись — «Мы отправили евро», «Банк или кошелёк получателя отклонил платёж». Пройденные шаги зелёные, текущий выделен, будущие серые. Можно открыть перевод через несколько дней и сразу увидеть всю последовательность — в том числе где он остановился и почему</p>
+          <p lang="en" class="t-en">Every step has a time and a plain label, like “We sent EUR” or “Recipient’s bank or wallet declined the payment”. Open a transfer days later and the whole history is there, including where it stopped and why</p>
+          <p lang="ru" class="t-ru">У каждого шага время и простая подпись, например «Мы отправили евро» или «Банк или кошелёк получателя отклонил платёж». Можно открыть перевод через несколько дней и сразу увидеть всю историю, в том числе где он остановился и почему</p>
         </div>
       </div>
       <div class="decision">
@@ -252,8 +266,8 @@ body {
         <div>
           <h3 lang="en" class="t-en">Details tab – the record, unchanged</h3>
           <h3 lang="ru" class="t-ru">Вкладка «Детали» — всё как раньше</h3>
-          <p lang="en" class="t-en">The existing screen – status, explanation, buttons, transaction number, fee – moved under the second tab as it was. People who came for a receipt or a fee find it where they always did</p>
-          <p lang="ru" class="t-ru">Прежний экран — статус, объяснение, кнопки, номер операции, комиссия — целиком переехал во вторую вкладку. Кто пришёл за квитанцией или комиссией, находит их там же, где всегда</p>
+          <p lang="en" class="t-en">Status, explanation, buttons, transaction number, fee – all still there. People who came for a receipt or a fee find it where they always did</p>
+          <p lang="ru" class="t-ru">Статус, объяснение, кнопки, номер операции, комиссия — всё на месте. Кто пришёл за квитанцией или комиссией, находит их там же, где всегда</p>
         </div>
       </div>
       <div class="decision">
@@ -261,8 +275,8 @@ body {
         <div>
           <h3 lang="en" class="t-en">Action cards in the timeline</h3>
           <h3 lang="ru" class="t-ru">Карточки действий прямо в таймлайне</h3>
-          <p lang="en" class="t-en">When a transfer needs something from the user, a card with a deadline and a “Continue transfer” button appears right in the timeline, at the step where the transfer stopped – whatever the action is</p>
-          <p lang="ru" class="t-ru">Если перевод ждёт чего-то от пользователя, прямо в таймлайне, на том шаге, где он остановился, появляется карточка со сроком и кнопкой «Продолжить перевод» — какое бы действие ни требовалось</p>
+          <p lang="en" class="t-en">The card sits at the step where the transfer stopped, with a deadline and a “Continue transfer” button. One button, whatever the action is</p>
+          <p lang="ru" class="t-ru">Карточка стоит на том шаге, где перевод остановился, со сроком и кнопкой «Продолжить перевод». Кнопка одна, какое бы действие ни требовалось</p>
         </div>
       </div>
     </div>
@@ -328,11 +342,11 @@ body {
     <p lang="en" class="section-label t-en">Results</p>
     <p lang="ru" class="section-label t-ru">Результаты</p>
     <h2>
-      <span lang="en" class="t-en">People find the card and tap it in seconds</span>
-      <span lang="ru" class="t-ru">Карточку находят и нажимают за секунды</span>
+      <span lang="en" class="t-en">People find the card and tap it</span>
+      <span lang="ru" class="t-ru">Карточку находят и нажимают</span>
     </h2>
-    <p lang="en" class="t-en">Rollout started in late January 2026 and reached everyone by April. The events appeared together with the new screen, so neither the history nor the card can be compared with “before” – the one real comparison is in the next step. What the data shows is how the card works: April to September 2026, users who opened a transfer waiting for their action:</p>
-    <p lang="ru" class="t-ru">Запуск начался в конце января 2026, к апрелю новая версия была у всех. События появились вместе с новым экраном, поэтому ни историю, ни карточку сравнить с «до» не с чем — единственное настоящее сравнение — в следующем шаге. Зато по данным видно, как работает карточка: апрель–сентябрь 2026, те, кто открыл перевод, ждущий их действия:</p>
+    <p lang="en" class="t-en">Rollout started in late January 2026 and reached everyone by April. The events appeared together with the new screen, so there’s no “before” to compare with. I looked at April to September 2026, only at people who opened a transfer waiting for their action</p>
+    <p lang="ru" class="t-ru">Запуск начался в конце января 2026, к апрелю новая версия была у всех. События появились вместе с новым экраном, поэтому сравнить с «до» не с чем. Зато видно, как работает карточка. Я смотрела апрель–сентябрь 2026, только тех, кто открыл перевод, ждущий их действия</p>
 
     <div class="metrics">
       <div class="metric-tile">
@@ -341,19 +355,9 @@ body {
         <div lang="en" class="metric-label t-en">Tap “Continue transfer” within a day of seeing the card</div>
         <div lang="ru" class="metric-label t-ru">Нажимают «Продолжить перевод» в течение суток после того, как увидели карточку</div>
       </div>
-      <div class="metric-tile">
-        <div class="metric-num">9 <span lang="en" class="t-en">s</span><span lang="ru" class="t-ru">с</span></div>
-        <div class="metric-delta"><span lang="en" class="t-en">median</span><span lang="ru" class="t-ru">медиана</span></div>
-        <div lang="en" class="metric-label t-en">From seeing the card to the tap – no one has to look for it</div>
-        <div lang="ru" class="metric-label t-ru">Столько проходит от показа карточки до нажатия: искать её не приходится</div>
-      </div>
-      <div class="metric-tile">
-        <div class="metric-num">43%</div>
-        <div class="metric-delta"><span lang="en" class="t-en">card</span><span lang="ru" class="t-ru">карточка</span><i>→</i><span lang="en" class="t-en">done</span><span lang="ru" class="t-ru">готово</span></div>
-        <div lang="en" class="metric-label t-en">Finish the transfer within a day – about 6 in 10 of those who tapped</div>
-        <div lang="ru" class="metric-label t-ru">Завершают перевод в течение суток — примерно 6 из 10 нажавших</div>
-      </div>
     </div>
+    <p lang="en" class="t-en">No one has to hunt for the card: people usually tap it about ten seconds after they see it. Whether the history made it clearer where the transfer is, the numbers can’t show. The home-screen block from the next step also falls into this window. From 30 March on iOS and from July on Android, many people reached the card through it</p>
+    <p lang="ru" class="t-ru">Искать карточку не приходится: обычно её нажимают секунд через десять после того, как увидели. А стало ли людям понятнее, где перевод, цифрами не показать. В это окно попадает и блок на главной из следующего шага. С 30 марта на iOS и с июля на Android многие приходили к карточке через него</p>
 
   </section>
 </div>
@@ -367,8 +371,8 @@ body {
       <span lang="en" class="t-en">Bring people back to the transfer</span>
       <span lang="ru" class="t-ru">Вернуть человека к переводу</span>
     </h2>
-    <p lang="en" class="t-en">The card only works for people who open the transfer, and the screen itself brings no one back. That didn’t fit into this task, so in the next one – with promo codes – I added a block to the home screen: who the transfer was to and “Tap to finish your transfer”. It appears only while a transfer is waiting for action and opens its card right at that step</p>
-    <p lang="ru" class="t-ru">Карточка работает только для тех, кто открыл перевод, а сам экран никого не возвращает. В эту задачу это уже не влезло, поэтому в следующей — с промокодами — я добавила блок на главную: кому ушёл перевод и призыв его завершить. Он появляется, только пока перевод ждёт действия, и открывает его карточку сразу на этом шаге</p>
+    <p lang="en" class="t-en">The card only works for people who open the transfer, and the screen itself brings no one back. People needed to see right on the home screen that they had an unfinished transfer. That was my idea. It didn’t fit this task’s timeline, so when we broke the task down, we put it off for later. It shipped in the next task, the one with promo codes. The block appears only while a transfer is waiting for action</p>
+    <p lang="ru" class="t-ru">Карточка работает только для тех, кто открыл перевод, а сам экран никого не возвращает. Нужно было прямо на главной показать человеку, что у него есть незавершённый перевод. Это была моя идея. Только по срокам в эту задачу блок не влезал, и на декомпозиции мы отложили его на потом. Поэтому он появился в следующей задаче, с промокодами. Блок появляется, только пока перевод ждёт действия</p>
 
     <div class="screens-scroll">
       <div class="screens-row">
@@ -384,32 +388,11 @@ body {
       </div>
     </div>
 
-    <div class="metrics">
-      <div class="metric-tile">
-        <div class="metric-num">~42%</div>
-        <div class="metric-delta"><span lang="en" class="t-en">shown</span><span lang="ru" class="t-ru">показ</span><i>→</i><span lang="en" class="t-en">tap</span><span lang="ru" class="t-ru">нажатие</span></div>
-        <div lang="en" class="metric-label t-en">Tap the block after seeing it</div>
-        <div lang="ru" class="metric-label t-ru">Нажимают на блок, увидев его</div>
-      </div>
-      <div class="metric-tile">
-        <div class="metric-num">60–70%</div>
-        <div class="metric-delta"><span lang="en" class="t-en">of entries</span><span lang="ru" class="t-ru">переходов</span></div>
-        <div lang="en" class="metric-label t-en">Visits to a waiting transfer that now come through the block</div>
-        <div lang="ru" class="metric-label t-ru">Переходов в перевод, ждущий действия, теперь идут через блок</div>
-      </div>
-      <div class="metric-tile">
-        <div class="metric-num">+8 <span lang="en" class="t-en">pp</span><span lang="ru" class="t-ru">п.&nbsp;п.</span></div>
-        <div class="metric-delta">Android</div>
-        <div lang="en" class="metric-label t-en">Taps on “Continue transfer” after the block launched on Android; on iOS the share didn’t change over the same months</div>
-        <div lang="ru" class="metric-label t-ru">Нажатий «Продолжить перевод» после запуска блока на Android; на iOS за те же месяцы доля не изменилась</div>
-      </div>
-    </div>
-
     <div class="tradeoff">
       <p lang="en" class="tradeoff-label t-en">What’s next</p>
       <p lang="ru" class="tradeoff-label t-ru">Что дальше</p>
-      <p lang="en" class="t-en">Now the loss comes after the tap, when the flow goes on to the bank – a 3DS check or a redirect – and that’s where the next iteration looks</p>
-      <p lang="ru" class="t-ru">Теперь людей теряем после нажатия, когда сценарий уходит в банк — на проверку 3DS или редирект. Туда и смотрит следующая итерация</p>
+      <p lang="en" class="t-en">When I saw those 70%, the first thing I checked was how many of them got to the end. Noticeably fewer did: people were lost after the tap, once the flow went on to the bank for a 3DS check or a redirect. That’s where the next iteration was meant to look</p>
+      <p lang="ru" class="t-ru">Когда я увидела эти 70%, первым делом посмотрела, сколько из них доходит до конца. Оказалось, заметно меньше: людей теряли уже после нажатия, когда сценарий уходил в банк, на проверку 3DS или редирект. Туда и должна была смотреть следующая итерация</p>
     </div>
   </section>
 </div>
@@ -423,10 +406,10 @@ body {
       <span lang="en" class="t-en">What I learned</span>
       <span lang="ru" class="t-ru">Что я поняла</span>
     </h2>
-    <p lang="en" class="t-en">Putting the action inside the history worked: people who open the transfer find the card and tap it in seconds. But I designed for the moment someone is already on the screen. That the harder part is getting them there only showed up in the data, so the home block came a task later. Now I start with how a person will get to the screen at all</p>
-    <p lang="ru" class="t-ru">Идея встроить действие в историю сработала: кто открыл перевод, находит карточку и нажимает за секунды. Но я проектировала момент, когда человек уже на экране. Что труднее всего — привести его туда, стало видно только по данным, поэтому блок на главной появился задачей позже. Теперь я начинаю с вопроса, как человек вообще попадёт на экран</p>
-    <p lang="en" class="t-en">What I’d do differently is the measurement. The events appeared together with the new screen, so I can say how people use it, but not how much better it is than before. Next time I’d agree on the metric and add tracking to the old screen before the design starts</p>
-    <p lang="ru" class="t-ru">Что бы я сделала иначе — измерения. События появились вместе с новым экраном, поэтому я могу сказать, как им пользуются, но не насколько он лучше старого. В следующий раз я бы договорилась о метрике и добавила аналитику на старый экран до начала дизайна</p>
+    <p lang="en" class="t-en">This is my favourite case: it’s about people not worrying about their money. Putting the action inside the history worked. I came up with the home-screen block right away, but it was put off, and for a while only people who remembered the transfer themselves got to the card. Now I agree with the team early that the way to the screen is part of the same task</p>
+    <p lang="ru" class="t-ru">Этот кейс я люблю больше других: он про то, чтобы человек не нервничал за свои деньги. Идея встроить действие в историю сработала. Блок на главной я придумала сразу, но его отложили, и какое-то время до карточки добирались только те, кто сам вспомнил о переводе. Теперь я заранее договариваюсь с командой, чтобы путь к экрану входил в ту же задачу</p>
+    <p lang="en" class="t-en">What I’d do differently is the measurement. Next time I’d agree on the metric and add tracking to the old screen before the design starts</p>
+    <p lang="ru" class="t-ru">Что бы я сделала иначе — измерения. В следующий раз я бы договорилась о метрике и добавила аналитику на старый экран до начала дизайна</p>
   </section>
 
   <!-- NEXT -->
@@ -440,7 +423,7 @@ body {
 </div>
 </main>
 <script src="js/case.js?v=3589a31a"></script>
-<script src="js/scroll-reveal.js?v=b709bbaf" defer></script>
+<script src="js/scroll-reveal.js?v=5f20c115" defer></script>
 
 <script src="js/eggs.js?v=db37c77f" defer></script>
 <script src="js/count.js?v=bba18f48" data-goatcounter="https://anastasiia.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' defer></script>

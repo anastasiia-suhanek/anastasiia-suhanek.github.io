@@ -36,7 +36,7 @@
   var html =
     '<div class="nav-inner">' +
       '<a class="nav-name" href="' + nameHref + '"><span class="t-en">Anastasiia Sukhanek</span><span class="t-ru">Анастасия Сух<span class="acute">а</span>нек</span></a>' +
-      '<div class="nav-links">' +
+      '<div class="nav-links" id="nav-links">' +
         links.map(navLink).join('') +
         '<a class="nav-seg nav-seg--cta" href="' + contactHref + '">' + cta + '</a>' +
         '<div class="nav-sheet-lang">' + langToggle + '</div>' +
@@ -44,7 +44,7 @@
       '<div class="nav-actions">' +
         '<a class="nav-cta" href="' + contactHref + '">' + cta + '</a>' +
         langToggle +
-        '<button class="nav-hamburger" aria-label="Menu" onclick="toggleNav()">' +
+        '<button class="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">' +
           '<span></span><span></span><span></span>' +
         '</button>' +
       '</div>' +

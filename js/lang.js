@@ -53,23 +53,34 @@
 
   window.setLang = apply;
 
-  window.toggleNav = function () {
+  window.toggleNav = function (force, skipFocus) {
     var nav = document.querySelector('.nav');
     if (!nav) return;
-    var open = nav.classList.toggle('is-open');
+    var open = typeof force === 'boolean' ? force : !nav.classList.contains('is-open');
+    nav.classList.toggle('is-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
+    var btn = nav.querySelector('.nav-hamburger');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      var first = nav.querySelector('.nav-links a');
+      if (first) first.focus();
+    } else if (!skipFocus && nav.contains(document.activeElement) && btn) {
+      btn.focus();
+    }
   };
 
-  // Visual direction: ?style=swiss | ?style=dusk, remembered per browser
+  // Visual direction: ?style=swiss | ?style=dusk | ?style=warm, remembered per browser
   function getStyle() {
-    var q = (location.search.match(/[?&]style=(swiss|dusk|editorial)/) || [])[1];
+    var q = (location.search.match(/[?&]style=(swiss|dusk|editorial|warm)/) || [])[1];
     try {
       if (q) { localStorage.setItem('style', q); localStorage.setItem('styleSwitcher', '1'); }
       return q || localStorage.getItem('style') || 'swiss';
     } catch (e) { return q || 'swiss'; }
   }
-  var style = 'swiss';
+  var style = 'warm';
   if (style === 'swiss' || style === 'editorial') document.documentElement.classList.add(style);
+  // Warm reuses the Swiss layout and re-skins it: cream paper, Onest + Pangolin, hand-drawn details (css/warm.css)
+  if (style === 'warm') document.documentElement.classList.add('swiss', 'warm');
   document.documentElement.setAttribute('data-theme', style === 'dusk' ? 'dark' : 'light');
 
   // Set immediately to avoid flash of wrong language
@@ -81,10 +92,10 @@
     var hasSwitcher = false;
     try { hasSwitcher = false; } catch (e) {}
     if (hasSwitcher) {
-      var names = { dusk: 'Dusk', swiss: 'Swiss', editorial: 'Editorial' };
+      var names = { dusk: 'Dusk', swiss: 'Swiss', editorial: 'Editorial', warm: 'Warm' };
       var a = document.createElement('div');
       a.setAttribute('style', 'position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;gap:1px;font:500 12px/1 -apple-system,sans-serif;background:#0B0B0B;padding:1px');
-      ['dusk', 'swiss', 'editorial'].forEach(function (k) {
+      ['dusk', 'swiss', 'editorial', 'warm'].forEach(function (k) {
         var l = document.createElement('a');
         l.href = location.pathname + '?style=' + k + location.hash;
         l.textContent = names[k];
@@ -96,10 +107,13 @@
     // Close mobile nav when any nav link is tapped
     document.querySelectorAll('.nav-links a').forEach(function (link) {
       link.addEventListener('click', function () {
-        var nav = document.querySelector('.nav');
-        if (nav) nav.classList.remove('is-open');
-        document.body.style.overflow = '';
+        window.toggleNav(false, true);
       });
+    });
+    // Escape closes the sheet and returns focus to the button
+    document.addEventListener('keydown', function (e) {
+      var nav = document.querySelector('.nav');
+      if (e.key === 'Escape' && nav && nav.classList.contains('is-open')) window.toggleNav(false);
     });
   });
 })();

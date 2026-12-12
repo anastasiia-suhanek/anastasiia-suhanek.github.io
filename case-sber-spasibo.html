@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <meta charset="UTF-8">
-<style>html.fx-develop::after,html.fx-dim::after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none}html.fx-develop::after{background:#fff;animation:fx-develop .9s cubic-bezier(.2,.7,.2,1) forwards}html.fx-dim::after{background:#0B0907;opacity:0;animation:fx-dim .45s ease-in forwards}@keyframes fx-develop{to{opacity:0}}@keyframes fx-dim{to{opacity:1}}</style>
-<script>(function(){var d=document.documentElement,m=matchMedia('(prefers-reduced-motion: reduce)').matches;try{if(sessionStorage.getItem('fx')==='develop'){sessionStorage.removeItem('fx');if(!m)d.classList.add('fx-develop')}}catch(e){}if(m)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.origin!==location.origin||!/\/hello\/(index\.html)?$/.test(a.pathname))return;e.preventDefault();d.classList.remove('fx-develop');d.classList.add('fx-dim');setTimeout(function(){location.href=a.href},450)});addEventListener('pageshow',function(){d.classList.remove('fx-dim')})})();</script>
 <link rel="canonical" href="https://anastasiia-suhanek.github.io/case-sber-spasibo.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image-swiss.png", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-ru="Геймификация в Сбере — Анастасия Суханек">Gamification at Sber – Anastasiia Sukhanek</title>
 <meta name="description" content="Case study: games and tasks in the SberSpasibo loyalty programme, and moving it from the app to the web" data-ru="Кейс: игры и задания в программе лояльности СберСпасибо и её переезд из приложения в веб">
@@ -18,14 +16,14 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/lang.js?v=3b05f971"></script>
+<script src="js/lang.js?v=6d974462"></script>
 <script src="js/motion.js?v=feaea849"></script>
-<link rel="stylesheet" href="css/tokens.css?v=95974166">
+<link rel="stylesheet" href="css/tokens.css?v=0ee5f2a5">
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
 <link rel="stylesheet" href="css/buttons.css?v=7ea5eaea">
 <link rel="stylesheet" href="css/base.css?v=3ed26907">
-<link rel="stylesheet" href="css/case.css?v=66a26158">
-<link rel="stylesheet" href="css/site.css?v=b8223bf4">
+<link rel="stylesheet" href="css/case.css?v=e6d260ea">
+<link rel="stylesheet" href="css/site.css?v=79093008">
 
 <style>
 img { max-width: 100%; display: block; }
@@ -134,13 +132,14 @@ html.swiss .web-shots img { box-shadow: none; }
 
 </style>
 <link rel="stylesheet" href="css/glass.css?v=4812ed06">
-<link rel="stylesheet" href="css/swiss.css?v=cea25611">
-<link rel="stylesheet" href="css/grid.css?v=097db4b5">
+<link rel="stylesheet" href="css/swiss.css?v=44d8a808">
+<link rel="stylesheet" href="css/grid.css?v=df4cd46a">
 <link rel="stylesheet" href="css/motion.css?v=187d3120">
+<link rel="stylesheet" href="css/warm.css?v=8282831e">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>
-<script src="js/nav.js?v=5e2fdde5"></script>
+<script src="js/nav.js?v=2f773883"></script>
 <main>
 
 <!-- HERO -->
@@ -151,10 +150,15 @@ html.swiss .web-shots img { box-shadow: none; }
       <span lang="en" class="t-en">SberSpasibo: games that make bonuses worth spending</span>
       <span lang="ru" class="t-ru">СберСпасибо: игры, ради которых тратят бонусы</span>
     </h1>
-    <p lang="en" class="hero-desc t-en">SberSpasibo is Sber’s loyalty programme: people earn bonuses for paying by card and spend them with partners. Many earned bonuses but didn’t come back to use them. I designed games and tasks around the bonuses, and when the app left the stores, moved the whole thing to the web</p>
-    <p lang="ru" class="hero-desc t-ru">СберСпасибо — программа лояльности Сбера: бонусы начисляются за оплату картой, а потратить их можно у партнёров. Многие копили бонусы, но не возвращались, чтобы их потратить. Я спроектировала игры и задания вокруг бонусов, а когда приложение пропало из сторов, перенесла всё это в веб</p>
+    <p lang="en" class="hero-desc t-en">SberSpasibo is Sber’s loyalty programme: people earn bonuses for paying by card and spend them with partners. The main thing the team and I built for it was a section that brings bonuses, tasks and game progress into one place. We shipped it, and a few weeks later the app was removed from the stores, so we had to move to the web in a hurry. I also redesigned two of the games, Sea Treasures and SberPrimeCity</p>
+    <p lang="ru" class="hero-desc t-ru">СберСпасибо — программа лояльности Сбера: бонусы начисляются за оплату картой, а тратятся у партнёров. Главное, что мы с командой для неё сделали, — раздел, где собраны все бонусы, задания и прогресс по играм. Раздел выкатили, а через несколько недель приложение удалили из сторов, и пришлось срочно переезжать в веб. А ещё я делала редизайн «Морских сокровищ» и SberPrimeCity</p>
+    <dl class="case-brief">
+      <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">Tasks, bonuses and progress lived inside each game, so people missed events they didn’t know about</span><span lang="ru" class="t-ru">Задания, бонусы и прогресс жили внутри каждой игры, и люди пропускали события, о которых не знали</span></dd></div>
+      <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">A Games section where tasks give moves and moves are spent in the games. Plus redesigns of Sea Treasures and SberPrimeCity</span><span lang="ru" class="t-ru">Раздел «Игры», где задания дают ходы, а ходы тратятся в играх. И редизайн «Морских сокровищ» и SberPrimeCity</span></dd></div>
+      <div><dt><span lang="en" class="t-en">What changed</span><span lang="ru" class="t-ru">Что изменилось</span></dt><dd><span lang="en" class="t-en">After the redesigns, people spend bonuses three times as often in Sea Treasures and one and a half times as often in SberPrimeCity. The section itself has no numbers, because the app was removed from the stores a few weeks after launch</span><span lang="ru" class="t-ru">После редизайна бонусы стали тратить в 3 раза чаще в «Морских сокровищах» и в 1,5 раза чаще в SberPrimeCity. По самому разделу цифр нет, потому что через несколько недель после запуска приложение удалили из сторов</span></dd></div>
+    </dl>
     <dl class="case-facts">
-      <div><dt><span lang="en" class="t-en">My role</span><span lang="ru" class="t-ru">Моя роль</span></dt><dd><span lang="en" class="t-en">Lead designer with product scope: 4 game products – SberPrimeCity, Sea Treasures, Wheel of Fortune and Catch My Word – from research and game mechanics to the app and web screens. Ran the interviews and usability tests and managed the contractors' design work</span><span lang="ru" class="t-ru">Ведущий дизайнер с продуктовыми задачами: 4 игровых продукта — SberPrimeCity, «Морские сокровища», «Колесо удачи» и «Ловлю на слове» — от исследования и игровых механик до экранов приложения и веба. Проводила интервью и юзабилити-тесты, руководила работой подрядчиков</span></dd></div>
+      <div><dt><span lang="en" class="t-en">My role</span><span lang="ru" class="t-ru">Моя роль</span></dt><dd><span lang="en" class="t-en">Lead designer with product scope: the Games section and 4 game products (SberPrimeCity, Sea Treasures, Wheel of Fortune and Catch My Word). Worked on the research, game mechanics and screens for the app and web. Ran the interviews and usability tests and managed the contractors’ design work</span><span lang="ru" class="t-ru">Ведущий дизайнер с продуктовыми задачами: раздел «Игры» и 4 игровых продукта (SberPrimeCity, «Морские сокровища», «Колесо удачи» и «Ловлю на слове»). Делала исследования, игровые механики и экраны для приложения и веба. Проводила интервью и юзабилити-тесты, руководила работой подрядчиков</span></dd></div>
       <div><dt><span lang="en" class="t-en">Team</span><span lang="ru" class="t-ru">Команда</span></dt><dd><span lang="en" class="t-en">Product manager, project manager, backend and front-end developers, marketing, copywriters</span><span lang="ru" class="t-ru">Продакт-менеджер, проджект-менеджер, бэкенд- и фронтенд-разработчики, маркетинг, копирайтеры</span></dd></div>
       <div><dt><span lang="en" class="t-en">Timeline</span><span lang="ru" class="t-ru">Сроки</span></dt><dd><span lang="en" class="t-en">Jan 2022 – Aug 2023</span><span lang="ru" class="t-ru">Январь 2022 — август 2023</span></dd></div>
       <div><dt><span lang="en" class="t-en">Platforms</span><span lang="ru" class="t-ru">Платформы</span></dt><dd><span lang="en" class="t-en">App, then web</span><span lang="ru" class="t-ru">Приложение, потом веб</span></dd></div>
@@ -168,15 +172,13 @@ html.swiss .web-shots img { box-shadow: none; }
     <p lang="en" class="section-label t-en">Context</p>
     <p lang="ru" class="section-label t-ru">Контекст</p>
     <h2>
-      <span lang="en" class="t-en">Bonuses piled up, people didn’t come back</span>
-      <span lang="ru" class="t-ru">Бонусы копились, а люди не возвращались</span>
+      <span lang="en" class="t-en">Tasks and progress were scattered across the games</span>
+      <span lang="ru" class="t-ru">Задания и прогресс были разбросаны по играм</span>
     </h2>
-    <p lang="en" class="t-en">People had bonuses but no reason to open the programme regularly. There were no missions or challenges to come back for, and it wasn’t clear how to earn bonuses or what to spend them on</p>
-    <p lang="ru" class="t-ru">Бонусы у людей были, а повода регулярно заходить в программу — нет. Ни заданий, ни испытаний, ради которых стоило бы вернуться, и непонятно, как заработать бонусы и на что их потратить</p>
-    <p lang="en" class="t-en">Midway through, the task changed: the app was removed from the stores, and the programme had to keep working on the web – quickly and without a personal account</p>
-    <p lang="ru" class="t-ru">По ходу работы задача поменялась: приложение удалили из сторов, и программе нужно было продолжить работу в вебе — быстро и без личного кабинета</p>
-    <blockquote lang="en" class="insight t-en">Give people a reason to come back – and make it obvious what their bonuses can buy</blockquote>
-    <blockquote lang="ru" class="insight t-ru">Дать человеку повод вернуться — и показать, что можно получить за бонусы</blockquote>
+    <p lang="en" class="t-en">Tasks, bonuses, progress and challenges lived inside each game separately. People got lost. They missed great events simply because they didn’t know they had to open that game</p>
+    <p lang="ru" class="t-ru">Задания, бонусы, прогресс и челленджи жили внутри каждой игры отдельно. Люди терялись. И пропускали классные события просто потому, что не знали, что надо зайти в игру</p>
+    <blockquote lang="en" class="insight t-en">People shouldn’t have to remember which game a task lives in</blockquote>
+    <blockquote lang="ru" class="insight t-ru">Человек не должен помнить, в какой игре искать задание</blockquote>
   </section>
 
   <!-- APPROACH -->
@@ -193,8 +195,8 @@ html.swiss .web-shots img { box-shadow: none; }
         <div>
           <h3 lang="en" class="t-en">A task list with a clear reward</h3>
           <h3 lang="ru" class="t-ru">Список заданий с понятной наградой</h3>
-          <p lang="en" class="t-en">Partner tasks – pay with a Sber card at a store, subscribe to Okko – each shows what it gives: +1 or +2 moves. Open a task and you see the deadline and which games the moves work in</p>
-          <p lang="ru" class="t-ru">Задания партнёров — оплатить картой Сбера в магазине, оформить подписку Okko — сразу показывают, что за них дадут: +1 или +2 хода. В самом задании видно срок и в каких играх эти ходы пригодятся</p>
+          <p lang="en" class="t-en">Partner tasks (pay with a Sber card at a store, subscribe to Okko) each show what they give: +1 or +2 moves. Open a task and you see the deadline and which games the moves work in</p>
+          <p lang="ru" class="t-ru">Задания партнёров (оплатить картой Сбера в магазине, оформить подписку Okko) сразу показывают, что за них дадут: +1 или +2 хода. В самом задании видно срок и в каких играх эти ходы пригодятся</p>
         </div>
       </div>
       <div class="decision">
@@ -202,8 +204,8 @@ html.swiss .web-shots img { box-shadow: none; }
         <div>
           <h3 lang="en" class="t-en">Games in one place</h3>
           <h3 lang="ru" class="t-ru">Все игры в одном месте</h3>
-          <p lang="en" class="t-en">A Games section with every game, a picture and one line of rules each, and the bonuses already won on top. From there it’s one tap to play</p>
-          <p lang="ru" class="t-ru">Раздел «Игры»: все игры с картинкой и правилами в одну строку, а сверху — сколько бонусов уже выиграно. Оттуда до игры одно нажатие</p>
+          <p lang="en" class="t-en">The Games section gathers everything that used to be scattered across the games. Every game with a picture and one line of rules, and the bonuses already won on top. Any game is one tap away</p>
+          <p lang="ru" class="t-ru">Раздел «Игры» собирает всё, что раньше было разбросано по играм. Все игры с картинкой и правилами в одну строку, а сверху — сколько бонусов уже выиграно. До любой игры одно нажатие</p>
         </div>
       </div>
       <div class="decision">
@@ -242,7 +244,7 @@ html.swiss .web-shots img { box-shadow: none; }
         </div>
       </div>
       <div class="screen-item">
-        <img style="aspect-ratio: auto 651 / 1410;" src="images/sber/app-all-games.png" alt="All games: SberPrimeCity, Aktivisaction, Target Practice, Number Game, Sea Treasures, Basketball" data-alt-ru="Все игры: SberPrimeCity, «Морские сокровища» и ещё четыре" loading="lazy">
+        <img style="aspect-ratio: auto 651 / 1410;" src="images/sber/app-all-games.png" alt="All games: SberPrimeCity, AktiVisaction, Target Practice, Number Game, Sea Treasures, Basketball" data-alt-ru="Все игры: SberPrimeCity, «Морские сокровища» и ещё четыре" loading="lazy">
         <div class="screen-cap">
           <strong lang="en" class="t-en">All games</strong>
           <strong lang="ru" class="t-ru">Все игры</strong>
@@ -299,17 +301,33 @@ html.swiss .web-shots img { box-shadow: none; }
   </div>
 </div>
 
+<!-- RESEARCH -->
+<div class="container">
+  <section class="section">
+    <p lang="en" class="section-label t-en">Research</p>
+    <p lang="ru" class="section-label t-ru">Исследование</p>
+    <h2>
+      <span lang="en" class="t-en">People had to read a task several times</span>
+      <span lang="ru" class="t-ru">Задание перечитывали по несколько раз</span>
+    </h2>
+    <p lang="en" class="t-en">Research with 50+ respondents, usability tests on clickable prototypes and heatmaps. With the prototypes we checked whether people understood what a finished task would give them, whether progress keeps them motivated and whether the simpler reward system is easier to understand</p>
+    <p lang="ru" class="t-ru">Исследование на 50+ респондентах, юзабилити-тесты на кликабельных прототипах и тепловые карты. На прототипах проверяли, понятно ли, что дадут за выполненное задание, мотивирует ли прогресс и понятнее ли упрощённая система наград</p>
+    <p lang="en" class="t-en">People found the task right away and understood the reward. The task itself was another story. They read it again and again before they got what to do. So the task copy needed more work, and some places needed hints</p>
+    <p lang="ru" class="t-ru">Где задание и что за него дадут, люди понимали сразу. А вот само задание перечитывали по несколько раз, прежде чем понять, что делать. Поняли, что над текстами заданий надо ещё поработать, а местами нужны подсказки</p>
+  </section>
+</div>
+
 <!-- WEB -->
 <div class="container">
   <section class="section">
     <p lang="en" class="section-label t-en">From app to web</p>
     <p lang="ru" class="section-label t-ru">Из приложения в веб</p>
     <h2>
-      <span lang="en" class="t-en">The same games, without a personal account</span>
-      <span lang="ru" class="t-ru">Те же игры, но без личного кабинета</span>
+      <span lang="en" class="t-en">The same games, without personalisation</span>
+      <span lang="ru" class="t-ru">Те же игры, но без персонализации</span>
     </h2>
-    <p lang="en" class="t-en">When the app was removed from the stores, the games had to live on the web. Instead of building a personal account there, we kept the core – games, tasks and rewards – and made them work without it. That’s what let the web version launch fast</p>
-    <p lang="ru" class="t-ru">Когда приложение удалили из сторов, игры должны были переехать в веб. Вместо того чтобы делать там личный кабинет, мы оставили главное — игры, задания и награды — и сделали так, чтобы они работали без него. Благодаря этому веб-версия вышла быстро</p>
+    <p lang="en" class="t-en">When the app was removed from the stores, the move to the web was pretty much an emergency. We didn’t move the whole section. We kept the games, tasks and rewards. Then we made them work without the section. It landed in a cut-down form, but it landed fast</p>
+    <p lang="ru" class="t-ru">Когда приложение удалили из сторов, в веб пришлось переезжать довольно экстренно. Раздел целиком мы переносить не стали. Оставили игры, задания и награды. И сделали так, чтобы они работали без раздела. Приехали в сокращённом виде, зато быстро</p>
 
     <div class="web-shots">
       <figure>
@@ -331,34 +349,27 @@ html.swiss .web-shots img { box-shadow: none; }
     <div class="tradeoff">
       <p lang="en" class="tradeoff-label t-en">Trade-off</p>
       <p lang="ru" class="tradeoff-label t-ru">Компромисс</p>
-      <p lang="en" class="t-en">Without an account, the web version lost personalisation: no tasks picked for you and no progress history. We accepted it to keep the programme running while the app was gone</p>
-      <p lang="ru" class="t-ru">Без личного кабинета веб-версия потеряла персонализацию: нет заданий, подобранных под человека, и нет истории прогресса. Мы пошли на это, чтобы программа продолжала работать, пока приложения нет</p>
+      <p lang="en" class="t-en">Without the section, the web lost tasks picked for you and the progress history. We accepted it to keep the programme running while the app was gone</p>
+      <p lang="ru" class="t-ru">Без раздела в вебе не стало заданий, подобранных под человека, и истории прогресса. Мы пошли на это, чтобы программа продолжала работать, пока приложения нет</p>
     </div>
   </section>
 </div>
 
-<!-- RESEARCH & RESULTS -->
+<!-- RESULTS -->
 <div class="container">
-  <section class="section">
-    <p lang="en" class="section-label t-en">Research</p>
-    <p lang="ru" class="section-label t-ru">Исследование</p>
-    <h2>
-      <span lang="en" class="t-en">Every mechanic was tested before launch</span>
-      <span lang="ru" class="t-ru">Каждую механику проверяли до запуска</span>
-    </h2>
-    <p lang="en" class="t-en">Research with 50+ respondents, usability tests on clickable prototypes and heatmaps. With the prototypes we checked whether tasks bring people back, whether progress keeps them motivated and whether the simpler reward system is easier to understand</p>
-    <p lang="ru" class="t-ru">Исследование на 50+ респондентах, юзабилити-тесты на кликабельных прототипах и тепловые карты. На прототипах проверяли, возвращают ли задания людей, мотивирует ли прогресс и понятнее ли упрощённая система наград</p>
-  </section>
-
   <section class="section" id="results">
     <p lang="en" class="section-label t-en">Results</p>
     <p lang="ru" class="section-label t-ru">Результаты</p>
     <h2>
-      <span lang="en" class="t-en">People started spending their bonuses</span>
-      <span lang="ru" class="t-ru">Бонусы начали тратить</span>
+      <span lang="en" class="t-en">In two games, people spend bonuses more often</span>
+      <span lang="ru" class="t-ru">В двух играх бонусы стали тратить чаще</span>
     </h2>
-    <p lang="en" class="t-en">Internal analytics. The baseline isn’t published, so read these as upper estimates.</p>
-    <p lang="ru" class="t-ru">Внутренняя аналитика. База сравнения не опубликована, поэтому это верхняя оценка.</p>
+    <p lang="en" class="t-en">There are no numbers for the section itself: it lived in the app for a few weeks and reached the web in a cut-down form. The numbers come from my redesigns of Sea Treasures and SberPrimeCity</p>
+    <p lang="ru" class="t-ru">По самому разделу цифр нет: в приложении он прожил несколько недель, а в веб приехал в сокращённом виде. Цифры есть по редизайну «Морских сокровищ» и SberPrimeCity</p>
+    <p lang="en" class="t-en">Sea Treasures started out as a naval battle game. In February 2022 a game about sinking ships became inappropriate, and we had to rework it in a hurry. On the Games screen above it still goes by its old name, Naval Battle</p>
+    <p lang="ru" class="t-ru">«Морские сокровища» сначала были морским боем. В феврале 2022 года игра про потопление кораблей стала неуместной, и её пришлось срочно переделывать. На экране «Игры» выше у неё ещё старое название, Naval Battle</p>
+    <p lang="en" class="t-en">From internal analytics, reviewed together with the product manager</p>
+    <p lang="ru" class="t-ru">Внутренняя аналитика, смотрели вместе с продактом</p>
     <div class="metrics">
       <div class="metric-tile">
         <div class="metric-num">×3</div>
@@ -379,14 +390,14 @@ html.swiss .web-shots img { box-shadow: none; }
   <section class="next-case">
     <p lang="en" class="next-label t-en">Next case</p>
     <p lang="ru" class="next-label t-ru">Следующий кейс</p>
-    <a href="case-profee-verification.html" class="next-link">
-      <span lang="en" class="t-en">KYC verification: from email to app&nbsp;<span class="next-arrow" aria-hidden="true">→</span></span><span lang="ru" class="t-ru">KYC-верификация: из письма в приложение&nbsp;<span class="next-arrow" aria-hidden="true">→</span></span>
+    <a href="case-eaveai.html" class="next-link">
+      <span lang="en" class="t-en">EaveAI: a Telegram mini app for X Spaces&nbsp;<span class="next-arrow" aria-hidden="true">→</span></span><span lang="ru" class="t-ru">EaveAI: мини-приложение в Telegram для X Spaces&nbsp;<span class="next-arrow" aria-hidden="true">→</span></span>
     </a>
   </section>
 </div>
 </main>
 <script src="js/case.js?v=3589a31a"></script>
-<script src="js/scroll-reveal.js?v=b709bbaf" defer></script>
+<script src="js/scroll-reveal.js?v=5f20c115" defer></script>
 
 <script src="js/eggs.js?v=db37c77f" defer></script>
 <script src="js/count.js?v=bba18f48" data-goatcounter="https://anastasiia.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' defer></script>

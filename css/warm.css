@@ -1,0 +1,351 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   WARM — "warm sketch" skin over the Swiss layout.
+   Active when <html class="swiss warm"> (lang.js, ?style=warm).
+   Cream paper, Onest for text, Pangolin for handwritten notes,
+   ink outlines, small doodles, an illustration of the author.
+   Only re-skins: every rule is scoped to html.warm, Swiss stays as is.
+   Linked last on every page.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@import url('../fonts/warm.css');
+
+/* ── Tokens ── */
+html.warm {
+  /* Layer 1: palette. Read only inside this block; components use the semantic layer below */
+  --paper:    #F8F0E3;   /* sampled from the illustration background, so it melts into the page */
+  --ink:      #1F1B16;
+  --coral:    #BD3F28;   /* text accent: 4.75:1 on paper, 4.5:1 on --bg-alt, 5.3:1 on cards (AA for small text) */
+  --orange:   #E5793A;   /* doodles only */
+  --pink:     #EFA9C3;
+  --blue:     #8EA6DE;
+  --butter:   #FFD66B;
+  --marigold: #F2C12E;   /* big marker flowers, decoration only */
+
+  /* Layer 2: semantic */
+  --bg:       var(--paper);
+  --bg-deep:  #EFE6D7;
+  --bg-alt:   #F3EADC;
+  --bg-card:  #FFFDF9;
+  --bg-inverse:   var(--ink);     /* filled button */
+  --text-inverse: var(--paper);   /* text on --bg-inverse */
+
+  --text:     var(--ink);
+  --text-mid: #4A433B;   /* 8.6:1 on paper */
+  --text-dim: #675E53;   /* 5.6:1 on paper */
+
+  --border:        #E2D7C6;
+  --border-strong: var(--ink);
+  --rule:          #E2D7C6;
+
+  --accent:       var(--coral);
+  --accent-hover: #A93620;
+  --accent-ink:   #FFFFFF;
+  --accent-soft:  rgba(189, 63, 40, 0.10);
+  --m-text:       var(--accent);
+  --highlight:    var(--butter);  /* marker under words, text selection, the CV card */
+
+  --doodle-bloom:   var(--marigold);
+  --doodle-star:    var(--orange);
+  --doodle-rainbow: var(--blue);
+
+  --orb-1: var(--bg); --orb-2: var(--bg); --orb-3: var(--bg);
+  --glass-fill: var(--bg-card);
+  --glass-line: var(--border);
+
+  /* Swiss zeroes the radius scale; Warm brings back the tokens.css values under the same names */
+  --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px; --r-2xl: 24px; --r-3xl: 32px; --r-pill: 999px;
+
+  /* Text uses the grid.css scale (--ts-* / --lh-*); every size and line height is a multiple of 4 */
+  --ts-hand: 20px;         --lh-hand: 24px;         /* notes and captions on the art; headings use --ts-heading, card links --ts-body */
+  --ts-num: 40px;          --lh-num: 40px;          /* proof numbers, same as the case list numbers on tablets */
+  --ts-hero: 56px;         --lh-hero: 60px;         /* home hero heading: one step under the 64 title; below 1200 it follows --ts-title */
+
+  --line: 2px solid var(--border-strong);
+  --pop:  4px 4px 0 var(--border-strong);
+
+  background: var(--bg);
+}
+/* Fonts: grid.css sets them in html.swiss.g4 (0,2,1), so html.warm alone loses to Inter.
+   html.warm.g4 has the same weight and is linked later; html.warm covers ?grid=0 */
+html.warm,
+html.warm.g4 {
+  --f-display: 'Onest', 'Helvetica Neue', Arial, sans-serif;
+  --f-sans:    'Onest', 'Helvetica Neue', Arial, sans-serif;
+  --f-hand:    'Pangolin', 'Onest', sans-serif;   /* print-style hand with Cyrillic, one weight (400); replaced Caveat 2026-12-11 */
+}
+@media (max-width: 1200px) { html.warm { --ts-hero: var(--ts-title); --lh-hero: var(--lh-title); } }
+@media (max-width: 580px)  { html.warm { --ts-num: 32px; --lh-num: 36px; } }
+html.warm body { background: var(--bg); color: var(--text); font-family: var(--f-sans); }
+html.warm ::selection { background: var(--highlight); color: var(--text); }
+
+/* ── Type: friendly and bold instead of tight and medium ── */
+html.warm .hero-name,
+html.warm .about-headline,
+html.warm .about-text h2,
+html.warm .contact-text h2,
+html.warm .section h2,
+html.warm .hero h1 { font-weight: var(--fw-heavy); letter-spacing: var(--ls-display); }
+html.warm .work-title,
+html.warm .hero-feature-title,
+html.warm .footer-name,
+html.warm .next-link,
+html.warm .screen-group-head h3,
+html.warm .decision h3 { font-weight: var(--fw-bold); letter-spacing: var(--ls-tight); }
+html.warm .metric-num,
+html.warm .outcome-num,
+html.warm .principle-num { font-weight: var(--fw-heavy); letter-spacing: var(--ls-display); }
+
+/* ── Nav: the contact link becomes an outlined pill ── */
+html.warm .nav { background: color-mix(in srgb, var(--bg) 92%, transparent); }
+/* g4 in the selector: grid.css resets html.swiss.g4 .nav-cta to a bare link (no border, no padding) */
+html.warm.g4 .nav-cta { border: var(--line); border-radius: var(--r-pill); padding: var(--space-2) var(--space-4); }
+
+/* ━━ Home hero ━━ */
+.wm { display: none; }
+html.warm .hero > .sw,
+html.warm .hero > .hero-inner { display: none !important; }
+html.warm .wm {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--space-10); align-items: center;
+  max-width: var(--max-w); margin: 0 auto; padding: var(--space-16) var(--gutter) var(--space-12); box-sizing: border-box;
+}
+.wm h1, html.warm .hero .wm h1 { margin: 0; font-family: var(--f-display); font-size: var(--ts-hero); font-weight: var(--fw-heavy); line-height: var(--lh-hero); letter-spacing: var(--ls-display); color: var(--text); text-wrap: balance; }
+.wm-wob { display: inline-block; transform: rotate(-4deg) translateY(-4px); color: var(--accent); }
+.wm-hl { background: linear-gradient(transparent 60%, var(--highlight) 60%, var(--highlight) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.wm-sub { margin: var(--space-6) 0 0; max-width: 32em; font-size: var(--ts-lead); line-height: var(--lh-lead); color: var(--text-mid); }
+.wm-btns { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.wm-btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-4) var(--space-7); border: var(--line); border-radius: var(--r-pill); font-size: var(--ts-body); line-height: var(--lh-body); font-weight: var(--fw-semibold); color: var(--text); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.wm-btn--fill { background: var(--bg-inverse); color: var(--text-inverse); }
+.wm-btn:hover { transform: translate(-2px, -2px); box-shadow: var(--pop); }
+.wm-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.wm-art { position: relative; aspect-ratio: 1; max-width: 520px; justify-self: end; width: 100%; }
+.wm-art > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: contain;
+  /* soft edges: the illustration's paper fades into the page instead of showing a box */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
+.wm-note {
+  position: absolute; right: calc(-1 * var(--space-4)); top: -8%; transform: rotate(5deg); z-index: 2;
+  padding: var(--space-3) var(--space-4); background: var(--bg-card); border: var(--line); box-shadow: var(--pop);
+  font-family: var(--f-hand); font-size: var(--ts-hand); line-height: var(--lh-hand); font-weight: var(--fw-regular); text-align: center; color: var(--text);
+}
+.wm-note small { display: block; margin-bottom: var(--space-1); font-family: var(--f-sans); font-size: var(--ts-caption); line-height: var(--lh-caption); font-weight: var(--fw-semibold); letter-spacing: var(--ls-wider); text-transform: uppercase; }
+.wm-cap { position: absolute; z-index: 2; left: 0; top: 28%; max-width: 30%; margin: 0; transform: rotate(-6deg); font-family: var(--f-hand); font-size: var(--ts-hand); line-height: var(--lh-hand); font-weight: var(--fw-regular); color: var(--text-mid); }
+.wm-cap svg { display: block; width: 40px; height: 28px; margin: var(--space-1) 0 0 40%; }
+.wm-doodle { position: absolute; z-index: 2; pointer-events: none; }
+.wm-doodle--star { left: 6%; top: 8%; width: 56px; }
+.wm-doodle--rainbow { left: 4%; bottom: 6%; width: 96px; }
+/* Big marker flowers behind the scene: multiply lets the yellow sit on the illustration's paper like one drawing */
+.wm-bloom { position: absolute; z-index: 1; pointer-events: none; color: var(--doodle-bloom); mix-blend-mode: multiply; }
+.wm-bloom--a { left: -16%; top: -14%; width: 48%; transform: rotate(-8deg); }
+.wm-bloom--b { right: -14%; top: 38%; width: 30%; transform: rotate(16deg); }
+html.warm .hero { overflow-x: clip; }
+
+/* Proof: four numbers as cards that open their case */
+.wm-proof { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin-top: 0; }
+.wm-card { display: flex; flex-direction: column; padding: var(--space-5) var(--space-5) var(--space-6); background: var(--bg-card); border: var(--line); border-radius: var(--r-2xl); color: var(--text); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.wm-card:nth-child(odd) { transform: rotate(-1deg); }
+.wm-card:nth-child(even) { transform: rotate(1deg); }
+.wm-card:hover { transform: rotate(0) translate(-2px, -2px); box-shadow: var(--pop); }
+.wm-card b { display: block; font-size: var(--ts-num); font-weight: var(--fw-heavy); line-height: var(--lh-num); letter-spacing: var(--ls-display); }
+.wm-card > span { display: block; margin-top: var(--space-2); font-size: var(--ts-body); line-height: var(--lh-body); color: var(--text-mid); }
+.wm-card i { display: block; margin-top: auto; padding-top: var(--space-3); /* auto: the link sits at the card's bottom, level across a row */ font-style: normal; font-family: var(--f-hand); font-size: var(--ts-body); line-height: var(--lh-body); font-weight: var(--fw-regular); color: var(--accent); }
+
+@media (max-width: 900px) {
+  html.warm .wm { grid-template-columns: 1fr; padding-top: var(--s4); gap: var(--space-6); }
+  .wm-art { justify-self: center; max-width: 420px; order: -1; }
+  .wm-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  /* Phones: text and buttons first, so «View work» sits in the first screen (it fell below 844 px with the art on top) */
+  html.warm .wm { padding-top: var(--space-8); }
+  .wm-art { order: 0; margin-top: var(--space-16); }
+  .wm-note { right: 0; top: -16%; } /* above the hair line, not over the face */
+  .wm-bloom--a { left: -4%; top: -8%; width: 40%; } /* inside the 390 px screen, not cut by the edge */
+  .wm-bloom--b { right: -4%; width: 24%; }
+  .wm-note, .wm-cap { font-size: var(--ts-body); line-height: var(--lh-body); }
+  .wm-card > span { font-size: var(--ts-caption); line-height: var(--lh-caption); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-btn, .wm-card { transition: none; }
+}
+
+/* ━━ Case list: rows become cards on paper ━━ */
+html.warm .hero .rb { border-top: 0; }
+html.warm.g4 .hero .rb { margin-top: var(--space-12) !important; }
+html.warm .rb-head { border-bottom: 0; }
+/* grid.css pins captions with !important under .g4, so the handwritten title has to as well */
+html.warm.g4 .rb .rb-title { font-family: var(--f-hand); font-size: var(--ts-heading) !important; font-weight: var(--fw-regular); line-height: var(--lh-heading) !important; letter-spacing: var(--ls-normal) !important; text-transform: none; }
+/* Bento: Profee (.rb-wide) runs across with its cover on the left, the other cases sit in two columns, cover on top.
+   Covers are full-bleed, cut off from the text by the ink line; the result (number + what it counts) closes each card */
+html.warm .rb-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-6); }
+html.warm .rb-list > li { display: grid; }
+html.warm .rb-list > .rb-wide { grid-column: 1 / -1; }
+/* grid.css pins row padding and gaps with !important under .g4 */
+html.warm.g4 .rb .rb-row { padding: 0 !important; row-gap: var(--space-2) !important; column-gap: var(--space-4) !important; }
+html.warm .rb-row {
+  grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto;
+  grid-template-areas: "cover cover" "meta meta" "case case" "excerpt excerpt" "num label";
+  align-items: start; overflow: hidden;
+  background: var(--bg-card); border: var(--line); border-radius: var(--r-2xl);
+  transition: transform .15s, box-shadow .15s;
+}
+html.warm .rb-cover { grid-area: cover; display: block; aspect-ratio: 1200 / 628; overflow: hidden; border-bottom: var(--line); background: var(--bg-deep); }
+html.warm .rb-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+html.warm .rb-meta { margin: var(--space-5) var(--space-6) 0; align-self: start; }
+html.warm .rb-case, html.warm .rb-excerpt { margin-inline: var(--space-6); }
+html.warm .rb-num { justify-self: start; align-self: last baseline; margin: var(--space-4) 0 var(--space-6) var(--space-6); font-weight: var(--fw-heavy); }
+html.warm .rb-label { align-self: last baseline; margin: var(--space-4) var(--space-6) var(--space-6) 0; max-width: 32ch; }
+html.warm .rb-num::after { content: none; }
+/* EaveAI has no number: the caption takes the whole bottom row */
+html.warm .rb-label--solo { grid-column: 1 / -1; margin-left: var(--space-6); }
+html.warm .rb-case { font-weight: var(--fw-bold); }
+
+/* Profee: cover left, text right */
+html.warm .rb-wide > .rb-row {
+  grid-template-columns: minmax(0, 7fr) auto minmax(0, 5fr); grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: "cover meta meta" "cover case case" "cover excerpt excerpt" "cover num label";
+}
+html.warm .rb-wide .rb-cover { align-self: stretch; aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: var(--line); }
+html.warm .rb-wide .rb-meta { margin: var(--space-8) var(--space-8) 0; }
+html.warm .rb-wide :is(.rb-case, .rb-excerpt) { margin-inline: var(--space-8); }
+html.warm .rb-wide .rb-num { margin: var(--space-4) 0 var(--space-8) var(--space-8); }
+html.warm .rb-wide .rb-label { margin: var(--space-4) var(--space-8) var(--space-8) 0; }
+
+html.warm .rb-row:hover { transform: translate(-2px, -2px); box-shadow: var(--pop); }
+html.warm .rb-row:hover .rb-cover img { transform: scale(1.03); }
+html.warm .rb-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+html.warm .rb-facets a { text-decoration-color: var(--accent); }
+/* grid.css drops the last row's bottom border (Swiss draws rules, not cards) */
+html.warm.g4 .rb .rb-list li:last-child > .rb-row { border-bottom: var(--line) !important; padding-bottom: 0 !important; }
+
+@media (max-width: 900px) {
+  html.warm .rb-list { grid-template-columns: minmax(0, 1fr); }
+  html.warm .rb-wide > .rb-row {
+    grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto;
+    grid-template-areas: "cover cover" "meta meta" "case case" "excerpt excerpt" "num label";
+  }
+  html.warm .rb-wide .rb-cover { aspect-ratio: 1548 / 806; min-height: 0; border-right: 0; border-bottom: var(--line); }
+  html.warm .rb-wide .rb-meta { margin: var(--space-5) var(--space-6) 0; }
+  html.warm .rb-wide :is(.rb-case, .rb-excerpt) { margin-inline: var(--space-6); }
+  html.warm .rb-wide .rb-num { margin: var(--space-4) 0 var(--space-6) var(--space-6); }
+  html.warm .rb-wide .rb-label { margin: var(--space-4) var(--space-6) var(--space-6) 0; }
+}
+@media (max-width: 580px) {
+  html.warm .rb-list { gap: var(--space-4); }
+  html.warm .rb-row { grid-template-areas: "cover cover" "meta meta" "case case" "excerpt excerpt" "num num" "label label"; grid-template-rows: auto auto auto 1fr auto auto; }
+  html.warm .rb-wide > .rb-row { grid-template-areas: "cover cover" "meta meta" "case case" "excerpt excerpt" "num num" "label label"; grid-template-rows: auto auto auto 1fr auto auto; }
+  html.warm .rb-meta, html.warm .rb-wide .rb-meta { margin: var(--space-4) var(--space-5) 0; }
+  html.warm :is(.rb-case, .rb-excerpt), html.warm .rb-wide :is(.rb-case, .rb-excerpt) { margin-inline: var(--space-5); }
+  html.warm .rb-num, html.warm .rb-wide .rb-num { margin: var(--space-3) var(--space-5) 0; }
+  html.warm .rb-label, html.warm .rb-wide .rb-label { margin: var(--space-1) var(--space-5) var(--space-5); }
+  html.warm .rb-label--solo { margin-top: var(--space-4); }
+}
+@media (prefers-reduced-motion: reduce) { html.warm .rb-cover img { transition: none; } html.warm .rb-row:hover .rb-cover img { transform: none; } }
+
+/* ━━ Contact: handwritten heading, each way to reach me is its own card ━━ */
+html.warm.g4 .contact-inner { border-top: 0; }
+html.warm.g4 .contact-text h2 { font-family: var(--f-hand); font-weight: var(--fw-regular); letter-spacing: var(--ls-normal); }
+html.warm .contact-links { display: grid; gap: var(--space-3); border-top: 0; }
+/* swiss.css paints every contact border with the hairline colour, !important */
+html.warm.g4 .contact-links .contact-link { border-color: var(--border-strong) !important; }
+html.warm.g4 .contact-links .contact-link { padding: var(--space-4) var(--space-6) !important; background: var(--bg-card); border: var(--line); border-radius: var(--r-2xl); transition: transform .15s, box-shadow .15s; }
+html.warm .contact-link:hover { transform: translate(-2px, -2px); box-shadow: var(--pop); }
+html.warm .contact-arrow { color: var(--accent); }
+html.warm.g4 .contact-links .contact-link--cv { margin-top: var(--space-3) !important; background: var(--highlight); }
+@media (max-width: 480px) {
+  html.warm.g4 .contact-links .contact-link { padding: var(--space-4) var(--space-5) !important; }
+  html.warm.g4 .contact-links .contact-link-value { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
+}
+@media (prefers-reduced-motion: reduce) { html.warm .contact-link, html.warm .rb-row { transition: none; } }
+
+/* ━━ Inner pages: one title style and handwritten labels (2026-12-12) ━━
+   Every page title matches the home greeting: Onest 800, --ts-hero/--lh-hero.
+   Swiss caps labels (eyebrows, section labels, brief and facts terms) become Pangolin in sentence case.
+   grid.css pins their size and tracking with !important through var(--ts-caption) and var(--ls-wide),
+   so the labels re-point those variables locally instead of out-shouting the rule.
+   The label rule needs html.warm.g4: grid.css styles .ab-eyebrow at (0,3,1) */
+html.warm.g4 .container > .hero h1,
+html.warm.g4 .ab-title,
+html.warm .hub-title {
+  font-size: var(--ts-hero) !important; line-height: var(--lh-hero) !important;
+  font-weight: var(--fw-heavy); letter-spacing: var(--ls-display); text-wrap: balance;
+}
+html.warm.g4 :is(.hero-eyebrow, .eyebrow-link, .eyebrow-jump, .eyebrow-meta, .ab-eyebrow, .page-eyebrow, .ab-next-label, .hub-back,
+  .section-label, .case-brief dt, .case-facts dt, .next-label, .tradeoff-label, .case-toc a) {
+  --ts-caption: var(--ts-body); --lh-caption: var(--lh-body);
+  --ls-wide: var(--ls-normal); --ls-wider: var(--ls-normal); --ls-widest: var(--ls-normal);
+  font-family: var(--f-hand); font-size: var(--ts-body); line-height: var(--lh-body);
+  font-weight: var(--fw-regular); letter-spacing: var(--ls-normal); text-transform: none;
+}
+/* Way-finding labels in coral, section labels a step larger: they open each part of a case */
+html.warm :is(.hero-eyebrow, .eyebrow-link, .ab-eyebrow, .page-eyebrow, .ab-next-label, .hub-back) { color: var(--accent); }
+html.warm.g4 .section > .section-label:not(.section-label--sub),
+html.warm.g4 .about-section > .section-label { --ts-caption: var(--ts-hand); --lh-caption: var(--lh-hand); font-size: var(--ts-hand); line-height: var(--lh-hand); font-weight: var(--fw-regular); }
+html.warm :is(.case-brief dt, .case-facts dt) { color: var(--text-dim); }
+/* Jump link: a marker underline instead of the Swiss rule */
+html.warm .eyebrow-jump { border-bottom: 0; color: var(--text); background: linear-gradient(transparent 60%, var(--highlight) 60%, var(--highlight) 92%, transparent 92%); }
+html.warm .eyebrow-jump:hover { color: var(--accent); }
+html.warm .hero-eyebrow::before { content: none; }
+
+/* ── 404: the same pill buttons as the home hero (ink main, outlined second) ── */
+html.warm .nf-btn { padding: var(--space-4) var(--space-7); border: var(--line); font-size: var(--ts-body); line-height: var(--lh-body); font-weight: var(--fw-semibold); color: var(--text); transition: transform .15s, box-shadow .15s; }
+html.warm .nf-btn--main { background: var(--bg-inverse); color: var(--text-inverse); border: var(--line); }
+html.warm .nf-btn:hover, html.warm .nf-btn--main:hover { border-color: var(--text); color: var(--text); transform: translate(-2px, -2px); box-shadow: var(--pop); }
+html.warm .nf-btn--main:hover { background: var(--bg-inverse); color: var(--text-inverse); }
+@media (prefers-reduced-motion: reduce) { html.warm .nf-btn { transition: none; } }
+
+/* ━━ Swiss leftovers found in the page review (2026-12-12) ━━
+   Controls become Warm pills and cards, the last caps labels go handwritten,
+   and small text sits on the 12/16 caption or 16/24 body step */
+
+/* To-top: a round card with the arrow instead of the coral square */
+html.warm.g4 .to-top {
+  border: var(--line); border-radius: var(--r-pill); background: var(--bg-card); color: var(--text);
+  letter-spacing: var(--ls-normal); text-transform: none;
+  transition: opacity .2s, transform .15s, box-shadow .15s;
+}
+html.warm.g4 .to-top:hover { background: var(--bg-card); color: var(--text); transform: translate(-2px, -2px); box-shadow: var(--pop); }
+
+/* About: the same pill buttons as the home hero (ink main, outlined second) */
+html.warm.g4 .contact-row .contact-btn {
+  padding: var(--space-4) var(--space-7); border: var(--line); border-radius: var(--r-pill);
+  background: none; color: var(--text); font-weight: var(--fw-semibold); box-shadow: none;
+  transition: transform .15s, box-shadow .15s;
+}
+html.warm.g4 .contact-row .contact-btn-primary { background: var(--bg-inverse); color: var(--text-inverse); }
+html.warm.g4 .contact-row .contact-btn:hover { background: none; color: var(--text); border-color: var(--border-strong); gap: var(--space-2); transform: translate(-2px, -2px); box-shadow: var(--pop); }
+html.warm.g4 .contact-row .contact-btn-primary:hover { background: var(--bg-inverse); color: var(--text-inverse); }
+
+/* The last caps labels: handwritten, sentence case */
+html.warm.g4 :is(.rb-facets > span, .ab-sheet-cap, .mm-branch-label, .ks-form) {
+  --ts-caption: var(--ts-body); --lh-caption: var(--lh-body);
+  --ls-wide: var(--ls-normal); --ls-wider: var(--ls-normal); --ls-caps: var(--ls-normal);
+  font-family: var(--f-hand); font-size: var(--ts-body); line-height: var(--lh-body);
+  font-weight: var(--fw-regular); letter-spacing: var(--ls-normal); text-transform: none;
+}
+html.warm.g4 .ab-sheet-cap { letter-spacing: var(--ls-normal) !important; }
+html.warm.g4 .ab-sheet-cap i { font-family: var(--f-hand); font-weight: var(--fw-regular); }
+html.warm.g4 .mail-card.is-collapsed .mail-more {
+  --ts-caption: var(--ts-body); --lh-caption: var(--lh-body);
+  font-family: var(--f-hand); font-weight: var(--fw-regular); letter-spacing: var(--ls-normal); text-transform: none;
+}
+
+/* Small text on the ÷4 steps: 16/24 for links, 12/16 for captions */
+html.warm.g4 .rb-facets { font-size: var(--ts-body); line-height: var(--lh-body); }
+html.warm.g4 :is(.mm-root-sub, .ks-why, .ks-caption, .outcome-label, .ledger-row.header) { font-size: var(--ts-caption); line-height: var(--lh-caption); }
+html.warm.g4 .ledger-row.header { letter-spacing: var(--ls-normal); text-transform: none; }
+html.warm.g4 .ks-caption { min-height: 32px; }
+html.warm.g4 .proto-label { padding: var(--space-1) var(--space-2); font-size: var(--ts-caption); line-height: var(--lh-caption); }
+
+/* Small controls: pills with the Warm line instead of Swiss squares */
+html.warm.g4 :is(.slider-btn, .ks-play, .proto-hint) {
+  border: var(--line); border-radius: var(--r-pill); background: var(--bg-card); color: var(--text);
+  transition: transform .15s, box-shadow .15s;
+}
+html.warm.g4 .ks-play { padding: var(--space-2) var(--space-5); font-size: var(--ts-body); line-height: var(--lh-body); }
+html.warm.g4 .slider-btn { font-family: inherit; font-size: var(--ts-body); line-height: var(--lh-body); }
+html.warm.g4 :is(.slider-btn, .ks-play, .proto-hint):hover:not(:disabled) { background: var(--bg-card); color: var(--text); border-color: var(--border-strong); transform: translate(-2px, -2px); box-shadow: var(--pop); }
+@media (prefers-reduced-motion: reduce) {
+  html.warm.g4 :is(.to-top, .contact-row .contact-btn, .slider-btn, .ks-play, .proto-hint) { transition: none; }
+  html.warm.g4 :is(.to-top, .contact-row .contact-btn, .slider-btn, .ks-play, .proto-hint):hover { transform: none; }
+}

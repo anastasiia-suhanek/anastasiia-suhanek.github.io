@@ -1,31 +1,29 @@
 <!DOCTYPE html>
 <meta charset="UTF-8">
-<style>html.fx-develop::after,html.fx-dim::after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none}html.fx-develop::after{background:#fff;animation:fx-develop .9s cubic-bezier(.2,.7,.2,1) forwards}html.fx-dim::after{background:#0B0907;opacity:0;animation:fx-dim .45s ease-in forwards}@keyframes fx-develop{to{opacity:0}}@keyframes fx-dim{to{opacity:1}}</style>
-<script>(function(){var d=document.documentElement,m=matchMedia('(prefers-reduced-motion: reduce)').matches;try{if(sessionStorage.getItem('fx')==='develop'){sessionStorage.removeItem('fx');if(!m)d.classList.add('fx-develop')}}catch(e){}if(m)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.origin!==location.origin||!/\/hello\/(index\.html)?$/.test(a.pathname))return;e.preventDefault();d.classList.remove('fx-develop');d.classList.add('fx-dim');setTimeout(function(){location.href=a.href},450)});addEventListener('pageshow',function(){d.classList.remove('fx-dim')})})();</script>
 <link rel="canonical" href="https://anastasiia-suhanek.github.io/case-profee-topup.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image-swiss.png", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-ru="Пополнение в переводе — Анастасия Суханек">Top up in the transfer – Anastasiia Sukhanek</title>
-<meta name="description" content="Case study: a Top up button on the Profee wallet in the payment step – ×3.2 more senders top up on Android" data-ru="Кейс: кнопка «Пополнить» у кошелька Profee на шаге оплаты — на Android кошелёк стали пополнять в 3,3 раза больше отправителей">
+<meta name="description" content="Case study: a Top up button on the Profee wallet in the payment step – ×3.2 more senders top up on Android" data-ru="Кейс: кнопка «Пополнить» у кошелька Profee на шаге оплаты — на Android кошелёк стали пополнять в 3,2 раза больше отправителей">
 <meta name="author" content="Anastasiia Sukhanek">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Top up in the transfer – Anastasiia Sukhanek">
 <meta property="og:description" content="Case study: a Top up button on the Profee wallet in the payment step – ×3.2 more senders top up on Android">
-<meta property="og:image" content="https://anastasiia-suhanek.github.io/images/og/cover-profee-topup.jpg?v=3">
+<meta property="og:image" content="https://anastasiia-suhanek.github.io/images/og/cover-profee-topup.jpg?v=4">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/lang.js?v=3b05f971"></script>
+<script src="js/lang.js?v=6d974462"></script>
 <script src="js/motion.js?v=feaea849"></script>
-<link rel="stylesheet" href="css/tokens.css?v=95974166">
+<link rel="stylesheet" href="css/tokens.css?v=0ee5f2a5">
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
 <link rel="stylesheet" href="css/buttons.css?v=7ea5eaea">
 <link rel="stylesheet" href="css/base.css?v=3ed26907">
-<link rel="stylesheet" href="css/case.css?v=66a26158">
-<link rel="stylesheet" href="css/site.css?v=b8223bf4">
+<link rel="stylesheet" href="css/case.css?v=e6d260ea">
+<link rel="stylesheet" href="css/site.css?v=79093008">
 
 <style>
 img { max-width: 100%; display: block; }
@@ -125,32 +123,33 @@ body {
 </style>
 <link rel="stylesheet" href="css/glass.css?v=4812ed06">
 <link rel="stylesheet" href="css/theme-profee.css?v=575b22b4">
-<link rel="stylesheet" href="css/swiss.css?v=cea25611">
-<link rel="stylesheet" href="css/grid.css?v=097db4b5">
+<link rel="stylesheet" href="css/swiss.css?v=44d8a808">
+<link rel="stylesheet" href="css/grid.css?v=df4cd46a">
 <link rel="stylesheet" href="css/motion.css?v=187d3120">
+<link rel="stylesheet" href="css/warm.css?v=8282831e">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>
-<script src="js/nav.js?v=5e2fdde5"></script>
+<script src="js/nav.js?v=2f773883"></script>
 <main>
 
 <!-- HERO -->
 <div class="container">
   <section class="hero">
-    <p class="hero-eyebrow">Profee · <span lang="en" class="t-en">May – Jun 2026</span><span lang="ru" class="t-ru">май–июнь 2026</span></p>
+    <p class="hero-eyebrow"><a class="eyebrow-link" href="profee.html">← Profee</a> · <span lang="en" class="t-en">May – Jun 2026</span><span lang="ru" class="t-ru">май–июнь 2026</span></p>
     <h1>
       <span lang="en" class="t-en">Top up without leaving the transfer</span>
       <span lang="ru" class="t-ru">Пополнить, не выходя из перевода</span>
     </h1>
-    <p lang="en" class="hero-desc t-en">Since 2025 you can pay for a transfer from the Profee wallet – no fee, in seconds. But if the balance was short, you had to leave the transfer, top up in the wallet and start again. I put a Top up button right on the wallet in the payment step: first a quick, rough version to test the idea, then a louder one</p>
-    <p lang="ru" class="hero-desc t-ru">С 2025 года перевод можно оплатить из кошелька Profee — без комиссии и за секунды. Но если денег на кошельке не хватало, приходилось выходить из перевода, пополнять кошелёк и начинать заново. Я добавила кнопку «Пополнить» прямо к кошельку на шаге оплаты: сначала быстрой черновой версией, чтобы проверить идею, потом — более заметной</p>
+    <p lang="en" class="hero-desc t-en">Since 2025 you can pay for a transfer from the Profee wallet, with no fee and in seconds. But if the balance was short, you had to drop the transfer halfway, top up the wallet and start all over again. I designed a Top up button right in the transfer, first as the cheapest possible version to test the idea, then as a more visible one</p>
+    <p lang="ru" class="hero-desc t-ru">С 2025 года перевод можно оплатить из кошелька Profee, без комиссии и за секунды. Но если денег на кошельке не хватало, перевод приходилось бросать на середине, пополнять кошелёк и начинать всё заново. Я сделала кнопку «Пополнить» прямо в переводе, сначала в самой дешёвой версии, чтобы проверить идею, потом в более заметной</p>
     <dl class="case-brief">
-      <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">When the wallet balance was short, people left the transfer, topped up and started again.</span><span lang="ru" class="t-ru">Если денег на кошельке не хватало, человек выходил из перевода, пополнял его и начинал заново.</span></dd></div>
-      <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">A Top up button on the wallet in the payment step: first a rough version to test the idea, then a louder one.</span><span lang="ru" class="t-ru">Кнопка «Пополнить» у кошелька на шаге оплаты: сначала черновая версия, чтобы проверить идею, потом заметная.</span></dd></div>
-      <div><dt><span lang="en" class="t-en">What changed</span><span lang="ru" class="t-ru">Что изменилось</span></dt><dd><span lang="en" class="t-en">On Android, senders topping up inside the transfer went from 2.1% to 6.7% in four weeks.</span><span lang="ru" class="t-ru">На Android доля пополнений внутри перевода выросла с 2,1% до 6,7% за четыре недели.</span></dd></div>
+      <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">When the wallet balance was short, people left the transfer, topped up and started again</span><span lang="ru" class="t-ru">Если денег на кошельке не хватало, человек выходил из перевода, пополнял его и начинал заново</span></dd></div>
+      <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">A Top up button on the wallet in the payment step: first a quick version to test the idea, then a more visible one</span><span lang="ru" class="t-ru">Кнопка «Пополнить» у кошелька на шаге оплаты: сначала быстрая версия, чтобы проверить идею, потом заметная</span></dd></div>
+      <div><dt><span lang="en" class="t-en">What changed</span><span lang="ru" class="t-ru">Что изменилось</span></dt><dd><span lang="en" class="t-en">On Android, the share of senders who top up the wallet went from 2.1% to 6.7% in the month after launch</span><span lang="ru" class="t-ru">На Android доля отправителей, которые пополняют кошелёк, выросла с 2,1% до 6,7% за месяц после запуска</span></dd></div>
     </dl>
     <dl class="case-facts">
-      <div><dt><span lang="en" class="t-en">My role</span><span lang="ru" class="t-ru">Моя роль</span></dt><dd><span lang="en" class="t-en">Product designer: the idea came out of the wallet launch; I designed the quick version and the louder one, and read the launch data together with the PM</span><span lang="ru" class="t-ru">Продуктовый дизайнер: идея выросла из запуска кошельков; я спроектировала быструю и громкую версии шага оплаты, а данные после запуска разбирали с продактом</span></dd></div>
+      <div><dt><span lang="en" class="t-en">My role</span><span lang="ru" class="t-ru">Моя роль</span></dt><dd><span lang="en" class="t-en">Suggested starting with a quick version of the payment step and designed both, the quick one and the more visible one. Read the launch data together with the PM</span><span lang="ru" class="t-ru">Предложила начать с быстрой версии шага оплаты и сделала обе, быструю и заметную. Данные после запуска разбирали с продактом</span></dd></div>
       <div><dt><span lang="en" class="t-en">Team</span><span lang="ru" class="t-ru">Команда</span></dt><dd><span lang="en" class="t-en">Product manager, head of design (my manager) for guidance and review, iOS and Android developers, backend and QA</span><span lang="ru" class="t-ru">Продакт-менеджер, хед дизайна (мой руководитель) — поддержка и ревью, iOS- и Android-разработчики, бэкенд и QA</span></dd></div>
       <div><dt><span lang="en" class="t-en">Timeline</span><span lang="ru" class="t-ru">Сроки</span></dt><dd><span lang="en" class="t-en">Android – May 2026, iOS – June 2026</span><span lang="ru" class="t-ru">Android — май 2026, iOS — июнь 2026</span></dd></div>
       <div><dt><span lang="en" class="t-en">Platforms</span><span lang="ru" class="t-ru">Платформы</span></dt><dd><span lang="en" class="t-en">iOS and Android</span><span lang="ru" class="t-ru">iOS и Android</span></dd></div>
@@ -167,12 +166,25 @@ body {
       <span lang="en" class="t-en">The wallet was the cheapest option, but you couldn’t top it up mid-transfer</span>
       <span lang="ru" class="t-ru">Кошелёк был выгоднее всего, но пополнить его в переводе было нельзя</span>
     </h2>
-    <p lang="en" class="t-en">On the payment step the wallet was first in the list and the cheapest option. But the row only showed the balance. If it wasn’t enough, the only way was out of the transfer: to the wallet, top up, and back to the start</p>
-    <p lang="ru" class="t-ru">На шаге оплаты кошелёк стоял первым и был самым выгодным способом. Но в строке был виден только баланс. Если его не хватало, выход был один — из перевода: в кошелёк, пополнить и начать всё заново</p>
-    <p lang="en" class="t-en">The idea to top up right there came up as soon as wallets launched in 2025. It took until spring 2026 to get to it</p>
-    <p lang="ru" class="t-ru">Идея пополнять прямо здесь появилась сразу после запуска кошельков в 2025 году. Руки до неё дошли весной 2026</p>
+    <p lang="en" class="t-en">On the payment step the wallet came first in the list and was the cheapest option, but the row only showed the balance. If that wasn’t enough, you had to drop the transfer halfway, go back to the home screen, open the wallet section, tap Top up there and start the transfer again</p>
+    <p lang="ru" class="t-ru">На шаге оплаты кошелёк стоял первым и был самым выгодным способом, только в строке был виден один баланс. Если его не хватало, надо было бросить перевод на середине, вернуться на главную, зайти в раздел кошелька, нажать там «Пополнить» и начать перевод заново</p>
+    <p lang="en" class="t-en">In spring 2026 the team noticed that you couldn’t top up the wallet without leaving the transfer. It needed fixing fast</p>
+    <p lang="ru" class="t-ru">Весной 2026 года команда заметила, что пополнить кошелёк, не выходя из перевода, нельзя. Чинить это надо было срочно</p>
     <blockquote lang="en" class="insight t-en">If the wallet is short, let people top it up where they notice it – in the transfer</blockquote>
     <blockquote lang="ru" class="insight t-ru">Если на кошельке не хватает денег, пусть человек пополнит его там, где это заметил, — в переводе</blockquote>
+
+    <h3 lang="en" class="t-en">What the design had to do</h3>
+    <h3 lang="ru" class="t-ru">Что должен был сделать дизайн</h3>
+    <ol lang="en" class="goals t-en">
+      <li>Let people top up the wallet right in the payment step, without leaving the transfer</li>
+      <li>Test the idea with a quick version before investing in design</li>
+      <li>After the top-up, carry on with the transfer instead of starting over</li>
+    </ol>
+    <ol lang="ru" class="goals t-ru">
+      <li>Дать пополнить кошелёк прямо на шаге оплаты, не выходя из перевода</li>
+      <li>Проверить идею быстрой версией, прежде чем вкладываться в дизайн</li>
+      <li>После пополнения продолжить перевод, а не начинать его заново</li>
+    </ol>
   </section>
 
   <!-- VERSIONS -->
@@ -189,17 +201,17 @@ body {
         <div>
           <h3 lang="en" class="t-en">A quick check</h3>
           <h3 lang="ru" class="t-ru">Быстрая проверка</h3>
-          <p lang="en" class="t-en">The fastest thing we could ship: a Top up button on the wallet row, a line saying why – “Top up your wallet to continue” – and a Low cost tag. No new screens: the button opens the usual top-up, and then the transfer carries on</p>
-          <p lang="ru" class="t-ru">Самое быстрое, что можно было выпустить: кнопка «Пополнить» в строке кошелька, строка с объяснением — «Пополните кошелёк, чтобы продолжить» — и метка «Выгодно». Никаких новых экранов: кнопка открывает обычное пополнение, а после него перевод продолжается</p>
+          <p lang="en" class="t-en">I suggested simply sticking a Top up button on the wallet row, with a line saying “Top up your wallet to continue” and a Low cost tag. It didn’t look great, but it was quick, and it would show right away whether the idea worked at all. No new screens. The button opens the usual top-up, and then the transfer carries on</p>
+          <p lang="ru" class="t-ru">Я предложила просто воткнуть кнопку «Пополнить» в строку кошелька, добавить подпись «Пополните кошелёк, чтобы продолжить» и метку «Выгодно». Выглядело это не очень красиво, зато было быстро, и сразу стало бы видно, сработает ли идея вообще. Новых экранов нет. Кнопка открывает обычное пополнение, а после него перевод продолжается</p>
         </div>
       </div>
       <div class="decision">
         <span class="decision-num">02</span>
         <div>
-          <h3 lang="en" class="t-en">A louder version</h3>
+          <h3 lang="en" class="t-en">A more visible version</h3>
           <h3 lang="ru" class="t-ru">Более заметная версия</h3>
-          <p lang="en" class="t-en">When the check worked, I made a version that pushes hard on purpose: the wallet moves into a Recommended block with Best offer, its fee and speed, and a full-width Top up wallet button. Everything else goes under Other offers</p>
-          <p lang="ru" class="t-ru">Когда проверка сработала, я сделала версию, которая намеренно давит: кошелёк переезжает в блок «Рекомендуем» с пометкой «Лучшее предложение», комиссией и скоростью и кнопкой «Пополнить кошелёк» во всю ширину. Остальные способы — ниже, в «Других вариантах»</p>
+          <p lang="en" class="t-en">The check worked, so I made a version that pushes on purpose. The wallet moves into a Recommended block with a Best offer tag, its fee, its speed and a full-width Top up wallet button. Everything else goes below, under Other offers</p>
+          <p lang="ru" class="t-ru">Проверка сработала, и я сделала версию, которая давит намеренно. Кошелёк переезжает в блок «Рекомендуем» с пометкой «Лучшее предложение», комиссией, скоростью и кнопкой «Пополнить кошелёк» во всю ширину. Остальное ниже, в «Других вариантах»</p>
         </div>
       </div>
     </div>
@@ -228,9 +240,9 @@ body {
         </div>
       </div>
       <div class="screen-item">
-        <img style="aspect-ratio: auto 360 / 780;" src="images/topup/loud.png" alt="Louder version: the wallet in a Recommended block with Best offer and a full-width Top up wallet button" data-alt-ru="Более заметная версия: кошелёк в блоке «Рекомендуем» с пометкой «Лучшее предложение» и кнопкой «Пополнить кошелёк» во всю ширину" loading="lazy">
+        <img style="aspect-ratio: auto 360 / 780;" src="images/topup/loud.png" alt="More visible version: the wallet in a Recommended block with Best offer and a full-width Top up wallet button" data-alt-ru="Более заметная версия: кошелёк в блоке «Рекомендуем» с пометкой «Лучшее предложение» и кнопкой «Пополнить кошелёк» во всю ширину" loading="lazy">
         <div class="screen-cap">
-          <strong lang="en" class="t-en">Louder version</strong>
+          <strong lang="en" class="t-en">More visible version</strong>
           <strong lang="ru" class="t-ru">Более заметная версия</strong>
           <span lang="en" class="t-en">The wallet as the recommended way, other methods below</span>
           <span lang="ru" class="t-ru">Кошелёк как рекомендованный способ, остальные ниже</span>
@@ -246,24 +258,18 @@ body {
     <p lang="en" class="section-label t-en">Results</p>
     <p lang="ru" class="section-label t-ru">Результаты</p>
     <h2>
-      <span lang="en" class="t-en">Three times as many senders topped up</span>
-      <span lang="ru" class="t-ru">Пополняющих стало втрое больше</span>
+      <span lang="en" class="t-en">On Android, three times as many senders topped up</span>
+      <span lang="ru" class="t-ru">На Android пополняющих стало втрое больше</span>
     </h2>
-    <p lang="en" class="t-en">The quick check went out on Android on 25 May 2026 and on iOS at the end of June. For a month only Android had it, so iOS became the control – same weeks, no button. Share of weekly senders who topped up the wallet, three weeks before the launch against the month after:</p>
-    <p lang="ru" class="t-ru">Быстрая проверка вышла на Android 25 мая 2026, на iOS — в конце июня. Месяц кнопка была только на Android, поэтому iOS стал контрольной группой: те же недели, но без кнопки. Доля отправителей, которые пополняли кошелёк за неделю, — три недели до запуска против месяца после:</p>
+    <p lang="en" class="t-en">The quick check went out on Android on 25 May 2026 and on iOS at the end of June. For a month only Android had it, so iOS became the control. Share of weekly senders who topped up the wallet, three weeks before the launch against the month after:</p>
+    <p lang="ru" class="t-ru">Быстрая проверка вышла на Android 25 мая 2026, на iOS — в конце июня. Месяц кнопка была только на Android, поэтому iOS стал контрольной группой. Те же недели, но без кнопки. Доля отправителей, которые пополняли кошелёк за неделю, — три недели до запуска против месяца после:</p>
 
-    <div class="metrics">
+    <div class="metrics metrics--2">
       <div class="metric-tile">
         <div class="metric-num"><span lang="en" class="t-en">×3.2</span><span lang="ru" class="t-ru">×3,2</span></div>
         <div class="metric-delta"><span lang="en" class="t-en">Android · 2.1% → 6.7%</span><span lang="ru" class="t-ru">Android · 2,1% → 6,7%</span></div>
         <div lang="en" class="metric-label t-en">Senders who top up the wallet, with the button</div>
         <div lang="ru" class="metric-label t-ru">Отправители, которые пополняют кошелёк, — с кнопкой</div>
-      </div>
-      <div class="metric-tile">
-        <div class="metric-num"><span lang="en" class="t-en">×1.8</span><span lang="ru" class="t-ru">×1,8</span></div>
-        <div class="metric-delta"><span lang="en" class="t-en">iOS · 1.5% → 2.7%</span><span lang="ru" class="t-ru">iOS · 1,5% → 2,7%</span></div>
-        <div lang="en" class="metric-label t-en">The same share in the same weeks, without the button</div>
-        <div lang="ru" class="metric-label t-ru">Та же доля за те же недели, но без кнопки</div>
       </div>
       <div class="metric-tile">
         <div class="metric-num">85%</div>
@@ -273,14 +279,14 @@ body {
       </div>
     </div>
 
-    <p lang="en" class="t-en">That’s about +3.4 pp on top of what iOS gained on its own. When iOS got the button, it overtook Android: 4.6% → 8.0% of senders in four weeks. There was no A/B test, so this is an estimate. iOS got Apple Pay top-ups on 29 May, which lifted the control too – if anything, the effect is understated. Google Pay top-ups reached Android on 20 May, but the jump came with the button, on 25 May</p>
-    <p lang="ru" class="t-ru">Это примерно +3,4 п.&nbsp;п. сверх того, что iOS прибавил сам. Когда кнопка появилась на iOS, он обогнал Android: 4,6% → 8,0% отправителей за четыре недели. A/B-теста не было, так что это оценка. 29 мая на iOS появилось пополнение через Apple Pay, и оно подняло и контрольную группу — так что эффект скорее занижен. Пополнение через Google Pay пришло на Android 20 мая, но скачок случился вместе с кнопкой — 25 мая</p>
+    <p lang="en" class="t-en">On iOS, where there was no button yet, the share grew too in the same weeks, from 1.5% to 2.7%. So the button’s own effect is closer to ×1.8 than to ×3.2. There was no A/B test, so this is an estimate. Both platforms got a new way to top up in those weeks: Google Pay on Android on 20 May, Apple Pay on iOS on 29 May. Google Pay alone barely moved Android. The jump came with the button, on 25 May. When iOS got the button a month later, it caught up and overtook Android</p>
+    <p lang="ru" class="t-ru">На iOS, где кнопки ещё не было, доля за те же недели тоже выросла, с 1,5% до 2,7%. Значит, собственный эффект кнопки ближе к ×1,8, чем к ×3,2. A/B-теста не было, так что это оценка. В эти же недели на обеих платформах появился новый способ пополнить кошелёк: Google Pay на Android 20 мая, Apple Pay на iOS 29 мая. Сам по себе Google Pay Android почти не сдвинул. Скачок случился вместе с кнопкой, 25 мая. А когда через месяц кнопка появилась на iOS, он догнал и обогнал Android</p>
 
     <div class="tradeoff">
-      <p lang="en" class="tradeoff-label t-en">What’s next</p>
-      <p lang="ru" class="tradeoff-label t-ru">Что дальше</p>
-      <p lang="en" class="t-en">The louder version is a test of how hard we can push. If it doesn’t bring more top-ups than the quick one, we’ll ship a quieter design – the goal is more people paying from the wallet, not a louder screen</p>
-      <p lang="ru" class="t-ru">Более заметная версия — проверка того, насколько сильно можно давить. Если она не даст больше пополнений, чем быстрая, выпустим дизайн поспокойнее: цель — чтобы больше людей платили из кошелька, а не чтобы экран кричал громче</p>
+      <p lang="en" class="tradeoff-label t-en">What we planned</p>
+      <p lang="ru" class="tradeoff-label t-ru">Что планировали</p>
+      <p lang="en" class="t-en">The more visible version was meant to show how hard we could push. If it didn’t bring more top-ups than the quick one, we planned to ship a quieter design. The goal was more people paying from the wallet</p>
+      <p lang="ru" class="t-ru">Заметная версия должна была показать, насколько сильно можно давить. Если бы пополнений с ней не стало больше, чем с быстрой, мы собирались выпустить дизайн поспокойнее. Цель — чтобы больше людей платили из кошелька</p>
     </div>
   </section>
 
@@ -292,8 +298,8 @@ body {
       <span lang="en" class="t-en">What I learned</span>
       <span lang="ru" class="t-ru">Что я поняла</span>
     </h2>
-    <p lang="en" class="t-en">The idea had sat in the backlog since 2025. When we got to it, one button and one line were enough to test it, and the answer came within days of the launch. The polish went in after, where the data already said it was worth it</p>
-    <p lang="ru" class="t-ru">Идея лежала в бэклоге с 2025 года. Когда до неё дошли руки, для проверки хватило одной кнопки и одной строки, а ответ пришёл через несколько дней после запуска. Красоту добавили потом — туда, где данные уже показали, что это того стоит</p>
+    <p lang="en" class="t-en">One button and one line were enough to test the idea, and the answer came within days of the launch. I built the more visible version only after that, for an idea that had already proved itself. I handed it over to development, but it shipped after I left. So I never got to see how it did</p>
+    <p lang="ru" class="t-ru">Для проверки хватило одной кнопки и одной строки, и ответ пришёл через несколько дней после запуска. Более заметную версию я делала уже для идеи, которая себя доказала. Её я передала в разработку, но вышла она после моего ухода. Так что как она сработала, я не увидела</p>
   </section>
 
   <!-- NEXT -->
@@ -307,7 +313,7 @@ body {
 </div>
 </main>
 <script src="js/case.js?v=3589a31a"></script>
-<script src="js/scroll-reveal.js?v=b709bbaf" defer></script>
+<script src="js/scroll-reveal.js?v=5f20c115" defer></script>
 
 <script src="js/eggs.js?v=db37c77f" defer></script>
 <script src="js/count.js?v=bba18f48" data-goatcounter="https://anastasiia.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' defer></script>

@@ -13,7 +13,6 @@
     '.screen-img',
     '.iteration',
     '.about-section',
-    '.exp-item',
     '.core-item',
     '.beliefs-list li',
     '.gallery-strip',

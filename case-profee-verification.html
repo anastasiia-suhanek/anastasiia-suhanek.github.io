@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <meta charset="UTF-8">
-<style>html.fx-develop::after,html.fx-dim::after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none}html.fx-develop::after{background:#fff;animation:fx-develop .9s cubic-bezier(.2,.7,.2,1) forwards}html.fx-dim::after{background:#0B0907;opacity:0;animation:fx-dim .45s ease-in forwards}@keyframes fx-develop{to{opacity:0}}@keyframes fx-dim{to{opacity:1}}</style>
-<script>(function(){var d=document.documentElement,m=matchMedia('(prefers-reduced-motion: reduce)').matches;try{if(sessionStorage.getItem('fx')==='develop'){sessionStorage.removeItem('fx');if(!m)d.classList.add('fx-develop')}}catch(e){}if(m)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.origin!==location.origin||!/\/hello\/(index\.html)?$/.test(a.pathname))return;e.preventDefault();d.classList.remove('fx-develop');d.classList.add('fx-dim');setTimeout(function(){location.href=a.href},450)});addEventListener('pageshow',function(){d.classList.remove('fx-dim')})})();</script>
 <link rel="canonical" href="https://anastasiia-suhanek.github.io/case-profee-verification.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image-swiss.png", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-ru="KYC-верификация: из письма в приложение — Анастасия Суханек">KYC verification: from email to app – Anastasiia Sukhanek</title>
 <meta name="description" content="Case study: 10 KYC verification entry points in the Profee app and web, rebuilt as one design system component. Verification tickets per new user fell by 54%" data-ru="Кейс: 10 точек входа в верификацию Profee собраны в один компонент. Обращений о верификации на 1 000 новичков стало на 54% меньше">
@@ -18,14 +16,14 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/lang.js?v=3b05f971"></script>
+<script src="js/lang.js?v=6d974462"></script>
 <script src="js/motion.js?v=feaea849"></script>
-<link rel="stylesheet" href="css/tokens.css?v=95974166">
+<link rel="stylesheet" href="css/tokens.css?v=0ee5f2a5">
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
 <link rel="stylesheet" href="css/buttons.css?v=7ea5eaea">
 <link rel="stylesheet" href="css/base.css?v=3ed26907">
-<link rel="stylesheet" href="css/case.css?v=66a26158">
-<link rel="stylesheet" href="css/site.css?v=b8223bf4">
+<link rel="stylesheet" href="css/case.css?v=e6d260ea">
+<link rel="stylesheet" href="css/site.css?v=79093008">
 
 <style>
 img { max-width: 100%; display: block; }
@@ -287,33 +285,34 @@ body {
 <link rel="stylesheet" href="css/glass.css?v=4812ed06">
 <link rel="stylesheet" href="css/theme-profee.css?v=575b22b4">
 <link rel="stylesheet" href="css/kyc-map.css?v=02f211b2">
-<link rel="stylesheet" href="css/swiss.css?v=cea25611">
-<link rel="stylesheet" href="css/grid.css?v=097db4b5">
+<link rel="stylesheet" href="css/swiss.css?v=44d8a808">
+<link rel="stylesheet" href="css/grid.css?v=df4cd46a">
 <link rel="stylesheet" href="css/motion.css?v=187d3120">
+<link rel="stylesheet" href="css/warm.css?v=8282831e">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>
-<script src="js/nav.js?v=5e2fdde5"></script>
+<script src="js/nav.js?v=2f773883"></script>
 <main>
 
 <!-- HERO -->
 <div class="container">
   <section class="hero">
-    <p class="hero-eyebrow">Profee · 2025</p>
+    <p class="hero-eyebrow"><a class="eyebrow-link" href="profee.html">← Profee</a> · 2025</p>
     <h1>
       <span lang="en" class="t-en">KYC verification: from email to app</span>
       <span lang="ru" class="t-ru">KYC‑верификация: из письма в приложение</span>
     </h1>
-    <p lang="en" class="hero-desc t-en">You can’t send money without KYC. But when people hit verification with no explanation, they leave or write to support.</p>
-    <p lang="ru" class="hero-desc t-ru">Без KYC-верификации переводить деньги нельзя. Но когда человек упирается в неё без внятного объяснения, он уходит или пишет в поддержку.</p>
+    <p lang="en" class="hero-desc t-en">Without verification, you can only send money up to a limit. When people hit that limit and can’t tell what we want from them, they leave. Or write to support</p>
+    <p lang="ru" class="hero-desc t-ru">Без верификации деньги можно переводить только в пределах лимита. А когда человек упирается в лимит и не понимает, чего от него хотят, он уходит. Или пишет в поддержку</p>
     <dl class="case-brief">
-      <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">Verification lived in ten places, each explained differently. People dropped out or wrote to support.</span><span lang="ru" class="t-ru">Верификация жила в десяти местах, и в каждом её объясняли по-своему. Люди бросали её или писали в поддержку.</span></dd></div>
-      <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">One entry point in three forms — a card, a bottom sheet, a status banner — built into the design system and rolled out platform by platform.</span><span lang="ru" class="t-ru">Одна точка входа в трёх формах — карточка, шторка, баннер статуса — заведена в дизайн-систему и раскатана по платформам поэтапно.</span></dd></div>
-      <div><dt><span lang="en" class="t-en">What changed</span><span lang="ru" class="t-ru">Что изменилось</span></dt><dd><span lang="en" class="t-en">59% of card viewers click the main button. Verification tickets per 1,000 new users fell by 54%.</span><span lang="ru" class="t-ru">59% тех, кто видит карточку, нажимают главную кнопку. Обращений о верификации на 1 000 новичков стало на 54% меньше.</span></dd></div>
+      <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">Verification turned up in ten places, and each one explained it its own way. The main reminder lived in an email that sent you off to some bot, and people wrote to support that it looked suspicious</span><span lang="ru" class="t-ru">Верификация всплывала в десяти местах, и везде её объясняли по-своему. Главное напоминание вообще жило в письме, откуда надо было перейти в какого-то бота. Люди так и писали в поддержку. Подозрительно</span></dd></div>
+      <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">First I worked out where and why people run into verification at all, and put it all on one big map. Then the head of design and I moved verification out of emails and into the app. That became one component in three forms, and it lives in the design system</span><span lang="ru" class="t-ru">Сначала я разобралась, где и почему человек вообще упирается в верификацию, и собрала всё в большую карту. Потом мы с хедом вытащили верификацию из писем в приложение. Так появился один компонент в трёх формах, и он живёт в дизайн-системе</span></dd></div>
+      <div><dt><span lang="en" class="t-en">What changed</span><span lang="ru" class="t-ru">Что изменилось</span></dt><dd><span lang="en" class="t-en">People wrote to support about verification less than half as often: 54% fewer tickets per 1,000 new users</span><span lang="ru" class="t-ru">Про верификацию стали писать в поддержку больше чем вдвое реже: на 54% меньше обращений на тысячу новичков</span></dd></div>
     </dl>
     <dl class="case-facts">
-      <div><dt><span lang="en" class="t-en">My role</span><span lang="ru" class="t-ru">Моя роль</span></dt><dd><span lang="en" class="t-en">The only designer on the project, working under the head of design. I dug out every scenario together with the UX writer and the KYC team and built a huge Figma map from them that we still keep up to date. I came up with one component in three forms, built it into our new design system and designed every iOS, Android and web screen. Worked closely with developers on what to show and when. Reviewed the front end and went through the metrics after launch</span><span lang="ru" class="t-ru">Единственный дизайнер на проекте, работала под руководством хеда дизайна. Сценарии раскапывала вместе с UX-редактором и командой KYC и собрала из них огромную карту в Figma — мы до сих пор её обновляем. Придумала один компонент в трёх формах, завела его в новую дизайн-систему и спроектировала все экраны iOS, Android и веба. Плотно работала с разработкой над тем, что и когда показывать. Делала ревью фронта и разбирала метрики после запуска</span></dd></div>
-      <div><dt><span lang="en" class="t-en">Team</span><span lang="ru" class="t-ru">Команда</span></dt><dd><span lang="en" class="t-en">Product manager, UX writer, KYC team, head of design (my manager) for guidance and review, iOS and Android developers, backend and QA</span><span lang="ru" class="t-ru">Продакт-менеджер, UX-редактор, команда KYC, хед дизайна (мой руководитель) — поддержка и ревью, iOS- и Android-разработчики, бэкенд и QA</span></dd></div>
+      <div><dt><span lang="en" class="t-en">My role</span><span lang="ru" class="t-ru">Моя роль</span></dt><dd><span lang="en" class="t-en">The only designer on the project, working under the head of design. I dug out every scenario together with the UX writer and the KYC team and built a huge Figma map from them. I came up with one component in three forms, built it into our new design system and designed every iOS, Android and web screen. Worked closely with developers on what to show and when. Reviewed the front end. After launch, I asked a colleague in support for a ticket export and compared before and after</span><span lang="ru" class="t-ru">Единственный дизайнер на проекте, работала под руководством хеда дизайна. Сценарии раскапывала вместе с UX-редактором и командой KYC и собрала из них огромную карту в Figma. Придумала один компонент в трёх формах, завела его в новую дизайн-систему и спроектировала все экраны iOS, Android и веба. Плотно работала с разработкой над тем, что и когда показывать. Делала ревью фронта. После запуска попросила у коллеги из поддержки выгрузку обращений и сравнила до и после</span></dd></div>
+      <div><dt><span lang="en" class="t-en">Team</span><span lang="ru" class="t-ru">Команда</span></dt><dd><span lang="en" class="t-en">Product manager, UX writer, KYC team, customer experience specialist, head of design (my manager) for guidance and review, iOS and Android developers, backend and QA</span><span lang="ru" class="t-ru">Продакт-менеджер, UX-редактор, команда KYC, специалист по клиентскому опыту, хед дизайна (мой руководитель) — поддержка и ревью, iOS- и Android-разработчики, бэкенд и QA</span></dd></div>
       <div><dt><span lang="en" class="t-en">Timeline</span><span lang="ru" class="t-ru">Сроки</span></dt><dd><span lang="en" class="t-en">~3 months, 2025</span><span lang="ru" class="t-ru">~3 месяца, 2025</span></dd></div>
       <div><dt><span lang="en" class="t-en">Platforms</span><span lang="ru" class="t-ru">Платформы</span></dt><dd><span lang="en" class="t-en">iOS, Android and web</span><span lang="ru" class="t-ru">iOS, Android и веб</span></dd></div>
 </dl>
@@ -347,8 +346,8 @@ body {
       <span lang="en" class="t-en">Profee is a cross-border remittance platform</span>
       <span lang="ru" class="t-ru">Profee — платформа международных переводов</span>
     </h2>
-    <p lang="en" class="t-en">Users send money internationally – from Europe to India, Pakistan, Uzbekistan, and other countries. AML rules require KYC (Know Your Customer) identity verification: until a user passes it, they can only send within a limit</p>
-    <p lang="ru" class="t-ru">Пользователи отправляют деньги за границу — из Европы в Индию, Пакистан, Узбекистан и другие страны. По требованиям AML каждый пользователь должен пройти KYC, то есть подтвердить личность. Пока он этого не сделал, переводить можно только в пределах лимита</p>
+    <p lang="en" class="t-en">Users send money internationally – from Europe to India, Pakistan, Uzbekistan, and other countries. AML rules require KYC (Know Your Customer) identity verification</p>
+    <p lang="ru" class="t-ru">Пользователи отправляют деньги за границу — из Европы в Индию, Пакистан, Узбекистан и другие страны. По требованиям AML каждый пользователь должен пройти KYC, то есть подтвердить личность</p>
   </section>
 
   <!-- PROBLEM -->
@@ -359,8 +358,8 @@ body {
       <span lang="en" class="t-en">Ten scenarios, zero consistency</span>
       <span lang="ru" class="t-ru">Каждый сценарий объяснял верификацию по-своему</span>
     </h2>
-    <p lang="en" class="t-en">Verification surfaced in ten scenarios across app and web, each with its own copy, hierarchy and CTA label</p>
-    <p lang="ru" class="t-ru">Верификация появлялась в десяти сценариях в приложении и вебе — и в каждом были свои тексты, своя иерархия и своя кнопка</p>
+    <p lang="en" class="t-en">Verification surfaced in ten scenarios across app and web. A vague banner here, a hard block with no explanation there</p>
+    <p lang="ru" class="t-ru">Верификация появлялась в десяти сценариях, в приложении и в вебе. Где-то невнятный баннер, где-то жёсткая блокировка без единого объяснения</p>
 
     <blockquote lang="en" class="insight t-en">
       Not everyone understood what we were asking – or that they needed to verify at all. Some gave up on the app. Others asked support basic questions the UI should have answered
@@ -369,8 +368,10 @@ body {
     <p lang="en" class="insight-source t-en">Source: review of support chat enquiries, 2025</p>
     <p lang="ru" class="insight-source t-ru">Источник: разбор обращений в чат поддержки, 2025</p>
 
-    <p lang="en" class="t-en">In the app, entry points ranged from vague banners to hard blocks with no explanation. The main reminder wasn’t in the app at all: an email with a link to a bot, and people told support that <strong>going from an email into a bot felt suspicious</strong>. Then there was <strong>KYC Refresh</strong>: verified users whose documents expire</p>
-    <p lang="ru" class="t-ru">В приложении точки входа были какими угодно — от невнятных баннеров до жёстких блокировок без объяснений. А главное напоминание вообще жило за пределами приложения: в письме, из которого нужно было перейти в бота. В чатах поддержки люди так и писали: <strong>переходить из письма в какого-то бота подозрительно</strong>. И отдельная история — <strong>KYC Refresh</strong>: уже проверенные пользователи, у которых истекают документы</p>
+    <p lang="en" class="t-en">The main reminder lived outside the app altogether, in an email with a link to a bot. People told support exactly that: <strong>going from an email into some bot felt suspicious</strong>. Then there was <strong>KYC Refresh</strong>, for verified users whose documents are about to expire</p>
+    <p lang="en" class="t-en">Some limits are personal: they depend on internal review rules and can’t be shown. You can’t tell someone they’re under suspicion either, and yet the screen has to explain something</p>
+    <p lang="ru" class="t-ru">А главное напоминание жило вообще за пределами приложения, в письме со ссылкой на бота. В поддержку люди так и писали: <strong>переходить из письма в какого-то бота подозрительно</strong>. И отдельная история — <strong>KYC Refresh</strong>. Это уже проверенные пользователи, у которых истекают документы</p>
+    <p lang="ru" class="t-ru">Некоторые лимиты личные: они зависят от внутренних правил проверки, и показывать их нельзя. Сказать человеку «вы под подозрением» тоже нельзя, а объяснить что-то надо</p>
 
     <div class="mails">
       <figure class="mail-card">
@@ -402,14 +403,14 @@ body {
           <strong lang="en" class="t-en">Document request</strong>
           <strong lang="ru" class="t-ru">Запрос документов</strong>
           <span lang="en" class="t-en">It opens with pleasantries, the ask is mid-letter, and the only action is a link out of the inbox to the bot</span>
-          <span lang="ru" class="t-ru">Письмо начинается с любезностей, сама просьба — где-то в середине, а сделать можно только одно: перейти по ссылке в бота</span>
+          <span lang="ru" class="t-ru">Письмо начинается с любезностей. Сама просьба где-то в середине, а сделать можно только одно — перейти по ссылке в бота</span>
         </figcaption>
       </figure>
     </div>
     <h3 lang="en" class="t-en">The goal</h3>
-<p lang="en" class="t-en">In every scenario the user should understand at once why verification is needed and what to do next. Success meant three things: more new users get verified, already verified users renew their documents before they expire, and fewer people ask support about verification</p>
+<p lang="en" class="t-en">Success meant three things: more new users get verified, already verified users renew their documents before they expire, and fewer people ask support about verification</p>
     <h3 lang="ru" class="t-ru">Цель</h3>
-<p lang="ru" class="t-ru">В любом сценарии человек сразу понимает, зачем нужна верификация и что делать дальше. Успехом считали три вещи: больше новичков проходят верификацию, уже проверенные пользователи обновляют документы до окончания срока, а с вопросами о верификации реже пишут в поддержку</p>
+<p lang="ru" class="t-ru">Успехом считали три вещи: больше новичков проходят верификацию, уже проверенные пользователи обновляют документы до окончания срока, а с вопросами о верификации реже пишут в поддержку</p>
   </section>
 
   <!-- PROCESS -->
@@ -420,8 +421,8 @@ body {
       <span lang="en" class="t-en">Mapping every scenario before designing anything</span>
       <span lang="ru" class="t-ru">Карта сценариев до экранов</span>
     </h2>
-    <p lang="en" class="t-en">Before touching a single screen, I built a complete map of all verification states across both platforms</p>
-    <p lang="ru" class="t-ru">Прежде чем рисовать экраны, я собрала карту всех состояний верификации на обеих платформах</p>
+    <p lang="en" class="t-en">My head of design set the task: work out where people run into verification, and why. I sat down with the KYC team and went place by place. Why is a check needed here? Which documents are we allowed to ask for – proof of identity, proof of address? That turned into a map of every verification state across both platforms</p>
+    <p lang="ru" class="t-ru">Задача от хеда звучала просто: разобраться, в каких местах человек вообще упирается в верификацию и почему. Я сидела с командой KYC и по каждому месту выясняла, зачем там нужна проверка. И какие документы мы вправе попросить. Подтверждение личности? Адреса? Из этого выросла карта всех состояний на обеих платформах</p>
 
     <div class="decisions">
       <div class="decision">
@@ -429,8 +430,8 @@ body {
         <div>
           <h3 lang="en" class="t-en">Audit and support research</h3>
           <h3 lang="ru" class="t-ru">Аудит и разбор обращений</h3>
-          <p lang="en" class="t-en">Catalogued every place in app and web where verification could surface – ten scenarios, each with different copy and CTAs. With a Customer Experience Specialist, went through support chat enquiries to see where people got stuck and what they asked</p>
-          <p lang="ru" class="t-ru">Собрала все места в приложении и вебе, где появляется верификация, — вышло десять сценариев с разными текстами и кнопками. Вместе со специалистом по клиентскому опыту разобрала обращения в чат поддержки: где люди застревали и о чём спрашивали</p>
+          <p lang="en" class="t-en">I collected every place in the app and on the web where verification shows up. Then a customer experience specialist and I went through support chat enquiries to see where people got stuck and what they asked</p>
+          <p lang="ru" class="t-ru">Я собрала все места в приложении и вебе, где появляется верификация. Потом мы со специалистом по клиентскому опыту сели за обращения в чат поддержки, чтобы понять, где люди застревают и о чём спрашивают</p>
         </div>
       </div>
       <div class="decision">
@@ -438,8 +439,8 @@ body {
         <div>
           <h3 lang="en" class="t-en">Display rules with the developers</h3>
           <h3 lang="ru" class="t-ru">Правила показа вместе с разработкой</h3>
-          <p lang="en" class="t-en">For every state we agreed with the developers what to show and at which moment: a card or a sheet, when it can be closed and when it can’t. This was the hardest part of the project</p>
-          <p lang="ru" class="t-ru">Для каждого состояния договорились с разработчиками, что и в какой момент показывать: карточку или шторку, когда её можно закрыть, а когда нет. Это была самая сложная часть проекта</p>
+          <p lang="en" class="t-en">For every state we worked out with the developers what to show and when. A card or a sheet? When can people close it, and when does it have to stay? This was the hardest part of the project</p>
+          <p lang="ru" class="t-ru">Для каждого состояния мы с разработчиками договаривались, что и когда показывать. Карточку или шторку? Когда её можно закрыть, а когда уже нет? Это была самая сложная часть проекта</p>
         </div>
       </div>
     </div>
@@ -461,16 +462,16 @@ body {
       <span lang="en" class="t-en">One component in three forms</span>
       <span lang="ru" class="t-ru">Один компонент в трёх формах</span>
     </h2>
-    <p lang="en" class="t-en">One entry point component in three forms – a card on the main screen, a bottom sheet mid-flow and a status banner. Each has an illustration, a clear status message and one primary action. It became part of our new design system, so app and web use the same component. Three decisions shaped it:</p>
-    <p lang="ru" class="t-ru">Один компонент точки входа в трёх формах: карточка на главном экране, шторка во время перевода и баннер статуса. В каждой — иллюстрация, понятный статус и одна главная кнопка. Компонент вошёл в новую дизайн-систему, поэтому в приложении и вебе он один и тот же. За компонентом стоят три решения:</p>
+    <p lang="en" class="t-en">A card on the main screen, a bottom sheet mid-transfer, a status banner. Each has an illustration, a clear status and one primary action. The component lives in our new design system, so app and web use the same one</p>
+    <p lang="ru" class="t-ru">Карточка на главном экране, шторка во время перевода, баннер статуса. В каждой форме есть иллюстрация, понятный статус и одна главная кнопка. Компонент живёт в новой дизайн-системе, поэтому в приложении и вебе он один и тот же</p>
 
     <figure class="board-figure board-figure--text">
       <a href="images/ds/figma-bottom-sheet.png" target="_blank" rel="noopener">
         <img style="aspect-ratio: auto 1454 / 1042;" src="images/ds/figma-bottom-sheet.png" alt="Bottom sheet component in Figma with its properties panel: type Message, toggles for illustration, subtitle, close button and buttons, illustration picked by name, primary, secondary and ghost buttons" data-alt-ru="Компонент шторки в Figma с панелью свойств: тип Message, переключатели иллюстрации, подзаголовка, крестика и кнопок, иллюстрация выбирается по имени, основная, вторичная и ghost-кнопки" loading="lazy">
       </a>
       <figcaption>
-        <span lang="en" class="t-en">The bottom sheet in our new design system: each verification scenario is the same component with its own illustration, text and buttons switched on · <a href="images/ds/figma-bottom-sheet.png" target="_blank" rel="noopener">Open full size ↗</a></span>
-        <span lang="ru" class="t-ru">Шторка в новой дизайн-системе: каждый сценарий верификации — тот же компонент, только со своей иллюстрацией, текстом и кнопками · <a href="images/ds/figma-bottom-sheet.png" target="_blank" rel="noopener">Открыть целиком ↗</a></span>
+        <span lang="en" class="t-en">The bottom sheet: each verification scenario is the same component with its own illustration, text and buttons switched on · <a href="images/ds/figma-bottom-sheet.png" target="_blank" rel="noopener">Open full size ↗</a></span>
+        <span lang="ru" class="t-ru">Шторка: каждый сценарий верификации — тот же компонент, только со своей иллюстрацией, текстом и кнопками · <a href="images/ds/figma-bottom-sheet.png" target="_blank" rel="noopener">Открыть целиком ↗</a></span>
       </figcaption>
     </figure>
 
@@ -480,8 +481,8 @@ body {
         <div>
           <h3 lang="en" class="t-en">One default action</h3>
           <h3 lang="ru" class="t-ru">Одно действие по умолчанию</h3>
-          <p lang="en" class="t-en">The button is almost always <em>Open bot</em> – verification happens there, so people learn it once. It changes only when the bot can’t help: a limits review goes to support, extra details go to email. The bot stayed, but the way in changed: people open it from the app, on a screen that explains why, not from an email link</p>
-          <p lang="ru" class="t-ru">По умолчанию кнопка одна — <em>«Открыть бота»</em>: верификация проходит там, и действие достаточно запомнить один раз. Кнопка меняется, только если бот не поможет: проверка лимитов ведёт в поддержку, запрос доп. данных — в почту. Бот остался, но путь к нему стал другим: его открывают из приложения, с экрана, где объяснено, зачем, а не по ссылке из письма</p>
+          <p lang="en" class="t-en">By default, there’s one button, Open bot. The bot is a chat inside the app. Verification happens there, so people only have to learn one action. The button changes only when the bot can’t help. A limits review goes to support, extra details go to email. Those cases are rare. The bot stayed. But now people open it from the app, on a screen that explains why, and not from a link in an email</p>
+          <p lang="ru" class="t-ru">По умолчанию кнопка одна, «Открыть бота». Бот — это чат внутри приложения. Верификация проходит там, так что действие достаточно запомнить один раз. Кнопка меняется, только если бот не поможет. Проверка лимитов ведёт в поддержку, запрос доп. данных — в почту. Такие случаи редкие. Сам бот остался. Только теперь его открывают из приложения, с экрана, где объяснено зачем. Не по ссылке из письма</p>
         </div>
       </div>
       <div class="decision">
@@ -489,25 +490,23 @@ body {
         <div>
           <h3 lang="en" class="t-en">The closer the deadline, the firmer the reminder</h3>
           <h3 lang="ru" class="t-ru">Чем ближе срок, тем настойчивее напоминание</h3>
-          <p lang="en" class="t-en">While docs are only expiring, the nudge can wait: a sheet with “Do it later” and a banner the user can close. Once they’ve expired, the sheet comes back on launch and a card stays on the main screen and in the profile until the docs are updated</p>
-          <p lang="ru" class="t-ru">Пока документы только истекают, напоминание может подождать: шторка с кнопкой «Сделать позже» и баннер, который можно закрыть. Когда срок вышел, шторка появляется при каждом запуске, а карточка висит на главном экране и в профиле, пока документы не обновят</p>
+          <p lang="en" class="t-en">While docs are only expiring, the nudge can wait: a sheet with “Do it later”. But a sheet gets closed and forgotten. So a banner with the deadline stays nearby. It can be closed too. Once they’ve expired, the sheet comes back on launch and a card stays on the main screen and in the profile until the docs are updated</p>
+          <p lang="ru" class="t-ru">Пока документы только истекают, напоминание может подождать: шторка с кнопкой «Сделать позже». Но шторку закрывают и забывают. Поэтому рядом остаётся баннер со сроком «до X». Его тоже можно закрыть. Когда срок вышел, шторка появляется при каждом запуске, а карточка висит на главном экране и в профиле, пока документы не обновят</p>
         </div>
       </div>
       <div class="decision">
         <span class="decision-num">03</span>
         <div>
-          <h3 lang="en" class="t-en">The review doesn’t block you while there’s limit left</h3>
+          <h3 lang="en" class="t-en">The review doesn’t block you while you still have limit left</h3>
           <h3 lang="ru" class="t-ru">Пока есть лимит, проверка не мешает</h3>
-          <p lang="en" class="t-en">Once documents are submitted, a status banner replaces the prompt. While there’s limit left, the user keeps sending during the review. Only when the limit is used up does Continue wait for the result</p>
+          <p lang="en" class="t-en">Once documents are submitted, a status banner replaces the prompt. While the user still has limit left, they keep sending during the review. Only when the limit is used up does Continue wait for the result</p>
           <p lang="ru" class="t-ru">Когда документы отправлены, вместо призыва появляется баннер со статусом. Пока лимит не исчерпан, человек может переводить деньги и во время проверки. Кнопка «Продолжить» ждёт результата, только когда лимит закончился</p>
         </div>
       </div>
     </div>
 
     <h3 lang="en" class="t-en">The system at a glance</h3>
-<p lang="en" class="t-en">Ten states, one component in three forms – every state has exactly one place and one action</p>
     <h3 lang="ru" class="t-ru">Вся система целиком</h3>
-<p lang="ru" class="t-ru">Десять состояний, один компонент в трёх формах: у каждого состояния своё место и одно действие</p>
     <div class="ledger">
       <div class="ledger-row header">
         <div lang="en" class="ledger-cell t-en">Entry point</div>
@@ -577,7 +576,7 @@ body {
         </div>
       </div>
       <div class="screen-item">
-        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/screen-failed.png" alt="'Verification didn't go through' modal with cat illustration" data-alt-ru="Шторка «Верификация не прошла» с иллюстрацией кота" loading="lazy">
+        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/screen-failed.png" alt="“Verification didn’t go through” modal with cat illustration" data-alt-ru="Шторка «Верификация не прошла» с иллюстрацией кота" loading="lazy">
         <div class="screen-cap">
           <strong lang="en" class="t-en">Verification failed</strong>
           <strong lang="ru" class="t-ru">Верификация не прошла</strong>
@@ -600,8 +599,8 @@ body {
   <div class="screen-group-head">
     <div>
       <h3><span lang="en" class="t-en">Mid-transfer: limits & checks</span><span lang="ru" class="t-ru">Во время перевода: лимиты и проверки</span></h3>
-      <p lang="en" class="t-en">Verification surfaces right when the user tries to send. A hard stop comes only when the limit is used up – and always with the reason and one next step</p>
-      <p lang="ru" class="t-ru">Верификация появляется, когда человек отправляет деньги. Перевод останавливаем, только если лимит исчерпан, и всегда объясняем причину и даём один следующий шаг</p>
+      <p lang="en" class="t-en">Someone types in an amount and taps Continue. If the amount runs into the limit, verification shows up right there, over the transfer. But we only stop the transfer when the limit is used up, and even then we explain why and give one next step</p>
+      <p lang="ru" class="t-ru">Человек вводит сумму и жмёт «Продолжить». Если сумма упирается в лимит, верификация появляется прямо здесь, поверх перевода. Но останавливаем перевод, только если лимит уже исчерпан, и даже тогда объясняем почему и даём один следующий шаг</p>
     </div>
   </div>
   <div class="screens-scroll">
@@ -616,7 +615,7 @@ body {
         </div>
       </div>
       <div class="screen-item">
-        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/midflow-limit-reached.png" alt="'Today's limit reached' bottom sheet" data-alt-ru="Шторка «Дневной лимит исчерпан»" loading="lazy">
+        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/midflow-limit-reached.png" alt="“Today’s limit reached” bottom sheet" data-alt-ru="Шторка «Дневной лимит исчерпан»" loading="lazy">
         <div class="screen-cap">
           <strong lang="en" class="t-en">Limit reached</strong>
           <strong lang="ru" class="t-ru">Лимит исчерпан</strong>
@@ -664,7 +663,7 @@ body {
         </div>
       </div>
       <div class="screen-item">
-        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/refresh-expired-card.png" alt="Main screen with a persistent 'Let's update your docs' card without a close button" data-alt-ru="Главный экран с карточкой «Обновите документы» без крестика" loading="lazy">
+        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/refresh-expired-card.png" alt="Main screen with a persistent “Let’s update your docs” card without a close button" data-alt-ru="Главный экран с карточкой «Обновите документы» без крестика" loading="lazy">
         <div class="screen-cap">
           <strong lang="en" class="t-en">Docs expired · card that stays</strong>
           <strong lang="ru" class="t-ru">Документы истекли · карточку не закрыть</strong>
@@ -703,7 +702,7 @@ body {
         </div>
       </div>
       <div class="screen-item">
-        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/web-failed.png" alt="Web: 'Upload failed' inline state and 'Verification didn't go through' sheet with Open bot" data-alt-ru="Веб: ошибка загрузки в карточке и шторка «Верификация не прошла» с кнопкой «Открыть бота»" loading="lazy">
+        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/web-failed.png" alt="Web: 'Upload failed' inline state and “Verification didn’t go through” sheet with Open bot" data-alt-ru="Веб: ошибка загрузки в карточке и шторка «Верификация не прошла» с кнопкой «Открыть бота»" loading="lazy">
         <div class="screen-cap">
           <strong lang="en" class="t-en">Verification failed</strong>
           <strong lang="ru" class="t-ru">Верификация не прошла</strong>
@@ -739,7 +738,7 @@ body {
         </div>
       </div>
       <div class="screen-item">
-        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/web-limit-reached.png" alt="Web 'Today's limit reached' sheet with Open bot" data-alt-ru="Веб: шторка «Дневной лимит исчерпан» с кнопкой «Открыть бота»" loading="lazy">
+        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/web-limit-reached.png" alt="Web “Today’s limit reached” sheet with Open bot" data-alt-ru="Веб: шторка «Дневной лимит исчерпан» с кнопкой «Открыть бота»" loading="lazy">
         <div class="screen-cap">
           <strong lang="en" class="t-en">Limit reached</strong>
           <strong lang="ru" class="t-ru">Лимит исчерпан</strong>
@@ -766,7 +765,7 @@ body {
         </div>
       </div>
       <div class="screen-item">
-        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/web-refresh-expiring.png" alt="Web 'Let's update your docs' sheet with Open bot and Do it later" data-alt-ru="Веб: шторка «Обновите документы» с кнопками «Открыть бота» и «Сделать позже»" loading="lazy">
+        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/web-refresh-expiring.png" alt="Web “Let’s update your docs” sheet with Open bot and Do it later" data-alt-ru="Веб: шторка «Обновите документы» с кнопками «Открыть бота» и «Сделать позже»" loading="lazy">
         <div class="screen-cap">
           <strong lang="en" class="t-en">Docs expiring</strong>
           <strong lang="ru" class="t-ru">Документы истекают</strong>
@@ -775,7 +774,7 @@ body {
         </div>
       </div>
       <div class="screen-item">
-        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/web-refresh-expired.png" alt="Web 'Let's update your docs' sheet for expired documents with Open bot and All clear" data-alt-ru="Веб: шторка «Обновите документы» для истёкших документов с кнопками «Открыть бота» и «Понятно»" loading="lazy">
+        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/web-refresh-expired.png" alt="Web “Let’s update your docs” sheet for expired documents with Open bot and All clear" data-alt-ru="Веб: шторка «Обновите документы» для истёкших документов с кнопками «Открыть бота» и «Понятно»" loading="lazy">
         <div class="screen-cap">
           <strong lang="en" class="t-en">Docs expired</strong>
           <strong lang="ru" class="t-ru">Документы истекли</strong>
@@ -794,11 +793,14 @@ body {
     <p lang="en" class="section-label t-en">Results</p>
     <p lang="ru" class="section-label t-ru">Результаты</p>
     <h2>
-      <span lang="en" class="t-en">Verification questions to support: 52% fewer</span>
-      <span lang="ru" class="t-ru">Обращений о верификации в поддержку стало на 52% меньше</span>
+      <span lang="en" class="t-en">Less than half as many verification questions to support</span>
+      <span lang="ru" class="t-ru">Про верификацию стали писать в поддержку больше чем вдвое реже</span>
     </h2>
-    <p lang="en" class="t-en">Tickets tagged as verification, June–July 2025 against November–December 2025. There were 52% fewer of them while new users grew by 5%, so per 1,000 new users the drop is deeper: 54%</p>
-    <p lang="ru" class="t-ru">Обращения с тегами верификации за июнь–июль и ноябрь–декабрь 2025. Их стало на 52% меньше, а новичков пришло на 5% больше, поэтому на каждую тысячу новичков падение глубже: 54%</p>
+    <p lang="en" class="t-en">Of the three goals, one clearly worked: support. The number of new users who got verified didn’t grow. Did people start renewing their documents on time? There’s nothing to compare with. Before launch there was no such reminder</p>
+    <p lang="ru" class="t-ru">Из трёх целей заметно сработала одна — поддержка. Новичков, прошедших верификацию, больше не стало. А стали ли вовремя обновлять документы? Сравнить не с чем: до запуска такого напоминания не было</p>
+
+    <p lang="en" class="t-en">People used to write to support a lot: what do you want from me, and where is my verification now. I compared tickets tagged as verification in June–July and November–December 2025</p>
+    <p lang="ru" class="t-ru">Раньше в поддержку писали часто: что от меня хотят и на каком этапе моя проверка. Я сравнила обращения с тегом верификации за июнь–июль и ноябрь–декабрь 2025</p>
 
     <div class="metrics">
       <div class="metric-tile">
@@ -809,75 +811,19 @@ body {
       </div>
     </div>
 
-    <p lang="en" class="t-en">The questions the interface should have answered now get answered in the interface: the card explains why verification is needed and gives one next step</p>
-    <p lang="ru" class="t-ru">На вопросы, на которые должен был отвечать интерфейс, теперь отвечает интерфейс: карточка объясняет, зачем нужна верификация, и даёт один следующий шаг</p>
-
-    <h3 lang="en" class="t-en">New users</h3>
-<p lang="en" class="t-en">Before, the main entry point was an email – Amplitude doesn’t see it, so there’s no clean “before” to compare with. But the card rolled out in steps: Android on 30 July 2025, iOS on 4 September, the rest in October. So each platform became the control for the other – same season, but only one of them had the card:</p>
-    <h3 lang="ru" class="t-ru">Новички</h3>
-<p lang="ru" class="t-ru">Раньше главной точкой входа было письмо, а письма Amplitude не видит, так что честного «до» для сравнения нет. Зато карточку запускали по очереди: Android — 30 июля 2025, iOS — 4 сентября, остальное — в октябре. Поэтому платформы стали контрольной группой друг для друга: сезон один, а карточка есть только у одной:</p>
-
-    <div class="metrics">
-      <div class="metric-tile">
-        <div class="metric-num"><span lang="en" class="t-en">+0.6 pp</span><span lang="ru" class="t-ru">+0,6 п.&nbsp;п.</span></div>
-        <div class="metric-delta"><span lang="en" class="t-en">Aug 2025, card on Android only</span><span lang="ru" class="t-ru">август 2025, карточка только на Android</span></div>
-        <div lang="en" class="metric-label t-en">What Android gained on iOS in new users verified within 30 days: the 0.6 pp it trailed by in July was gone</div>
-        <div lang="ru" class="metric-label t-ru">Столько Android отыграл у iOS по доле новичков, прошедших верификацию за 30 дней: июльское отставание в 0,6 п.&nbsp;п. исчезло</div>
-      </div>
-      <div class="metric-tile">
-        <div class="metric-num"><span lang="en" class="t-en">+1.4 pp</span><span lang="ru" class="t-ru">+1,4 п.&nbsp;п.</span></div>
-        <div class="metric-delta"><span lang="en" class="t-en">Sep 2025, card on iOS too</span><span lang="ru" class="t-ru">сентябрь 2025, карточка и на iOS</span></div>
-        <div lang="en" class="metric-label t-en">What iOS gained on Android the next month: from level to 1.4 pp ahead</div>
-        <div lang="ru" class="metric-label t-ru">Столько iOS отыграл у Android в следующем месяце: от равенства до отрыва в 1,4 п.&nbsp;п.</div>
-      </div>
-      <div class="metric-tile">
-        <div class="metric-num">59%</div>
-        <div class="metric-delta"><span lang="en" class="t-en">Nov–Dec 2025</span><span lang="ru" class="t-ru">ноябрь–декабрь 2025</span></div>
-        <div lang="en" class="metric-label t-en">Card viewers who click the main button</div>
-        <div lang="ru" class="metric-label t-ru">Из увидевших карточку нажимают главную кнопку</div>
-      </div>
-    </div>
-
-    <p lang="en" class="t-en">Before the card, Android trailed iOS by 0.6–1.2 pp every month. The gap moved towards whichever platform had the card, and once both had it, it went back to its usual size</p>
-    <p lang="ru" class="t-ru">До карточки Android каждый месяц отставал от iOS на 0,6–1,2 п.&nbsp;п. Разрыв каждый раз смещался в пользу платформы, где уже была карточка, а когда она появилась на обеих, вернулся к обычному</p>
-
     <h3 lang="en" class="t-en">KYC Refresh</h3>
-<p lang="en" class="t-en">For already verified users the question is different: do they renew in time? Users who first saw the “docs expiring” card from August 2025 to May 2026:</p>
+<p lang="en" class="t-en">A card that can’t be closed is hard to miss. But it can’t reach people who never opened the app again after their documents expired. Those were the people we lost</p>
     <h3 lang="ru" class="t-ru">KYC Refresh</h3>
-<p lang="ru" class="t-ru">Для уже проверенных пользователей вопрос другой: успевают ли они обновить документы вовремя. Из тех, кто впервые увидел карточку «Документы скоро истекут» с августа 2025 по май 2026:</p>
+<p lang="ru" class="t-ru">Карточку, которую нельзя закрыть, пропустить трудно. Но до тех, кто после истечения документов в приложение больше не заходил, она не дотянется. Этих людей мы и теряли</p>
 
-    <div class="metrics">
-      <div class="metric-tile">
-        <div class="metric-num">27%</div>
-        <div class="metric-delta"><span lang="en" class="t-en">before the deadline</span><span lang="ru" class="t-ru">до окончания срока</span></div>
-        <div lang="en" class="metric-label t-en">Renew their documents in time</div>
-        <div lang="ru" class="metric-label t-ru">Обновляют документы вовремя</div>
-      </div>
-      <div class="metric-tile">
-        <div class="metric-num">47%</div>
-        <div class="metric-delta"><span lang="en" class="t-en">after the deadline</span><span lang="ru" class="t-ru">после окончания срока</span></div>
-        <div lang="en" class="metric-label t-en">Let them expire and get the card that stays</div>
-        <div lang="ru" class="metric-label t-ru">Пропускают срок и видят карточку, которую не закрыть</div>
-      </div>
-      <div class="metric-tile">
-        <div class="metric-num">26%</div>
-        <div class="metric-delta"><span lang="en" class="t-en">after the deadline</span><span lang="ru" class="t-ru">после окончания срока</span></div>
-        <div lang="en" class="metric-label t-en">Never open the app again, so never see the card</div>
-        <div lang="ru" class="metric-label t-ru">Больше не заходят в приложение и карточку не видят</div>
-      </div>
-    </div>
-
-    <p lang="en" class="t-en">The card that stays gets noticed straight away: 43% of those who see it tap it, with a median of 12 seconds. The people we lose are the quarter who never come back to the app</p>
-    <p lang="ru" class="t-ru">Карточку, которую нельзя закрыть, замечают сразу: 43% увидевших нажимают на неё, медиана — 12 секунд. Теряем мы тех, кто в приложение больше не возвращается, — это каждый четвёртый</p>
-
-    <p lang="en" class="t-en">How I measured it: there was no A/B test, so these numbers are estimates from the staggered rollout, Amplitude and support tags. The card helped the platform that had it, but the total number of verifications over the quarter stayed flat, so I don’t claim more verified users overall</p>
-    <p lang="ru" class="t-ru">Как считала: A/B-теста не было, поэтому это оценки по поэтапной раскатке, Amplitude и тегам поддержки. Карточка помогала той платформе, где появилась, но общее число верификаций за квартал не изменилось, так что я не утверждаю, что верифицированных в целом стало больше</p>
+    <p lang="en" class="t-en">How I measured it: there was no A/B test. Support tickets come from a helpdesk export by tag, made by a colleague in support. I didn’t adjust for seasonality</p>
+    <p lang="ru" class="t-ru">Как считала: A/B-теста не было. Обращения — из выгрузки хелпдеска по тегам, её сделала коллега из поддержки. Сезонность я не учитывала</p>
 
     <div class="tradeoff">
       <p lang="en" class="tradeoff-label t-en">Trade-off</p>
       <p lang="ru" class="tradeoff-label t-ru">Компромисс</p>
-      <p lang="en" class="t-en">From the early rollout (Aug–Sep) to the full launch (Nov–Dec) clicks grew by 72%, completions after the click only by 10% – about one new completion for every ten new clicks. Click-to-completion conversion fell from 74% to 47% because the funnel now holds people who never reached it before: a third of the Nov–Dec clicks came from Check your email, a request that used to live only in the letter. The entry points now bring people in – we lose them after the click, and that’s where the next iteration goes</p>
-      <p lang="ru" class="t-ru">От ранней раскатки (август–сентябрь) до полного запуска (ноябрь–декабрь) нажатий стало на 72% больше, а завершений после нажатия — всего на 10%: примерно одно новое завершение на десять новых нажатий. Конверсия из нажатия в пройденную верификацию упала с 74% до 47%: в воронку попали те, кто раньше до неё вообще не доходил. Треть нажатий в ноябре–декабре пришла из «Проверьте почту» — запроса, который раньше был только в письме. Точки входа приводят людей, а теряем мы их уже после нажатия — туда и пойдёт следующая итерация</p>
+      <p lang="en" class="t-en">People started tapping the card far more often, but not many more finished verification. Why? The funnel now held people who had never reached it before. The entry points brought people in. We lost them after the tap, in the bot, and that’s where the next iteration was meant to go</p>
+      <p lang="ru" class="t-ru">Нажимать на карточку стали гораздо чаще, а вот доходить до конца верификации — ненамного. Почему? В воронку попали люди, которые раньше до неё вообще не доходили. Точки входа людей приводили. Теряли мы их уже после нажатия, в боте, и туда должна была пойти следующая итерация</p>
     </div>
   </section>
 
@@ -889,19 +835,19 @@ body {
       <span lang="en" class="t-en">What I learned, and what’s next</span>
       <span lang="ru" class="t-ru">Что я поняла и что дальше</span>
     </h2>
-    <p lang="en" class="t-en">Not every exception could be designed away. A limits review still goes to support and extra documents still go to email – the bot can’t handle them yet, for technical reasons. That friction is real. But each exception now explains why it happens and gives one clear next step</p>
-    <p lang="ru" class="t-ru">Не все исключения удалось убрать дизайном. С проверкой лимитов человек по-прежнему уходит в поддержку, а с дополнительными документами — на почту: бот пока не умеет их обрабатывать по техническим причинам. Это неудобство никуда не делось. Зато теперь каждое исключение объясняет, почему так, и даёт один понятный следующий шаг</p>
+    <p lang="en" class="t-en">Not everything could be solved with design. The bot couldn’t handle a limits review or extra documents, for technical reasons. That friction was real. But each exception at least explained why and gave one clear next step</p>
+    <p lang="ru" class="t-ru">Не всё удалось решить дизайном. Проверку лимитов и дополнительные документы бот обрабатывать не умел, причины технические. Неудобство никуда не делось. Зато каждое исключение хотя бы объясняло, почему так, и давало один понятный шаг</p>
     <h3 lang="en" class="t-en">Not everything stuck</h3>
-<p lang="en" class="t-en">Along with the entry points we launched a sheet right after a successful transfer: you’re close to your limit, verify now to keep sending. Almost everyone closed it – nobody wants to take care of their future self the moment a transfer goes through – so we dropped it. A limit reminder works when the limit gets in the way: at the moment of sending</p>
+<p lang="en" class="t-en">Along with the entry points we launched a sheet right after a successful transfer: “You’re close to your limit, verify now”. Almost everyone closed it. The transfer has just gone through, and nobody wants to think about the next one. We dropped it. A limit reminder works when the limit gets in the way, at the moment of sending</p>
     <h3 lang="ru" class="t-ru">Не всё прижилось</h3>
-<p lang="ru" class="t-ru">Вместе с точками входа мы запустили шторку сразу после успешного перевода: лимит почти исчерпан, пройдите верификацию сейчас. Почти все её закрывали — когда перевод только что прошёл, о следующем думать не хочется, — и мы её убрали. Напоминание о лимите работает тогда, когда лимит мешает, то есть в момент отправки</p>
+<p lang="ru" class="t-ru">Вместе с точками входа мы запустили шторку сразу после успешного перевода: «Лимит почти исчерпан, пройдите верификацию сейчас». Её закрывали почти все. Перевод только что прошёл, и думать о следующем никому не хочется. Мы её убрали. Напоминание о лимите работает, когда лимит мешает, то есть в момент отправки</p>
   </section>
 </div>
 <div class="container">
   <div class="screens-scroll">
     <div class="screens-row">
       <div class="screen-item">
-        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/dropped-lift-limit.png" alt="'Let's lift your limit' sheet over the successful transfer screen, with a limit progress bar and Open bot" data-alt-ru="Шторка «Давайте поднимем лимит» поверх экрана успешного перевода: шкала лимита и кнопка «Открыть бота»" loading="lazy">
+        <img style="aspect-ratio: auto 360 / 780;" src="images/verif/dropped-lift-limit.png" alt="“Let’s lift your limit” sheet over the successful transfer screen, with a limit progress bar and Open bot" data-alt-ru="Шторка «Давайте поднимем лимит» поверх экрана успешного перевода: шкала лимита и кнопка «Открыть бота»" loading="lazy">
         <div class="screen-cap">
           <strong lang="en" class="t-en">Dropped: lift the limit after a transfer</strong>
           <strong lang="ru" class="t-ru">Убрали: шторку про лимит после перевода</strong>
@@ -914,12 +860,12 @@ body {
 </div>
 <div class="container">
   <section class="section" style="padding-top: 0;">
-    <p lang="en" class="t-en">If I’d had more time, I’d have gone after the people who miss the deadline. About a quarter never open the app again once their documents expire, so no card inside the app can reach them – it needs a channel outside it</p>
-    <p lang="ru" class="t-ru">Будь у меня больше времени, я бы разобралась с теми, кто пропускает срок. Примерно каждый четвёртый после истечения документов в приложение больше не заходит, и карточка внутри до него не дотянется — нужен канал снаружи</p>
+    <p lang="en" class="t-en">If I’d had more time, I’d have gone after the people who miss the deadline. Inside the app they’re out of reach. That takes a channel outside it</p>
+    <p lang="ru" class="t-ru">Будь у меня больше времени, я бы занялась теми, кто пропускает срок. Внутри приложения их уже не достать. Нужен канал снаружи</p>
     <h3 lang="en" class="t-en">What’s next</h3>
-<p lang="en" class="t-en">Extra documents are still requested by email and checked by support by hand – that is being automated now. The longer goal is to bring the whole verification into the app: upload documents, see their status and fix problems there, without leaving for the bot – that’s where we lose people after the click</p>
+<p lang="en" class="t-en">Extra documents were still requested by email and checked by support by hand. Automating that was the next step. Further out, the plan was to bring the whole verification into the app, without the bot</p>
     <h3 lang="ru" class="t-ru">Что дальше</h3>
-<p lang="ru" class="t-ru">Дополнительные документы пока запрашивают письмом, а проверяет их поддержка вручную — сейчас мы это автоматизируем. А в перспективе — перенести верификацию в приложение целиком: загружать документы, следить за статусом и решать проблемы прямо там, без перехода в бота — именно там мы теряем людей после нажатия</p>
+<p lang="ru" class="t-ru">Дополнительные документы по-прежнему запрашивали письмом, а проверяла их поддержка вручную. Следующим шагом собирались это автоматизировать. А дальше хотели перенести верификацию в приложение целиком, без бота</p>
   </section>
 
   <!-- NEXT -->
@@ -946,7 +892,7 @@ body {
     });
   })();
 </script>
-<script src="js/scroll-reveal.js?v=b709bbaf" defer></script>
+<script src="js/scroll-reveal.js?v=5f20c115" defer></script>
 <script src="js/kyc-map.js?v=f9417606" defer></script>
 <script src="js/kyc-states.js?v=58cd45b6" defer></script>
 

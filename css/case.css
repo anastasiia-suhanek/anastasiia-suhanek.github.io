@@ -769,3 +769,6 @@ html.has-lightbox { overflow: hidden; }
 @media (max-width: 640px) {
   .case-brief > div { grid-template-columns: 1fr; gap: var(--space-1); }
 }
+/* Profee cases: the company in the eyebrow leads back to the Profee page */
+.eyebrow-link { color: inherit; text-decoration: none; }
+.eyebrow-link:hover { text-decoration: underline; text-underline-offset: 4px; }

@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <meta charset="UTF-8">
-<style>html.fx-develop::after,html.fx-dim::after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none}html.fx-develop::after{background:#fff;animation:fx-develop .9s cubic-bezier(.2,.7,.2,1) forwards}html.fx-dim::after{background:#0B0907;opacity:0;animation:fx-dim .45s ease-in forwards}@keyframes fx-develop{to{opacity:0}}@keyframes fx-dim{to{opacity:1}}</style>
-<script>(function(){var d=document.documentElement,m=matchMedia('(prefers-reduced-motion: reduce)').matches;try{if(sessionStorage.getItem('fx')==='develop'){sessionStorage.removeItem('fx');if(!m)d.classList.add('fx-develop')}}catch(e){}if(m)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.origin!==location.origin||!/\/hello\/(index\.html)?$/.test(a.pathname))return;e.preventDefault();d.classList.remove('fx-develop');d.classList.add('fx-dim');setTimeout(function(){location.href=a.href},450)});addEventListener('pageshow',function(){d.classList.remove('fx-dim')})})();</script>
 <link rel="canonical" href="https://anastasiia-suhanek.github.io/about.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image-swiss.png", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-ru="Обо мне — Анастасия Суханек">About – Anastasiia Sukhanek</title>
 <meta name="description" content="Senior product designer in Prague, remote. 8&nbsp;years in fintech, telecom and e-commerce. I turn tangled flows into one structure. Profee, Beeline, SberSpasibo" data-ru="Senior продуктовый дизайнер из Праги, удалённо. 8&nbsp;лет: финтех, телеком, e-commerce. Превращаю запутанные сценарии в структуру. Profee, Билайн, СберСпасибо">
@@ -11,24 +9,24 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="About – Anastasiia Sukhanek">
 <meta property="og:description" content="Senior product designer in Prague, remote. 8&nbsp;years in fintech, telecom and e-commerce. I turn tangled flows into one structure. Profee, Beeline, SberSpasibo">
-<meta property="og:image" content="https://anastasiia-suhanek.github.io/og-image-swiss.png?v=2">
+<meta property="og:image" content="https://anastasiia-suhanek.github.io/og-image.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/lang.js?v=3b05f971"></script>
+<script src="js/lang.js?v=6d974462"></script>
 <script src="js/motion.js?v=feaea849"></script>
 <script>
   // Photos as a contact sheet by default; ?index shows them as a captioned index instead
   if (!/[?&]index\b/.test(location.search)) document.documentElement.classList.add('g4-sheet');
 </script>
-<link rel="stylesheet" href="css/tokens.css?v=95974166">
+<link rel="stylesheet" href="css/tokens.css?v=0ee5f2a5">
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
 <link rel="stylesheet" href="css/buttons.css?v=7ea5eaea">
 <link rel="stylesheet" href="css/base.css?v=3ed26907">
-<link rel="stylesheet" href="css/site.css?v=b8223bf4">
+<link rel="stylesheet" href="css/site.css?v=79093008">
 
 <style>
 img { max-width: 100%; display: block; }
@@ -262,41 +260,6 @@ body {
   margin-left: var(--space-5);
 }
 
-/* Experience */
-.exp-list { display: flex; flex-direction: column; gap: var(--space-7); }
-.exp-item {}
-.exp-top {
-  display: flex; justify-content: space-between; align-items: baseline;
-  margin-bottom: var(--space-1);
-}
-.exp-company {
-  font-size: var(--fs-md); font-weight: var(--fw-semibold); color: var(--text);
-  font-family: var(--f-sans);
-}
-.exp-period {
-  font-size: var(--fs-xs); color: var(--text-mid); font-variant-numeric: tabular-nums;
-}
-.exp-role { font-size: var(--fs-md); color: var(--text-mid); }
-.exp-bullets {
-  list-style: none;
-  margin-top: var(--space-2);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-.exp-bullets li {
-  font-size: var(--fs-md);
-  color: var(--text-mid);
-  padding-left: var(--space-4);
-  position: relative;
-}
-.exp-bullets li::before {
-  content: '–';
-  position: absolute;
-  left: 0;
-  color: var(--border);
-}
-
 /* Tags */
 .tags-grid { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .tag {
@@ -334,6 +297,16 @@ body {
   border: 1px solid var(--border); color: var(--text-mid);
 }
 .contact-btn-outline:hover { border-color: var(--text); color: var(--text); }
+
+/* The last line of the route, kept from the old showreel */
+.ab-next-stop {
+  font-family: var(--f-display);
+  font-size: var(--fs-h4);
+  font-style: italic;
+  line-height: var(--lh-normal);
+  color: var(--text);
+  margin-top: var(--space-8);
+}
 
 /* ── FADE-IN ── */
 @keyframes fadeUp {
@@ -546,7 +519,7 @@ body {
   .gallery-item { height: 260px; }
 }
 
-/* looking-for line + experience outcomes */
+/* looking-for line */
 .info-looking {
   padding: var(--space-4) var(--space-5);
   border-radius: var(--r-lg);
@@ -556,34 +529,32 @@ body {
   color: var(--text-mid);
 }
 .info-looking strong { color: var(--text); font-weight: var(--fw-semibold); }
-.exp-outcomes {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: var(--space-3) 0 var(--space-4);
-}
-.exp-outcomes li {
-  font-size: var(--fs-sm);
-  color: var(--text-mid);
-  line-height: var(--lh-normal);
-}
-.exp-outcomes b {
-  color: var(--accent);
-  font-weight: var(--fw-semibold);
-  font-variant-numeric: tabular-nums;
-}
 .tags-grid--after { margin-top: var(--space-6); }
-.exp-list, .core-list, .beliefs-list { max-width: 720px; }
+.core-list, .beliefs-list { max-width: 720px; }
+/* Warm: the portrait as a print on the desk – smaller, framed, tilted, a marker flower behind its corner.
+   Text starts at the same height as on the other pages (96px). The page style comes before grid.css, hence body in the selectors */
+.ab-doodle { display: none; }
+html.warm.g4 body .ab-hero { align-items: start; }
+html.warm.g4 body .ab-portrait { position: relative; justify-self: center; width: min(100%, 400px); margin-top: var(--space-4); }
+html.warm.g4 body .ab-portrait img { position: relative; z-index: 1; border: var(--line); border-radius: var(--r-2xl); box-shadow: var(--pop); background: var(--bg-deep); transform: rotate(-2deg); }
+html.warm .ab-doodle { display: block; position: absolute; pointer-events: none; }
+html.warm .ab-doodle--bloom { z-index: 0; right: -96px; top: -80px; width: 160px; color: var(--doodle-bloom); mix-blend-mode: multiply; transform: rotate(12deg); }
+html.warm .ab-doodle--star { z-index: 2; left: -24px; bottom: 32px; width: 48px; }
+@media (max-width: 900px) {
+  html.warm.g4 body .ab-portrait { justify-self: start; width: min(100% - 48px, 320px); margin: var(--space-4) 0 0 var(--space-2); }
+  html.warm .ab-doodle--bloom { right: -40px; top: -56px; width: 112px; }
+  html.warm .ab-doodle--star { left: -16px; width: 40px; }
+}
 </style>
 <link rel="stylesheet" href="css/glass.css?v=4812ed06">
-<link rel="stylesheet" href="css/swiss.css?v=cea25611">
-<link rel="stylesheet" href="css/grid.css?v=097db4b5">
+<link rel="stylesheet" href="css/swiss.css?v=44d8a808">
+<link rel="stylesheet" href="css/grid.css?v=df4cd46a">
 <link rel="stylesheet" href="css/motion.css?v=187d3120">
+<link rel="stylesheet" href="css/warm.css?v=8282831e">
 
 <!-- ── NAV ── -->
 <nav class="nav" id="main-nav"></nav>
-<script src="js/nav.js?v=5e2fdde5"></script>
+<script src="js/nav.js?v=2f773883"></script>
 
 <div class="about-body">
 <main class="about-left">
@@ -593,9 +564,9 @@ body {
     <div class="ab-hero-text">
       <p class="ab-eyebrow"><span lang="en" class="t-en">About</span><span lang="ru" class="t-ru">Обо мне</span></p>
       <h1 class="ab-title"><span lang="en" class="t-en">I care whether people make it to the end</span><span lang="ru" class="t-ru">Мне важно, дошёл ли человек до конца</span></h1>
-      <p class="ab-sub"><span lang="en" class="t-en">Senior product designer in fintech. Payments, verification and the screens where people drop off</span><span lang="ru" class="t-ru">Senior продуктовый дизайнер в финтехе. Платежи, верификация и экраны, на которых люди бросают начатое</span></p>
+      <p class="ab-sub"><span lang="en" class="t-en">Senior product designer. Payments, verification and the screens where people drop off</span><span lang="ru" class="t-ru">Senior продуктовый дизайнер. Платежи, верификация и экраны, на которых люди бросают начатое</span></p>
     </div>
-    <figure class="ab-portrait"><img src="images/about/photo-about-prague.jpg" alt="Anastasiia Sukhanek on a street in Prague with a yellow tram behind" data-alt-ru="Анастасия Суханек на улице в Праге, позади жёлтый трамвай" width="1110" height="1298"></figure>
+    <figure class="ab-portrait"><svg class="ab-doodle ab-doodle--bloom" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="ab-rough"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs><path d="M96.9 94.9C99.4 42.9 94.2 34.8 119.8 44.5C145.5 54.1 138.1 57.4 105.7 98.2Q100.0 100.0 105.8 98.7C151.2 117.7 158.5 115.0 142.3 135.4C126.0 155.7 128.5 146.1 100.0 106.0Q100.0 100.0 102.0 105.7C90.0 146.1 96.3 154.7 71.8 139.2C47.3 123.6 62.5 128.7 94.0 100.6Q100.0 100.0 94.1 100.8C46.2 78.5 31.7 77.4 52.5 55.9C73.2 34.4 76.5 47.1 100.6 94.0M100 108Q112 150 86 196" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#ab-rough)"/></svg><svg class="ab-doodle ab-doodle--star" viewBox="0 0 100 100" aria-hidden="true"><g stroke="var(--doodle-star)" stroke-width="9" stroke-linecap="round"><path d="M50 8v84M8 50h84M20 20l60 60M80 20 20 80"/></g></svg><img src="images/about/photo-about-prague.jpg" alt="Anastasiia Sukhanek on a street in Prague with a yellow tram behind" data-alt-ru="Анастасия Суханек на улице в Праге, позади жёлтый трамвай" width="1110" height="1298"></figure>
   </div>
 
   <!-- ── INTRO ── -->
@@ -606,8 +577,8 @@ body {
       <span lang="ru" class="t-ru">Обо мне</span>
     </p>
     <p class="about-headline">
-      <span lang="en" class="t-en">Product designer for fintech. Payments, verification, and the screens where people drop off</span>
-      <span lang="ru" class="t-ru">Продуктовый дизайнер в финтехе. Платежи, верификация и экраны, на которых люди бросают начатое</span>
+      <span lang="en" class="t-en">Product designer. Payments, verification, and the screens where people drop off</span>
+      <span lang="ru" class="t-ru">Продуктовый дизайнер. Платежи, верификация и экраны, на которых люди бросают начатое</span>
     </p>
     </div>
     <figure class="about-portrait">
@@ -623,14 +594,14 @@ body {
         <p lang="en" class="t-en">I’m a product designer in Prague with 8 years across fintech, telecom and e-commerce. I mostly design the moments where people decide to keep going or give up: payment errors, onboarding, verification</p>
         <p lang="ru" class="t-ru">Я продуктовый дизайнер, живу в Праге. В дизайне восемь лет: финтех, телеком, e-commerce. Чаще всего проектирую моменты, где человек решает, идти дальше или бросить: ошибки оплаты, онбординг, верификацию</p>
 
-        <p lang="en" class="t-en">At Profee I work under the head of design on remittance products for people sending money across borders – from Europe to India, Pakistan, Uzbekistan and beyond</p>
-        <p lang="ru" class="t-ru">В Profee под руководством хеда дизайна делаю продукт для тех, кто переводит деньги из Европы в Индию, Пакистан, Узбекистан и другие страны</p>
+        <p lang="en" class="t-en">At Profee I worked under the head of design on remittance products for people sending money across borders – from Europe to India, Pakistan, Uzbekistan and beyond</p>
+        <p lang="ru" class="t-ru">В Profee под руководством хеда дизайна делала продукт для тех, кто переводит деньги из Европы в Индию, Пакистан, Узбекистан и другие страны</p>
 
         <p lang="en" class="t-en">I’ve mentored other designers too – watching someone grow more confident in their work is one of my favourite parts of the job</p>
         <p lang="ru" class="t-ru">Ещё я люблю делиться опытом: была ментором для других дизайнеров. Смотреть, как человек растёт и перестаёт сомневаться в своих решениях, — для меня одна из самых приятных частей работы</p>
 
-        <p lang="en" class="info-looking t-en">Complex flows in fintech — verification, transfers, cards. <strong>Senior product designer</strong>, Prague · remote, worldwide</p>
-        <p lang="ru" class="info-looking t-ru">Сложные сценарии в финтехе — верификация, переводы, карты. <strong>Senior продуктовый дизайнер</strong>, Прага · удалённо</p>
+        <p lang="en" class="info-looking t-en">Complex flows – verification, transfers, cards. <strong>Senior product designer</strong>, Prague · remote, worldwide</p>
+        <p lang="ru" class="info-looking t-ru">Сложные сценарии — верификация, переводы, карты. <strong>Senior продуктовый дизайнер</strong>, Прага · удалённо</p>
 
         <p lang="en" class="t-en">I moved to Prague, so I know what it’s like to figure out a new country from scratch. That’s why Profee’s users feel close to me – many of them live far from home too</p>
         <p lang="ru" class="t-ru">Я переехала в Прагу и знаю, каково разбираться в новой стране с нуля. Поэтому мне близки пользователи Profee: многие из них тоже живут вдали от дома</p>
@@ -643,74 +614,11 @@ body {
     <h2 class="section-label"><span lang="en" class="t-en">Experience</span><span lang="ru" class="t-ru">Опыт</span></h2>
     <div class="section-content">
       <ol class="ab-ledger">
-        <li><span class="ab-y">2025 –</span><span lang="en" class="ab-co t-en">Profee</span><span lang="ru" class="ab-co t-ru">Profee</span><span lang="en" class="ab-role t-en">Product designer · payments, cards, verification</span><span lang="ru" class="ab-role t-ru">Продуктовый дизайнер · платежи, карты, верификация</span><span lang="en" class="ab-out t-en">Share of active senders opening the rebuilt Cards tab, in four months <b>×2</b></span><span lang="ru" class="ab-out t-ru">Доля активных отправителей, которые заходят в новую вкладку «Карты», за четыре месяца <b>×2</b></span></li>
+        <li><span class="ab-y">2025–2026</span><span lang="en" class="ab-co t-en">Profee</span><span lang="ru" class="ab-co t-ru">Profee</span><span lang="en" class="ab-role t-en">Product designer · payments, cards, verification</span><span lang="ru" class="ab-role t-ru">Продуктовый дизайнер · платежи, карты, верификация</span><span lang="en" class="ab-out t-en">Share of active senders opening the rebuilt Cards tab, in four months <b>×2</b></span><span lang="ru" class="ab-out t-ru">Доля активных отправителей, которые заходят в новую вкладку «Карты», за четыре месяца <b>×2</b></span></li>
         <li><span class="ab-y">2023–2025</span><span lang="en" class="ab-co t-en">Beeline</span><span lang="ru" class="ab-co t-ru">Билайн</span><span lang="en" class="ab-role t-en">Product designer · digital services, gamification</span><span lang="ru" class="ab-role t-ru">Продуктовый дизайнер · цифровые сервисы, геймификация</span><span lang="en" class="ab-out t-en"><b>+1M</b> monthly active users</span><span lang="ru" class="ab-out t-ru"><b>+1 млн</b> активных пользователей в месяц</span></li>
         <li><span class="ab-y">2022–2023</span><span lang="en" class="ab-co t-en">SberSpasibo</span><span lang="ru" class="ab-co t-ru">СберСпасибо</span><span lang="en" class="ab-role t-en">Lead designer · loyalty, 4 game products</span><span lang="ru" class="ab-role t-ru">Ведущий дизайнер · лояльность, 4 игровых продукта</span><span lang="en" class="ab-out t-en">Bonus redemption up to <b>×3</b> after the redesign</span><span lang="ru" class="ab-out t-ru">Бонусы тратят до <b>3 раз</b> чаще после редизайна</span></li>
       </ol>
       <p class="ab-more"><a href="anastasiia-cv.html"><span lang="en" class="t-en">Full experience in the CV →</span><span lang="ru" class="t-ru">Подробнее — в резюме →</span></a></p>
-      <div class="exp-list">
-        <div class="exp-item">
-          <div class="exp-top">
-            <span class="exp-company">Profee</span>
-            <span lang="en" class="exp-period t-en">Mar 2025 – present</span>
-            <span lang="ru" class="exp-period t-ru">март 2025 — сейчас</span>
-          </div>
-          <p lang="en" class="exp-role t-en">Product Designer – payments, cards, verification, design system</p>
-          <p lang="ru" class="exp-role t-ru">Продуктовый дизайнер — платежи, карты, верификация, дизайн-система</p>
-          <ul class="exp-outcomes">
-            <li lang="en" class="t-en">Rebuilt Cards on iOS and Android – <b>×2</b> active senders open the tab four months later</li>
-            <li lang="ru" class="t-ru">Пересобрала раздел «Карты» на iOS и Android: за четыре месяца доля активных отправителей, которые заходят во вкладку, выросла <b>вдвое</b></li>
-            <li lang="en" class="t-en"><b>+10%</b> conversion after redesigning payment error handling</li>
-            <li lang="ru" class="t-ru"><b>+10%</b> к конверсии после редизайна ошибок оплаты</li>
-            <li lang="en" class="t-en"><b>+6%</b> first-payment conversion from a pre-transfer hint for new users</li>
-            <li lang="ru" class="t-ru"><b>+6%</b> к конверсии в первый платёж благодаря подсказке для новичков перед переводом</li>
-            <li lang="en" class="t-en"><b>−10%</b> abandonment in flows redesigned for Russian-speaking users</li>
-            <li lang="ru" class="t-ru"><b>−10%</b> отказов в сценариях, переработанных для русскоязычных пользователей</li>
-          </ul>
-          <ul class="exp-bullets">
-            <li lang="en" class="t-en">Maintain the master Figma file – all product flows, copy synced with production</li>
-            <li lang="ru" class="t-ru">Держу в порядке главный файл Figma: все сценарии продукта, тексты совпадают с продакшеном</li>
-            <li lang="en" class="t-en">Built AI agents for UX writing and localisation with the head of design – a feature’s copy goes from draft to a merge-ready branch in ~2 hours instead of a day</li>
-            <li lang="ru" class="t-ru">Вместе с хедом дизайна собрали AI-агентов для UX-текстов и локализации: тексты фичи доходят от черновика до готовой к мерджу ветки за ~2 часа вместо дня</li>
-            <li lang="en" class="t-en">Started “Clean Thursday” – every two weeks we clear UI/UX debt with engineers</li>
-            <li lang="ru" class="t-ru">Придумала «Чистый четверг» — раз в две недели разбираем с разработчиками долги по UI и UX</li>
-            <li lang="en" class="t-en">Build and maintain design system components across iOS, Android, and Web</li>
-            <li lang="ru" class="t-ru">Создаю и поддерживаю компоненты дизайн-системы для iOS, Android и веба</li>
-          </ul>
-        </div>
-        <div class="exp-item">
-          <div class="exp-top">
-            <span class="exp-company"><span lang="en" class="t-en">Beeline</span><span lang="ru" class="t-ru">Билайн</span></span>
-            <span lang="en" class="exp-period t-en">Aug 2023 – Jan 2025</span>
-            <span lang="ru" class="exp-period t-ru">авг. 2023 — янв. 2025</span>
-          </div>
-          <p lang="en" class="exp-role t-en">Product Designer – digital services, gamification, cybersecurity education</p>
-          <p lang="ru" class="exp-role t-ru">Продуктовый дизайнер — цифровые сервисы, геймификация, обучение кибербезопасности</p>
-          <ul class="exp-outcomes">
-            <li lang="en" class="t-en"><b>+1M</b> monthly active users</li>
-            <li lang="ru" class="t-ru"><b>+1 млн</b> активных пользователей в месяц</li>
-            <li lang="en" class="t-en">Internal-channel top-up share <b>4% → 10%</b></li>
-            <li lang="ru" class="t-ru">Доля пополнений через внутренний канал <b>4% → 10%</b></li>
-            <li lang="en" class="t-en"><b>+3%</b> ARPU through user-centred improvements</li>
-            <li lang="ru" class="t-ru"><b>+3%</b> к ARPU за счёт улучшений для пользователей</li>
-          </ul>
-        </div>
-        <div class="exp-item">
-          <div class="exp-top">
-            <span class="exp-company"><span lang="en" class="t-en">SberSpasibo</span><span lang="ru" class="t-ru">СберСпасибо</span></span>
-            <span lang="en" class="exp-period t-en">Jan 2022 – Aug 2023</span>
-            <span lang="ru" class="exp-period t-ru">янв. 2022 — авг. 2023</span>
-          </div>
-          <p lang="en" class="exp-role t-en">Lead Designer with product scope – loyalty platform, 4 gamification products</p>
-          <p lang="ru" class="exp-role t-ru">Ведущий дизайнер с продуктовыми задачами — программа лояльности, 4 игровых продукта</p>
-          <ul class="exp-outcomes">
-            <li lang="en" class="t-en">Bonus redemption <b>×3</b> in Sea Treasures and <b>×1.5</b> in SberPrimeCity after redesign</li>
-            <li lang="ru" class="t-ru">После редизайна бонусы стали тратить в <b>3 раза</b> чаще в «Морских сокровищах» и в <b>1,5 раза</b> — в SberPrimeCity</li>
-            <li lang="en" class="t-en">User interviews, usability tests and hypothesis validation for every game mechanic</li>
-            <li lang="ru" class="t-ru">Интервью, юзабилити-тесты и проверка гипотез для каждой игровой механики</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -734,9 +642,9 @@ body {
           <span class="belief-num">02</span>
           <div class="belief-body">
             <h3 lang="en" class="belief-title t-en">I design the screen and the copy together</h3>
-            <h3 lang="ru" class="belief-title t-ru">Экран и текст проектирую вместе</h3>
+            <h3 lang="ru" class="belief-title t-ru">Экран и текст делаю вместе</h3>
             <p lang="en" class="belief-note t-en">A screen and the words on it are designed together. A button without a clear label isn’t finished</p>
-            <p lang="ru" class="belief-note t-ru">Экран и слова на нём я проектирую вместе. Кнопка без понятной подписи — недоделанная кнопка</p>
+            <p lang="ru" class="belief-note t-ru">Экран и слова на нём я делаю вместе. Кнопка без понятной подписи — недоделанная кнопка</p>
           </div>
         </div>
 
@@ -818,122 +726,60 @@ body {
       <div class="gallery-strip" id="galleryStrip">
         <div class="gallery-track">
 
+          <div class="gallery-item gallery-item--port">
+            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_9_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" alt="Selfie with colleagues from Sber at the office" data-alt-ru="Селфи с коллегами из Сбера в офисе">
+            <span class="gallery-badge"><span lang="en" class="t-en">Sber</span><span lang="ru" class="t-ru">Сбер</span></span>
+            <div class="gallery-cap"><span lang="en" class="t-en">Masha, Ksyusha and me</span><span lang="ru" class="t-ru">Маша, Ксюша и я</span></div>
+          </div>
+
           <div class="gallery-item gallery-item--land">
-            <img style="aspect-ratio: auto 1280 / 960;" src="images/about/photo-profee-ux-editor.jpg" alt="Selfie with a UX writer colleague from Profee in a bar" data-alt-ru="Селфи с коллегой — UX-редактором из Profee в баре">
+            <img style="aspect-ratio: auto 1280 / 960;" src="images/about/photo-profee-ux-editor.jpg" loading="lazy" decoding="async" alt="Selfie with a UX writer colleague from Profee in a bar" data-alt-ru="Селфи с коллегой — UX-редактором из Profee в баре">
             <span class="gallery-badge"><span lang="en" class="t-en">Profee</span><span lang="ru" class="t-ru">Profee</span></span>
             <div class="gallery-cap"><span lang="en" class="t-en">with my favourite UX writer</span><span lang="ru" class="t-ru">с любимым UX-редактором</span></div>
           </div>
 
-          <div class="gallery-item gallery-item--feat">
-            <video autoplay loop muted playsinline>
-              <source src="media/video_.mp4" type="video/mp4">
-            </video>
+          <div class="gallery-item gallery-item--port">
+            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_24_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" alt="Abyssinian cat lying on the desk next to a laptop" data-alt-ru="Абиссинский кот лежит на столе рядом с ноутбуком">
             <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">evening flow</span><span lang="ru" class="t-ru">вечером в потоке</span></div>
+            <div class="gallery-cap"><span lang="en" class="t-en">junior Texas</span><span lang="ru" class="t-ru">джуниор Техас</span></div>
           </div>
 
           <div class="gallery-item gallery-item--land">
-            <img style="aspect-ratio: auto 1280 / 960;" src="images/about/photo_17_2026-09-18_10-37-56.jpg" alt="Selfie with former Beeline colleagues at a long table in a restaurant" data-alt-ru="Селфи с бывшими коллегами из Билайна за длинным столом в ресторане">
+            <img style="aspect-ratio: auto 1280 / 960;" src="images/about/photo_17_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" alt="Selfie with former Beeline colleagues at a long table in a restaurant" data-alt-ru="Селфи с бывшими коллегами из Билайна за длинным столом в ресторане">
             <span class="gallery-badge"><span lang="en" class="t-en">Beeline</span><span lang="ru" class="t-ru">Билайн</span></span>
             <div class="gallery-cap"><span lang="en" class="t-en">after-work hangout</span><span lang="ru" class="t-ru">посиделки после работы</span></div>
           </div>
 
           <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_16_2026-09-18_10-37-56.jpg" alt="At a design exhibition, standing in a binary code projection" data-alt-ru="На дизайнерской выставке, в проекции двоичного кода">
+            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_16_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" alt="At a design exhibition, standing in a binary code projection" data-alt-ru="На дизайнерской выставке, в проекции двоичного кода">
             <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
             <div class="gallery-cap"><span lang="en" class="t-en">at a design exhibition</span><span lang="ru" class="t-ru">на дизайнерской выставке</span></div>
           </div>
 
-          <div class="gallery-item gallery-item--land">
-            <img style="aspect-ratio: auto 1268 / 906;" src="images/about/photo-designer-friend.jpg" alt="Two laptops on a café table, one showing a video call with a designer friend" data-alt-ru="Два ноутбука на столике в кафе, на одном — видеозвонок с подругой-дизайнером">
-            <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">with my best designer friend</span><span lang="ru" class="t-ru">с лучшей подружкой-дизайнером</span></div>
-          </div>
-
-          <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_9_2026-09-18_10-37-56.jpg" alt="Selfie with colleagues from Sber at the office" data-alt-ru="Селфи с коллегами из Сбера в офисе">
-            <span class="gallery-badge"><span lang="en" class="t-en">Sber</span><span lang="ru" class="t-ru">Сбер</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">Masha, Ksyusha and me</span><span lang="ru" class="t-ru">Маша, Ксюша и я</span></div>
-          </div>
-
-          <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_24_2026-09-18_10-37-56.jpg" alt="Abyssinian cat lying on the desk next to a laptop" data-alt-ru="Абиссинский кот лежит на столе рядом с ноутбуком">
-            <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">junior Texas</span><span lang="ru" class="t-ru">джуниор Техас</span></div>
-          </div>
-
-          <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_22_2026-09-18_10-37-56.jpg" alt="Instax photo of three friends at a colleague's birthday party at her home" data-alt-ru="Снимок Instax: три подруги на дне рождения коллеги у неё дома">
-            <span class="gallery-badge"><span lang="en" class="t-en">Sber</span><span lang="ru" class="t-ru">Сбер</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">birthday of my favourite colleague Masha</span><span lang="ru" class="t-ru">день рождения любимой коллеги Маши</span></div>
-          </div>
-
           <div class="gallery-item gallery-item--feat">
-            <video autoplay loop muted playsinline>
-              <source src="media/video-gym.mp4" type="video/mp4">
+            <video loop muted playsinline preload="none" poster="images/about/video-gym-poster.jpg">
+              <source src="media/video-gym-540.mp4" type="video/mp4">
             </video>
             <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
             <div class="gallery-cap"><span lang="en" class="t-en">after work – gym</span><span lang="ru" class="t-ru">после работы — в зал</span></div>
           </div>
 
           <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_13_2026-09-18_10-37-56.jpg" alt="Home desk setup with iMac, pink roses and books" data-alt-ru="Домашнее рабочее место: iMac, розовые розы и книги">
-            <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">home office</span><span lang="ru" class="t-ru">домашний офис</span></div>
-          </div>
-
-          <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_4_2026-09-18_10-37-56.jpg" alt="Graffiti car at a design conference with the words “Catch My Word” (Ловлю на слове)" data-alt-ru="Машина в граффити на дизайн-конференции с надписью «Ловлю на слове»">
-            <span class="gallery-badge"><span lang="en" class="t-en">Sber</span><span lang="ru" class="t-ru">Сбер</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">design community vibes</span><span lang="ru" class="t-ru">дизайн-тусовка</span></div>
-          </div>
-
-          <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_20_2026-09-18_10-37-56.jpg" alt="Working from a café – MacBook and flat white" data-alt-ru="Работаю из кафе: MacBook и флэт уайт">
-            <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">sometimes I think I only buy coffee for the photo…</span><span lang="ru" class="t-ru">иногда мне кажется, я покупаю кофе только для фото…</span></div>
-          </div>
-
-          <div class="gallery-item gallery-item--land">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_10_2026-09-18_10-37-56.jpg" alt="New Year team party with Sber colleagues at a restaurant with a glass ceiling and plants" data-alt-ru="Новогодний корпоратив с коллегами из Сбера в ресторане со стеклянной крышей и растениями">
-            <span class="gallery-badge"><span lang="en" class="t-en">Sber</span><span lang="ru" class="t-ru">Сбер</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">New Year team party</span><span lang="ru" class="t-ru">новогодний корпоратив</span></div>
-          </div>
-
-          <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_19_2026-09-18_10-37-56.jpg" alt="Home desk with an iMac decorated with a fir garland and purple fairy lights" data-alt-ru="Домашний стол с iMac, украшенным еловой гирляндой и фиолетовыми огоньками">
-            <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">my desk’s New Year outfit</span><span lang="ru" class="t-ru">новогодний аутфит рабочего места</span></div>
-          </div>
-
-          <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_7_2026-09-18_10-37-56.jpg" alt="Polaroid photos and a hand-drawn note from colleagues on a desk partition at Sber" data-alt-ru="Полароидные снимки и рисованная записка от коллег на перегородке стола в Сбере">
-            <span class="gallery-badge"><span lang="en" class="t-en">Sber</span><span lang="ru" class="t-ru">Сбер</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">my wall of cuteness</span><span lang="ru" class="t-ru">моя стена милоты</span></div>
-          </div>
-
-          <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_23_2026-09-18_10-37-56.jpg" alt="White cat sitting on my lap while I work on Profee" data-alt-ru="Белая кошка сидит у меня на коленях, пока я работаю над Profee">
+            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_23_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" alt="White cat sitting on my lap while I work on Profee" data-alt-ru="Белая кошка сидит у меня на коленях, пока я работаю над Profee">
             <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
             <div class="gallery-cap"><span lang="en" class="t-en">junior Alaska</span><span lang="ru" class="t-ru">джуниор Аляска</span></div>
           </div>
 
           <div class="gallery-item gallery-item--port">
-            <video autoplay loop muted playsinline>
-              <source src="media/video-cats.mp4" type="video/mp4">
-            </video>
-            <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">the juniors, together</span><span lang="ru" class="t-ru">джуниоры в сборе</span></div>
-          </div>
-
-          <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_5_2026-09-18_10-37-56.jpg" alt="Standing in the hall at DesignConf, facing the stage with a speaker on the big screen" data-alt-ru="В зале DesignConf, лицом к сцене, на большом экране спикер">
+            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_5_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" alt="Standing in the hall at DesignConf, facing the stage with a speaker on the big screen" data-alt-ru="В зале DesignConf, лицом к сцене, на большом экране спикер">
             <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
             <div class="gallery-cap"><span lang="en" class="t-en">at DesignConf</span><span lang="ru" class="t-ru">на конференции DesignConf</span></div>
           </div>
 
         </div>
       </div>
+
+      <p class="ab-next-stop"><span lang="en" class="t-en">Next stop – your team</span><span lang="ru" class="t-ru">Следующая остановка — ваша команда</span></p>
 
       <div class="contact-row">
         <a href="mailto:anastasiia.suhanek@gmail.com" class="contact-btn contact-btn-primary">
@@ -987,6 +833,14 @@ body {
   Array.from(track.children).forEach(function (item) {
     track.appendChild(item.cloneNode(true));
   });
+
+  // Videos carry preload="none" and a poster: they load and play only while on screen (the strip, its clones too)
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.isIntersecting ? e.target.play().catch(function () {}) : e.target.pause(); });
+    }, { threshold: 0.25 });
+    track.querySelectorAll('video').forEach(function (v) { vio.observe(v); });
+  }
 
   var halfWidth = track.scrollWidth / 2;
   var speed = 0.6;   // px per frame
@@ -1099,7 +953,7 @@ body {
 })();
 </script>
 <script>
-/* Contact sheet (?sheet): every photo small on one grid, numbered like frames on a film strip; click opens the lightbox */
+/* Contact sheet (default; ?index switches to the index): every photo small on one grid, numbered like frames on a film strip; click opens the lightbox */
 (function () {
   var sheet = document.getElementById('abSheet'), strip = document.getElementById('galleryStrip');
   var root = document.documentElement;
@@ -1110,11 +964,13 @@ body {
     var li = document.createElement('li'), b = document.createElement('button'), m = it.querySelector('img, video').cloneNode(true);
     m.className = ''; m.removeAttribute('loading');
     if (m.tagName === 'VIDEO') {
-      m.muted = true; m.loop = true; m.setAttribute('playsinline', ''); m.preload = 'auto';
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        m.removeAttribute('autoplay');
-        m.addEventListener('loadeddata', function () { m.currentTime = 0.1; }, { once: true });
-      } else { m.autoplay = true; m.play().catch(function () {}); }
+      // preload="none" and the poster come from the strip: the clip loads only when the sheet scrolls into view
+      m.muted = true; m.loop = true; m.setAttribute('playsinline', '');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) { e.isIntersecting ? m.play().catch(function () {}) : m.pause(); });
+        }, { threshold: 0.25 }).observe(m);
+      }
     }
     else m.loading = 'lazy';
     b.type = 'button'; b.setAttribute('aria-label', it.querySelector('.gallery-cap').textContent.trim());
@@ -1141,13 +997,13 @@ body {
   var media = items.map(function (it) {
     var m = it.querySelector('img, video').cloneNode(true);
     if (m.tagName === 'VIDEO') { m.muted = true; m.setAttribute('playsinline', ''); if (still) m.removeAttribute('autoplay'); }
-    m.removeAttribute('loading'); m.className = ''; stage.appendChild(m); return m;
+    m.className = ''; stage.appendChild(m); return m;
   });
   items.forEach(function (it, i) {
     var li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button';
     var th = document.createElement('span'); th.className = 'ab-ix-thumb';
-    var src = it.querySelector('img') ? it.querySelector('img').getAttribute('src') : null;
+    var src = it.querySelector('img') ? it.querySelector('img').getAttribute('src') : it.querySelector('video').getAttribute('poster');
     if (src) th.style.backgroundImage = 'url("' + src + '")'; else { var v = it.querySelector('video').cloneNode(true); v.removeAttribute('autoplay'); v.muted = true; v.preload = 'metadata'; th.appendChild(v); }
     b.innerHTML = '<i>' + String(i + 1).padStart(2, '0') + '</i><span class="ab-ix-tag">' + it.querySelector('.gallery-badge').innerHTML + '</span><span class="ab-ix-cap">' + it.querySelector('.gallery-cap').innerHTML + '</span>';
     b.addEventListener('mouseenter', function () { touched = true; show(i); });
@@ -1157,7 +1013,7 @@ body {
   });
   function show(i) {
     if (i === cur) return; cur = i;
-    media.forEach(function (m, k) { m.classList.toggle('is-on', k === i); if (m.tagName === 'VIDEO') { k === i && !still ? m.play().catch(function () {}) : m.pause(); } });
+    media.forEach(function (m, k) { m.classList.toggle('is-on', k === i); if (m.tagName === 'VIDEO') { k === i && !still && box.getClientRects().length ? m.play().catch(function () {}) : m.pause(); } });
     Array.prototype.forEach.call(list.children, function (li, k) { li.classList.toggle('is-on', k === i); });
     count.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
   }
@@ -1172,7 +1028,7 @@ body {
   box.addEventListener('mouseleave', function () { touched = false; });
 })();
 </script>
-<script src="js/scroll-reveal.js?v=b709bbaf" defer></script>
+<script src="js/scroll-reveal.js?v=5f20c115" defer></script>
 <script src="js/copy-email.js?v=9eb5e608" defer></script>
 
 <script src="js/eggs.js?v=db37c77f" defer></script>

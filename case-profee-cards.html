@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <meta charset="UTF-8">
-<style>html.fx-develop::after,html.fx-dim::after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none}html.fx-develop::after{background:#fff;animation:fx-develop .9s cubic-bezier(.2,.7,.2,1) forwards}html.fx-dim::after{background:#0B0907;opacity:0;animation:fx-dim .45s ease-in forwards}@keyframes fx-develop{to{opacity:0}}@keyframes fx-dim{to{opacity:1}}</style>
-<script>(function(){var d=document.documentElement,m=matchMedia('(prefers-reduced-motion: reduce)').matches;try{if(sessionStorage.getItem('fx')==='develop'){sessionStorage.removeItem('fx');if(!m)d.classList.add('fx-develop')}}catch(e){}if(m)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.origin!==location.origin||!/\/hello\/(index\.html)?$/.test(a.pathname))return;e.preventDefault();d.classList.remove('fx-develop');d.classList.add('fx-dim');setTimeout(function(){location.href=a.href},450)});addEventListener('pageshow',function(){d.classList.remove('fx-dim')})})();</script>
 <link rel="canonical" href="https://anastasiia-suhanek.github.io/case-profee-cards.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image-swiss.png", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-ru="Карты Profee — Анастасия Суханек">Profee Cards – Anastasiia Sukhanek</title>
 <meta name="description" content="Case study: rebuilding the Cards product area for Profee on iOS and Android – twice the share of senders opening the Cards tab, and what the card did not change" data-ru="Кейс: новый раздел карт Profee на iOS и Android — вдвое больше отправителей заходят во вкладку «Карты», и что карта не изменила">
@@ -18,14 +16,14 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/lang.js?v=3b05f971"></script>
+<script src="js/lang.js?v=6d974462"></script>
 <script src="js/motion.js?v=feaea849"></script>
-<link rel="stylesheet" href="css/tokens.css?v=95974166">
+<link rel="stylesheet" href="css/tokens.css?v=0ee5f2a5">
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
 <link rel="stylesheet" href="css/buttons.css?v=7ea5eaea">
 <link rel="stylesheet" href="css/base.css?v=3ed26907">
-<link rel="stylesheet" href="css/case.css?v=66a26158">
-<link rel="stylesheet" href="css/site.css?v=b8223bf4">
+<link rel="stylesheet" href="css/case.css?v=e6d260ea">
+<link rel="stylesheet" href="css/site.css?v=79093008">
 
 <style>
 img { max-width: 100%; display: block; }
@@ -164,34 +162,35 @@ body {
 </style>
 <link rel="stylesheet" href="css/glass.css?v=4812ed06">
 <link rel="stylesheet" href="css/theme-profee.css?v=575b22b4">
-<link rel="stylesheet" href="css/swiss.css?v=cea25611">
-<link rel="stylesheet" href="css/grid.css?v=097db4b5">
+<link rel="stylesheet" href="css/swiss.css?v=44d8a808">
+<link rel="stylesheet" href="css/grid.css?v=df4cd46a">
 <link rel="stylesheet" href="css/motion.css?v=187d3120">
+<link rel="stylesheet" href="css/warm.css?v=8282831e">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>
-<script src="js/nav.js?v=5e2fdde5"></script>
+<script src="js/nav.js?v=2f773883"></script>
 <main>
 
 <!-- HERO -->
 <div class="container">
   <section class="hero">
-    <p class="hero-eyebrow">Profee · 2025–2026</p>
+    <p class="hero-eyebrow"><a class="eyebrow-link" href="profee.html">← Profee</a> · 2025–2026</p>
     <h1>
       <span lang="en" class="t-en">Cards: turning a card into a product</span>
       <span lang="ru" class="t-ru">Карты: как сделать карту продуктом</span>
     </h1>
-    <p lang="en" class="hero-desc t-en">Profee had a Cards tab left over from an older app: card tiles in a carousel and nothing about the money on them. The bet: if the card looks and works like a real product, people will keep money in Profee and pay with it. I redesigned the whole area for iOS and Android</p>
-    <p lang="ru" class="hero-desc t-ru">Карты в Profee уже были — вкладка из старой версии приложения: карты плитками в карусели и ничего о деньгах на них. Ставка была такая: если карта будет выглядеть и работать как нормальный продукт, люди начнут держать деньги в Profee и платить картой. Я заново спроектировала весь раздел для iOS и Android</p>
+    <p lang="en" class="hero-desc t-en">Profee already had cards. An abandoned tab left over from an older app: card tiles in a carousel and nothing about the money on them. The bet was that if the card looked and worked like a real product, people would keep money in Profee and pay with it. I redesigned the whole area for iOS and Android</p>
+    <p lang="ru" class="hero-desc t-ru">Карты в Profee уже были. Вкладка из старой версии приложения, заброшенная: карты плитками в карусели и ничего о деньгах на них. Ставка была на то, что если карта будет выглядеть и работать как нормальный продукт, люди начнут держать деньги в Profee и платить картой. Я заново спроектировала весь раздел для iOS и Android</p>
     <dl class="case-brief">
-      <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">The Cards tab was left over from an older app: card tiles in a carousel, nothing about the money on them.</span><span lang="ru" class="t-ru">Вкладка «Карты» осталась от старой версии приложения: карты плитками в карусели, о деньгах на них — ничего.</span></dd></div>
-      <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">The whole area rebuilt for iOS and Android: information architecture, every flow, an unmoderated test, the new tab and linked-account screens.</span><span lang="ru" class="t-ru">Раздел пересобран для iOS и Android: структура, все сценарии, немодерируемый тест, новая вкладка и экран привязанного счёта.</span></dd></div>
-      <div><dt><span lang="en" class="t-en">What changed</span><span lang="ru" class="t-ru">Что изменилось</span></dt><dd><span lang="en" class="t-en">Active senders opening the Cards tab went from 3.9% to 8% in four months.</span><span lang="ru" class="t-ru">Доля активных отправителей, которые заходят в «Карты», выросла с 3,9% до 8% за четыре месяца.</span></dd></div>
+      <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">A card spends from its own account, but the old tab never showed that account</span><span lang="ru" class="t-ru">Карта тратит деньги со своего счёта, но в старой вкладке этого счёта нигде не было видно</span></dd></div>
+      <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">The whole area rebuilt for iOS and Android: information architecture, every flow, an unmoderated test, the new tab and linked-account screens</span><span lang="ru" class="t-ru">Раздел пересобран для iOS и Android: структура, все сценарии, немодерируемый тест, новая вкладка и экран привязанного счёта</span></dd></div>
+      <div><dt><span lang="en" class="t-en">What changed</span><span lang="ru" class="t-ru">Что изменилось</span></dt><dd><span lang="en" class="t-en">Active senders opening the Cards tab went from 3.9% to 8% in four months</span><span lang="ru" class="t-ru">Доля активных отправителей, которые заходят в «Карты», выросла с 3,9% до 8% за четыре месяца</span></dd></div>
     </dl>
     <dl class="case-facts">
       <div><dt><span lang="en" class="t-en">My role</span><span lang="ru" class="t-ru">Моя роль</span></dt><dd><span lang="en" class="t-en">Product designer: competitive audit of card products, IA of the Cards area, every iOS and Android flow, an unmoderated usability test, the final Cards tab and linked account screens, and the copy with Claude-based agents I built with the head of design. Scope and priorities agreed with the PM</span><span lang="ru" class="t-ru">Продуктовый дизайнер: разбор карточных продуктов конкурентов, структура раздела, все сценарии на iOS и Android, немодерируемый юзабилити-тест, вкладка «Карты» и экран привязанного счёта. Тексты писала с агентами на Claude, которых мы собрали с хедом дизайна. Объём и приоритеты — вместе с продактом</span></dd></div>
       <div><dt><span lang="en" class="t-en">Team</span><span lang="ru" class="t-ru">Команда</span></dt><dd><span lang="en" class="t-en">Product manager, head of design (my manager) for guidance and review, iOS and Android developers, backend and QA</span><span lang="ru" class="t-ru">Продакт-менеджер, хед дизайна (мой руководитель) — поддержка и ревью, iOS- и Android-разработчики, бэкенд и QA</span></dd></div>
-      <div><dt><span lang="en" class="t-en">Timeline</span><span lang="ru" class="t-ru">Сроки</span></dt><dd>2025–2026</dd></div>
+      <div><dt><span lang="en" class="t-en">Timeline</span><span lang="ru" class="t-ru">Сроки</span></dt><dd><span lang="en" class="t-en">Autumn 2025 – Mar 2026</span><span lang="ru" class="t-ru">осень 2025 — март 2026</span></dd></div>
       <div><dt><span lang="en" class="t-en">Platforms</span><span lang="ru" class="t-ru">Платформы</span></dt><dd><span lang="en" class="t-en">iOS and Android</span><span lang="ru" class="t-ru">iOS и Android</span></dd></div>
 </dl>
   </section>
@@ -213,24 +212,24 @@ body {
       <span lang="en" class="t-en">The old tab: a card carousel with no account</span>
       <span lang="ru" class="t-ru">Старая вкладка: карусель карт без счёта</span>
     </h2>
-    <p lang="en" class="t-en">Profee is built for cross-border remittances. By autumn 2025 it also had a wallet people could top up. The old Cards tab showed a carousel of cards, four buttons, an empty history – and no sign of the account a card is linked to</p>
-    <p lang="ru" class="t-ru">Profee — сервис международных переводов. К осени 2025 в нём уже был кошелёк, который можно пополнять, и вкладка «Карты», доставшаяся от старой версии приложения: карусель карт, четыре кнопки, пустая история, а счёт, к которому привязана карта, нигде не показан</p>
+    <p lang="en" class="t-en">Profee is built for cross-border remittances. By autumn 2025 it also had a wallet people could top up, and a Cards tab left over from an older app</p>
+    <p lang="ru" class="t-ru">Profee — сервис международных переводов. К осени 2025 в нём уже был кошелёк, который можно пополнять, и вкладка «Карты», доставшаяся от старой версии приложения</p>
+    <p lang="en" class="t-en">At a strategy session Profee decided to grow horizontally, adding new products next to transfers, and the card was one of them</p>
+    <p lang="ru" class="t-ru">На стратсессии в Profee решили расти вширь — добавлять к переводам новые продукты, и карта стала одним из них</p>
     <h3 lang="en" class="t-en">How cards work</h3>
-<p lang="en" class="t-en">Every card comes with its own EUR account – that is where its money lives and what it spends from. The design had to make that link obvious</p>
-    <p lang="en" class="t-en">Competitors – Wise, Revolut, N26 – all offered virtual or physical cards. There was no user research behind the card – only a competitive gap and the hope that a card people like would turn the wallet from a transit point into a place to keep money</p>
+<p lang="en" class="t-en">Usually one account can have several cards. At Profee, every new card is a new EUR account: that’s where its money lives and what it spends from. The design had to make that link obvious</p>
     <h3 lang="ru" class="t-ru">Как устроены карты</h3>
-<p lang="ru" class="t-ru">У каждой карты свой счёт в евро — на нём лежат её деньги, с него она и тратит. Дизайн должен был сделать эту связь очевидной</p>
-    <p lang="ru" class="t-ru">У всех конкурентов — Wise, Revolut, N26 — были карты, виртуальные или пластиковые. Решение делать карту не опиралось на исследования: только отставание от конкурентов и надежда, что удобная карта превратит кошелёк из перевалочного пункта в место, где деньги хранят</p>
+<p lang="ru" class="t-ru">Вообще-то у одного счёта может быть несколько карт. А у нас каждая новая карта — это новый счёт в евро: на нём лежат её деньги, с него она и тратит. Дизайн должен был сделать эту связь очевидной</p>
 
     <h3 lang="en" class="t-en">What the design had to do</h3>
     <h3 lang="ru" class="t-ru">Что должен был сделать дизайн</h3>
     <ol lang="en" class="goals t-en">
-      <li>Make the model clear: there’s an account you top up and send money from, and a card linked to it that works like any card</li>
+      <li>Make the link between the account and the card clear. You top up the account and send money from it, and the card linked to it is simply for paying</li>
       <li>Put everything you do with a card on one screen, not a screen per action</li>
       <li>Show what a top-up costs before the person picks how to pay</li>
     </ol>
     <ol lang="ru" class="goals t-ru">
-      <li>Сделать понятной связку: есть счёт — его пополняют и с него отправляют деньги, и есть привязанная к нему карта — ею платят как обычной картой</li>
+      <li>Сделать понятной связку счёта и карты. Счёт пополняют и с него отправляют деньги, а привязанной к нему картой просто платят</li>
       <li>Собрать всё, что делают с картой, на одном экране, а не по экрану на действие</li>
       <li>Показать, сколько стоит пополнение, до того как человек выберет способ</li>
     </ol>
@@ -272,7 +271,7 @@ body {
         <div class="screen-cap">
           <strong lang="en" class="t-en">Top up</strong>
           <strong lang="ru" class="t-ru">Пополнение</strong>
-          <span lang="en" class="t-en">From account to card, presets of 100 / 25 / 10 €, fee shown as a dash</span>
+          <span lang="en" class="t-en">From account to card, presets of €100, €25 and €10, fee shown as a dash</span>
           <span lang="ru" class="t-ru">Со счёта на карту, готовые суммы 100 / 25 / 10 EUR, вместо комиссии прочерк</span>
         </div>
       </div>
@@ -297,8 +296,8 @@ body {
       <span lang="en" class="t-en">Studied the competition before drawing a single screen</span>
       <span lang="ru" class="t-ru">Разобрала конкурентов, прежде чем рисовать</span>
     </h2>
-    <p lang="en" class="t-en">Before designing, I went through Revolut, N26, Monzo, Wise, Cash App and Vivid scenario by scenario: how they show card states, where freeze lives, how top-up fees are shown and how a blocked card recovers</p>
-    <p lang="ru" class="t-ru">До проектирования я прошла Revolut, N26, Monzo, Wise, Cash App и Vivid по сценариям: как они показывают состояния карты, где находится заморозка, как показана комиссия при пополнении и как выйти из блокировки карты</p>
+    <p lang="en" class="t-en">I went through 14 card products, Revolut, Wise, N26, T-Bank and Yandex Pay among them. I also looked at how they name money and accounts. The team needed that to agree on what we call a wallet, an account and a card</p>
+    <p lang="ru" class="t-ru">Я прошла 14 карточных продуктов, среди них Revolut, Wise, N26, Т-Банк и Я.Пэй. Отдельно разобрала, как продукты называют деньги и счета. Это понадобилось, чтобы договориться в команде, что у нас кошелёк, что счёт и что карта</p>
 
     <figure class="board-figure">
       <a href="images/cards/research-board.jpg" target="_blank" rel="noopener">
@@ -316,11 +315,9 @@ body {
     <p lang="en" class="section-label t-en">Scope</p>
     <p lang="ru" class="section-label t-ru">Объём работы</p>
     <h2>
-      <span lang="en" class="t-en">A full product area – not a single feature</span>
+      <span lang="en" class="t-en">A whole section of the app</span>
       <span lang="ru" class="t-ru">Целый раздел приложения</span>
     </h2>
-    <p lang="en" class="t-en">Cards is a section with its own tab and structure, not one flow. I designed every scenario in it</p>
-    <p lang="ru" class="t-ru">У карт своя вкладка и своя структура, и все сценарии в ней спроектировала</p>
 
     <div class="scope-grid">
       <div class="scope-item">
@@ -402,7 +399,7 @@ window.protoScripts = {
     },
     steps: [
       { hold: 900,  tap: [29, 93.2], press: [22, 88.5, 14, 9.5],     dissolve: '01',
-        label: { en: 'Start here – open Cards', ru: 'Начните здесь — откройте «Карты»' } },
+        label: { en: 'Start here – open Cards', ru: 'Начните с «Карт»' } },
       { hold: 800,  tap: [50, 82.5], press: [6.7, 79.5, 86.1, 6],    push: '02',
         label: { en: 'Issue the card', ru: 'Выпустите карту' } },
       { hold: 800,  tap: [50, 76.3], press: [6.7, 73.3, 86.1, 6],    push: '06e',
@@ -439,6 +436,42 @@ window.protoScripts = {
 </script>
 
 <div class="container">
+  <!-- MODELS -->
+  <section class="section">
+    <p lang="en" class="section-label t-en">Models</p>
+    <p lang="ru" class="section-label t-ru">Модели</p>
+    <h2>
+      <span lang="en" class="t-en">Three models for linking a card to money</span>
+      <span lang="ru" class="t-ru">Три модели: как связать карту и деньги</span>
+    </h2>
+    <p lang="en" class="t-en">Under the hood every card has its own account. But people don’t care. So before any screens, the team and I discussed how things are and how they should be for whoever would use the card. That discussion gave us three models</p>
+    <p lang="ru" class="t-ru">Под капотом у каждой карты свой счёт. Но человеку это всё равно. Поэтому ещё до экранов мы с командой обсудили, как есть и как должно быть для того, кто будет картой пользоваться. Из этого обсуждения вышло три модели</p>
+
+    <ol lang="en" class="goals t-en">
+      <li><span><strong>The ideal.</strong> Money lives in accounts in the wallet, and a card links to any of them. Dropped: the backend can’t relink a card</span></li>
+      <li><span><strong>A card with its own account.</strong> Money still lives only in accounts in the wallet. Issuing a card opens a new EUR account tied to it. This one was chosen</span></li>
+      <li><span><strong>A separate card balance.</strong> Cards hold their own balances, apart from the accounts in the wallet. Dropped: money would sit in two places, and people would have to keep track of which is where</span></li>
+    </ol>
+    <ol lang="ru" class="goals t-ru">
+      <li><span><strong>Как должно быть.</strong> Деньги лежат на счетах в кошельке, карту можно привязать к любому из них. Модель отпала: бэкенд не умеет перепривязывать карту</span></li>
+      <li><span><strong>Карта со своим счётом.</strong> Деньги по-прежнему лежат только на счетах в кошельке. Выпуск карты открывает новый счёт в евро, привязанный к ней. Эту модель выбрали</span></li>
+      <li><span><strong>Отдельный баланс карты.</strong> У карт свои балансы, отдельно от счетов в кошельке. Модель отпала: деньги оказались бы в двух местах, и человеку пришлось бы помнить, где какие</span></li>
+    </ol>
+
+    <figure class="board-figure">
+      <a href="images/cards/concepts/concepts-full.jpg" target="_blank" rel="noopener">
+        <img style="aspect-ratio: auto 2400 / 980;" src="images/cards/concepts/concepts.jpg" alt="Three concept boards side by side: each shows the main screen, the wallet, the card and card issuance under a different model of how a card is linked to money" data-alt-ru="Три доски концепций рядом: на каждой главный экран, кошелёк, карта и выпуск карты в своей модели связи карты и денег" loading="lazy">
+      </a>
+      <figcaption>
+        <span lang="en" class="t-en">Concepts 1, 2 and 3 from the working file · <a href="images/cards/concepts/concepts-full.jpg" target="_blank" rel="noopener">Open full size ↗</a></span>
+        <span lang="ru" class="t-ru">Концепции 1, 2 и 3 из рабочего файла · <a href="images/cards/concepts/concepts-full.jpg" target="_blank" rel="noopener">Открыть целиком ↗</a></span>
+      </figcaption>
+    </figure>
+
+    <p lang="en" class="t-en">We went with the second. The backend could support it, and it doesn’t make people figure out how things work underneath: all the money is in the wallet, and a card is simply tied to one of its accounts. Then the team and I agreed on what goes into the first release and what waits for a later one. Everyone needed to see the section the same way</p>
+    <p lang="ru" class="t-ru">Выбрали вторую. Она укладывалась в возможности бэкенда и не заставляла человека разбираться в устройстве: все деньги лежат в кошельке, а карта просто привязана к одному из его счетов. Дальше мы с командой договорились, что входит в первый релиз, а что ждёт следующего. Нужно было, чтобы раздел все видели одинаково</p>
+  </section>
+
   <!-- ITERATIONS -->
   <section class="section">
     <p lang="en" class="section-label t-en">Iterations</p>
@@ -447,8 +480,8 @@ window.protoScripts = {
       <span lang="en" class="t-en">Started from the balance, ended with the card</span>
       <span lang="ru" class="t-ru">Начали с баланса, пришли к карте</span>
     </h2>
-    <p lang="en" class="t-en">Accounts came first in Profee, so the first versions started there: the familiar account screen with the balance on top, and the card fitted in as a tile or a strip. But Cards is its own section of the app, and the link only goes one way – every card has an account, while an account can live without a card. So the tab turned card-first, and the account screen kept the balance on top, with the card added as a strip</p>
-    <p lang="ru" class="t-ru">Счета в Profee появились раньше карт, поэтому первые версии шли от них: привычный экран счёта с балансом наверху, а карта встраивалась плиткой или полоской. Но карты — отдельный раздел приложения, и связь работает только в одну сторону: у каждой карты есть счёт, а счёт может жить и без карты. Поэтому во вкладке главной стала карта, а экран счёта сохранил баланс наверху и получил полоску карты</p>
+    <p lang="en" class="t-en">I started with rough schematics and only gradually added colour. There were many iterations, and six of them are below. Accounts came first in Profee, so the first versions started there. But Cards has its own section in the app, so the next versions were built around the card</p>
+    <p lang="ru" class="t-ru">Рисовать я начала схематично и только потом понемногу добавляла цвет. Итераций было много, ниже шесть из них. Счета в Profee появились раньше карт, поэтому первые версии шли от них. Но у карт в приложении свой раздел, и следующие версии строились уже вокруг карты</p>
 
     <div class="screen-group-head">
       <div>
@@ -509,8 +542,8 @@ window.protoScripts = {
           <div class="screen-cap">
             <strong lang="en" class="t-en">Card on top, account below</strong>
             <strong lang="ru" class="t-ru">Карта сверху, счёт под ней</strong>
-            <span lang="en" class="t-en">The card fills the top, the linked account is a separate block under it – close to what shipped</span>
-            <span lang="ru" class="t-ru">Карта занимает верх экрана, привязанный счёт — отдельный блок под ней. Почти то, что вышло в итоге</span>
+            <span lang="en" class="t-en">The card fills the top, the linked account is a separate block under it – close to what shipped, except that in the end the account moved above the card</span>
+            <span lang="ru" class="t-ru">Карта занимает верх экрана, привязанный счёт — отдельный блок под ней. Почти финальный вариант, только потом счёт переехал наверх, над картой</span>
           </div>
         </div>
         <div class="screen-item">
@@ -544,8 +577,8 @@ window.protoScripts = {
         <source src="media/cards-test.mp4" type="video/mp4">
       </video>
       <figcaption>
-        <span lang="en" class="t-en">The three tasks as a respondent saw them: get and top up the card, send money, freeze the card</span>
-        <span lang="ru" class="t-ru">Три задачи глазами респондента: выпустить и пополнить карту, отправить деньги, заморозить карту</span>
+        <span lang="en" class="t-en">The three tasks as a respondent saw them</span>
+        <span lang="ru" class="t-ru">Три задачи глазами респондента</span>
       </figcaption>
     </figure>
     <div class="metrics">
@@ -568,8 +601,8 @@ window.protoScripts = {
         <div lang="ru" class="metric-label t-ru">Заморозили карту</div>
       </div>
     </div>
-    <p lang="en" class="t-en">The numbers are from the panel group; the colleagues who got to the tasks also completed all of them. Samples this small make the comments matter more than the times: one person had to search for the freeze and missed the step where you pick the recipient, another asked for a separate section for the card, and a colleague expected to start a transfer first and pick the card after – not to open the card to send money. The test confirmed the flow was clear – nothing essential changed after it</p>
-    <p lang="ru" class="t-ru">Цифры — по группе из панели; коллеги, которые дошли до задач, тоже выполнили все. На такой маленькой выборке комментарии важнее времени: один участник искал заморозку и пропустил шаг выбора получателя, другой попросил отдельный раздел для карты, а коллега ожидала, что сначала начнёт перевод и уже потом выберет карту — а не заходить в карту, чтобы отправить деньги. Тест подтвердил, что сценарий понятен, — существенных изменений после него не было</p>
+    <p lang="en" class="t-en">The numbers are from the panel group. The colleagues who got to the tasks completed all of them too. One person didn’t find the freeze right away and missed the step where you pick the recipient, another asked for a separate section for the card. And a colleague expected to start a transfer first and only then pick the card. Each comment came from a single person, and everyone completed the tasks, so we left the flow as it was</p>
+    <p lang="ru" class="t-ru">Цифры по группе из панели. Коллеги, которые дошли до задач, тоже справились со всеми. Один участник не сразу нашёл заморозку и пропустил шаг выбора получателя, другой попросил для карты отдельный раздел. А коллега ожидала, что сначала начнёт перевод и только потом выберет карту. Каждое замечание было только у одного человека, а с задачами справились все, поэтому после теста сценарий не меняли</p>
 
     <div class="screen-group-head">
       <div>
@@ -618,14 +651,14 @@ window.protoScripts = {
     </h2>
 
     <h3 lang="en" class="t-en">Fee transparency in top-up – goal 3</h3>
-<p lang="en" class="t-en">Every way to pay has its own fee and speed – from the Profee wallet and a card to Google Pay, Apple Pay and a bank transfer. Both are shown as tags right in the list of methods, before the user chooses, so the confirmation screen holds no surprises. The flow went through three iterations in two weeks; each one made the fee clearer</p>
+<p lang="en" class="t-en">Every way to pay has its own fee and speed. Both are shown as tags right in the list of methods, before the user chooses, so the confirmation screen holds no surprises. The flow went through three iterations in two weeks; each one made the fee clearer</p>
     <h3 lang="ru" class="t-ru">Комиссию видно сразу (цель 3)</h3>
-<p lang="ru" class="t-ru">У каждого способа пополнения своя комиссия и скорость — от кошелька Profee и карты до Google Pay, Apple Pay и банковского перевода. И то и другое стоит метками прямо в списке способов, ещё до выбора, поэтому на экране подтверждения сюрпризов нет. За две недели сценарий прошёл три итерации, и с каждой комиссия становилась понятнее</p>
+<p lang="ru" class="t-ru">У каждого способа пополнения своя комиссия и скорость. И то и другое стоит метками прямо в списке способов, ещё до выбора, поэтому на экране подтверждения сюрпризов нет. За две недели сценарий прошёл три итерации, и с каждой комиссия становилась понятнее</p>
 
     <h3 lang="en" class="t-en">Freeze</h3>
-<p lang="en" class="t-en">A freeze is only useful if it feels reversible – if people aren’t sure they’ll get access back, they won’t tap it. So the freeze is designed as a story with no dead ends: a toast and a frosted card while it is frozen, an explanation one tap away behind the ?, and a failure state with a way out</p>
+<p lang="en" class="t-en">A freeze is only useful if it feels reversible. So the freeze has no dead ends</p>
     <h3 lang="ru" class="t-ru">Заморозка</h3>
-<p lang="ru" class="t-ru">Заморозка полезна, только если понятно, что её можно отменить: если человек не уверен, что вернёт доступ к деньгам, он не нажмёт. Поэтому в заморозке нет тупиков: уведомление и заиндевевшая карта, объяснение в одно касание за значком «?» и экран ошибки, из которого всегда есть выход</p>
+<p lang="ru" class="t-ru">Заморозка полезна, только если понятно, что её можно отменить. Поэтому в заморозке нет тупиков</p>
 
     <figure class="clip">
       <video autoplay loop muted playsinline preload="metadata" poster="media/cards-freeze-poster.jpg" width="1080" height="1350">
@@ -695,19 +728,19 @@ window.protoScripts = {
     <p lang="en" class="section-label t-en">Results</p>
     <p lang="ru" class="section-label t-ru">Результаты</p>
     <h2>
-      <span lang="en" class="t-en">Twice as many open the tab, but money stays in the wallet</span>
-      <span lang="ru" class="t-ru">Вкладкой пользуются вдвое чаще, но деньги держат в кошельке</span>
+      <span lang="en" class="t-en">Twice as many people open the tab, but the card isn’t why they top up the wallet</span>
+      <span lang="ru" class="t-ru">Во вкладку заходят вдвое больше людей, а кошелёк пополняют не из-за карты</span>
     </h2>
     <p lang="en" class="t-en">The new Cards tab launched on March 6, 2026 on iOS and Android. Comparing April, the first full month, with August, Amplitude shows two things at once</p>
     <p lang="ru" class="t-ru">Новая вкладка «Карты» вышла 6 марта 2026 года на iOS и Android. Если сравнить апрель, первый полный месяц, с августом, данные Amplitude говорят сразу о двух вещах</p>
     <h3 lang="en" class="t-en">The product area is alive</h3>
-<p lang="en" class="t-en">Card issuance settled into a steady monthly rate after the launch spike, and the share of active senders who open the Cards tab in a month doubled</p>
+<p lang="en" class="t-en">Card issuance settled into a steady monthly rate after the launch spike</p>
     <h3 lang="ru" class="t-ru">Раздел живёт</h3>
-<p lang="ru" class="t-ru">После всплеска на запуске карты выпускают в ровном темпе, а доля активных отправителей, которые заходят во вкладку за месяц, выросла вдвое</p>
+<p lang="ru" class="t-ru">После всплеска на запуске карты выпускают в ровном темпе</p>
     <h3 lang="en" class="t-en">The card is not yet the reason to keep money</h3>
-<p lang="en" class="t-en">The share of senders who top up the wallet grew seven times, from 1.5% to 10.5% – through Google Pay, Apple Pay and BLIK, top-up methods that weren’t part of this project. Fewer than 5% of them hold a card. Card payments themselves aren’t visible in Amplitude – they happen at the card processor. The closest signal: 40% of Android card holders open Google Pay from the card within 30 days, most within seconds of issuing it. On iOS, where the Apple Wallet button was cut, there is no such path</p>
+<p lang="en" class="t-en">Far more people started topping up the wallet. Google Pay, Apple Pay and BLIK arrived, and so did a Top up button right in the transfer – that was my next project, <a href="case-profee-topup.html">a separate case</a>. And how often the card is used to pay, I can’t tell: card payments go through the card processor and don’t show up in product analytics</p>
     <h3 lang="ru" class="t-ru">Держать деньги из-за карты пока не стали</h3>
-<p lang="ru" class="t-ru">Доля отправителей, которые пополняют кошелёк, выросла в семь раз, с 1,5% до 10,5% — через Google Pay, Apple Pay и BLIK, а эти способы пополнения в мой проект не входили. Карта есть меньше чем у 5% из них. Сами оплаты картой в Amplitude не видны — они проходят на стороне процессинга. Самый близкий косвенный сигнал: 40% владельцев карты на Android открывают Google Pay прямо из карты в первые 30 дней, большинство — через несколько секунд после выпуска. На iOS, где кнопку Apple Wallet пришлось убрать, такого пути нет</p>
+<p lang="ru" class="t-ru">Пополнять кошелёк стали намного больше людей. Появились Google Pay, Apple Pay и BLIK, а ещё кнопка «Пополнить» прямо в переводе — это уже мой следующий проект, <a href="case-profee-topup.html">отдельный кейс</a>. А как часто картой платят, сказать не могу: оплаты идут через процессинг и в продуктовой аналитике не видны</p>
 
     <div class="metrics">
       <div class="metric-tile">
@@ -717,25 +750,13 @@ window.protoScripts = {
         <div lang="en" class="metric-label t-en">Active senders who open the Cards tab in a month, April → August</div>
         <div lang="ru" class="metric-label t-ru">Доля активных отправителей, которые заходят во вкладку за месяц, апрель → август</div>
       </div>
-      <div class="metric-tile">
-        <div class="metric-num">&lt;5%</div>
-        <div class="metric-delta"><span lang="en" class="t-en">August 2026</span><span lang="ru" class="t-ru">август 2026</span></div>
-        <div lang="en" class="metric-label t-en">People topping up the wallet who hold a card</div>
-        <div lang="ru" class="metric-label t-ru">Доля владельцев карты среди тех, кто пополняет кошелёк</div>
-      </div>
-      <div class="metric-tile">
-        <div class="metric-num">40%</div>
-        <div class="metric-delta"><span lang="en" class="t-en">Android · 30 days</span><span lang="ru" class="t-ru">Android · 30 дней</span></div>
-        <div lang="en" class="metric-label t-en">Card holders who open Google Pay from the card</div>
-        <div lang="ru" class="metric-label t-ru">Владельцы карты, которые открывают Google Pay прямо из карты</div>
-      </div>
     </div>
 
     <div class="tradeoff">
       <p lang="en" class="tradeoff-label t-en">Conclusion</p>
       <p lang="ru" class="tradeoff-label t-ru">Вывод</p>
-      <p lang="en" class="t-en">The hypothesis: a good card makes people keep money in Profee. They do keep money here now – but in the wallet, and few reach for the card. Partly because the card spends from its own account, so money has to be moved there first. The redesign gave people an area they use, but the card isn’t a reason to stay yet</p>
-      <p lang="ru" class="t-ru">Гипотеза была такая: «хорошая карта заставит людей держать деньги в Profee». Деньги в Profee теперь действительно держат, но не из-за карты: их держат в кошельке, а до карты доходят немногие. Отчасти дело в том, что карта тратит со своего счёта: деньги, которые лежат на других счетах в Profee, сначала нужно перевести туда. Редизайн дал раздел, которым пользуются, но причиной оставаться в Profee карта пока не стала</p>
+      <p lang="en" class="t-en">The hypothesis was that a good card would make people keep money in Profee. More people do top up the wallet now, but few of them get as far as the card. Partly because the card spends only from its own account, and money from the wallet’s other accounts has to be moved there first. The redesign gave people a section they use. But the card isn’t a reason to stay yet</p>
+      <p lang="ru" class="t-ru">Гипотеза была такая: «хорошая карта заставит людей держать деньги в Profee». Пополнять кошелёк и правда стали больше людей, но до карты доходят немногие. Отчасти потому, что карта тратит только со своего счёта, и деньги с других счетов кошелька сначала нужно перевести туда. Редизайн дал раздел, которым пользуются. А вот причиной оставаться в Profee карта пока не стала</p>
     </div>
   </section>
 
@@ -747,12 +768,12 @@ window.protoScripts = {
       <span lang="en" class="t-en">What I learned, and what’s next</span>
       <span lang="ru" class="t-ru">Что я поняла и что дальше</span>
     </h2>
-    <p lang="en" class="t-en">How cards and accounts relate mattered more than any single screen. One account per card shaped the structure and the direction of the iterations, and it explains why the card still stands apart from the money people keep in Profee</p>
-    <p lang="ru" class="t-ru">То, как связаны карты и счета, оказалось важнее любого отдельного экрана. Принцип «Один счёт — одна карта» определил структуру и направление итераций, и этим же объясняется, почему карта пока живёт отдельно от денег, которые люди держат в Profee</p>
+    <p lang="en" class="t-en">How cards and accounts relate mattered more than any single screen. One account per card shaped the structure and the direction of the iterations</p>
+    <p lang="ru" class="t-ru">То, как связаны карты и счета, оказалось важнее любого отдельного экрана. Принцип «одна карта — один свой счёт» определил структуру и направление итераций</p>
     <h3 lang="en" class="t-en">What’s next</h3>
-<p lang="en" class="t-en">The wallet grew without the card, so the card has to move closer to it: one balance, and a card that spends straight from it. Then every Google Pay or Apple Pay top-up is money the card can already spend, with no transfer in between</p>
+<p lang="en" class="t-en">The wallet grew without the card. So the next step would have been to bring the card closer to it. Then every Google Pay or Apple Pay top-up could be spent by card right away, with no transfer between accounts. That’s the very first model, the ideal one, which the backend couldn’t support at the time</p>
     <h3 lang="ru" class="t-ru">Что дальше</h3>
-<p lang="ru" class="t-ru">Кошелёк вырос без карты — значит, карта должна стать ближе к нему: один баланс и карта, которая тратит прямо с него. Тогда каждое пополнение через Google Pay или Apple Pay — это деньги, которые картой уже можно потратить, без перевода между счетами</p>
+<p lang="ru" class="t-ru">Кошелёк вырос без карты. Поэтому следующим шагом было бы приблизить карту к нему. Тогда каждое пополнение через Google Pay или Apple Pay сразу можно потратить картой, без перевода между счетами. Это та самая первая модель, «Как должно быть», которую тогда не пустил бэкенд</p>
   </section>
 
   <!-- NEXT -->
@@ -767,7 +788,7 @@ window.protoScripts = {
 </main>
 <script src="js/case.js?v=3589a31a"></script>
 <script src="js/proto.js?v=46ee2012" defer></script>
-<script src="js/scroll-reveal.js?v=b709bbaf" defer></script>
+<script src="js/scroll-reveal.js?v=5f20c115" defer></script>
 
 <script src="js/eggs.js?v=db37c77f" defer></script>
 <script src="js/count.js?v=bba18f48" data-goatcounter="https://anastasiia.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' defer></script>

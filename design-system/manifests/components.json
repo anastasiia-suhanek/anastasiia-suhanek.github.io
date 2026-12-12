@@ -11,7 +11,7 @@
         "description": "A message or a decision that keeps the user on the current screen:\na limit reached, an error with one next step, a reminder that can wait",
         "methods": [],
         "displayName": "BottomSheet",
-        "definedInFile": "/Users/user/Desktop/Claude/design-system/src/components/BottomSheet.tsx",
+        "definedInFile": "/Users/anastasiasuhanek/AgentProjects/design-system/src/components/BottomSheet.tsx",
         "actualName": "BottomSheet",
         "exportName": "BottomSheet",
         "props": {
@@ -173,7 +173,7 @@
         "description": "",
         "methods": [],
         "displayName": "Button",
-        "definedInFile": "/Users/user/Desktop/Claude/design-system/src/components/Button.tsx",
+        "definedInFile": "/Users/anastasiasuhanek/AgentProjects/design-system/src/components/Button.tsx",
         "actualName": "Button",
         "exportName": "Button",
         "props": {
@@ -350,7 +350,7 @@
         "description": "A result or a requirement the user must see before going on:\nsuccess, a blocking check, an empty state with an action",
         "methods": [],
         "displayName": "FullscreenMessage",
-        "definedInFile": "/Users/user/Desktop/Claude/design-system/src/components/FullscreenMessage.tsx",
+        "definedInFile": "/Users/anastasiasuhanek/AgentProjects/design-system/src/components/FullscreenMessage.tsx",
         "actualName": "FullscreenMessage",
         "exportName": "FullscreenMessage",
         "props": {
@@ -494,7 +494,7 @@
         "description": "A row for settings, profile, accounts and countries",
         "methods": [],
         "displayName": "ListItem",
-        "definedInFile": "/Users/user/Desktop/Claude/design-system/src/components/ListItem.tsx",
+        "definedInFile": "/Users/anastasiasuhanek/AgentProjects/design-system/src/components/ListItem.tsx",
         "actualName": "ListItem",
         "exportName": "ListItem",
         "props": {
@@ -687,10 +687,196 @@
         }
       ],
       "import": "import { ListItem } from 'design-system';"
+    },
+    "frame-bottom-sheet": {
+      "id": "frame-bottom-sheet",
+      "name": "BottomSheet",
+      "path": "./src/generated/BottomSheet.generated.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "GeneratedBottomSheet",
+        "definedInFile": "/Users/anastasiasuhanek/AgentProjects/design-system/src/generated/BottomSheet.generated.tsx",
+        "actualName": "GeneratedBottomSheet",
+        "exportName": "GeneratedBottomSheet"
+      },
+      "stories": [
+        {
+          "id": "frame-bottom-sheet--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BottomSheet\n    type=\"message\"\n    illustration=\"cat\"\n    closable\n    subtitle=\"TODO: subtitle\"\n    title=\"TODO: title\" />;"
+        },
+        {
+          "id": "frame-bottom-sheet--type-message",
+          "name": "Type Message",
+          "snippet": "const TypeMessage = () => <BottomSheet\n    type=\"message\"\n    illustration=\"cat\"\n    closable\n    subtitle=\"TODO: subtitle\"\n    title=\"TODO: title\" />;"
+        },
+        {
+          "id": "frame-bottom-sheet--type-functional",
+          "name": "Type Functional",
+          "snippet": "const TypeFunctional = () => <BottomSheet\n    type=\"functional\"\n    illustration=\"cat\"\n    closable\n    subtitle=\"TODO: subtitle\"\n    title=\"TODO: title\" />;"
+        },
+        {
+          "id": "frame-bottom-sheet--matrix",
+          "name": "Matrix",
+          "snippet": "const Matrix = () => <GeneratedBottomSheetMatrix />;"
+        },
+        {
+          "id": "frame-bottom-sheet--contract",
+          "name": "Contract",
+          "snippet": "const Contract = () => <BottomSheet\n    type=\"message\"\n    illustration=\"cat\"\n    closable\n    subtitle=\"TODO: subtitle\"\n    title=\"TODO: title\" />;"
+        }
+      ],
+      "import": "import { GeneratedBottomSheet as BottomSheet, GeneratedBottomSheetMatrix } from 'design-system';"
+    },
+    "frame-button": {
+      "id": "frame-button",
+      "name": "Button",
+      "path": "./src/generated/Button.generated.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "GeneratedButton",
+        "definedInFile": "/Users/anastasiasuhanek/AgentProjects/design-system/src/generated/Button.generated.tsx",
+        "actualName": "GeneratedButton",
+        "exportName": "GeneratedButton"
+      },
+      "stories": [
+        {
+          "id": "frame-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Button variant=\"primary\">Action button</Button>;"
+        },
+        {
+          "id": "frame-button--type-primary-state-default",
+          "name": "Type Primary State Default",
+          "snippet": "const TypePrimaryStateDefault = () => <Button variant=\"primary\">Action button</Button>;"
+        },
+        {
+          "id": "frame-button--type-primary-state-pressed",
+          "name": "Type Primary State Pressed",
+          "snippet": "const TypePrimaryStatePressed = () => <Button variant=\"primary\" pressed>Action button</Button>;"
+        },
+        {
+          "id": "frame-button--type-primary-state-disabled",
+          "name": "Type Primary State Disabled",
+          "snippet": "const TypePrimaryStateDisabled = () => <Button variant=\"primary\" disabled>Action button</Button>;"
+        },
+        {
+          "id": "frame-button--type-primary-state-loading",
+          "name": "Type Primary State Loading",
+          "snippet": "const TypePrimaryStateLoading = () => <Button variant=\"primary\" loading>Action button</Button>;"
+        },
+        {
+          "id": "frame-button--type-secondary-state-default",
+          "name": "Type Secondary State Default",
+          "snippet": "const TypeSecondaryStateDefault = () => <Button variant=\"secondary\">Action button</Button>;"
+        },
+        {
+          "id": "frame-button--type-secondary-state-pressed",
+          "name": "Type Secondary State Pressed",
+          "snippet": "const TypeSecondaryStatePressed = () => <Button variant=\"secondary\" pressed>Action button</Button>;"
+        },
+        {
+          "id": "frame-button--type-secondary-state-disabled",
+          "name": "Type Secondary State Disabled",
+          "snippet": "const TypeSecondaryStateDisabled = () => <Button variant=\"secondary\" disabled>Action button</Button>;"
+        },
+        {
+          "id": "frame-button--type-secondary-state-loading",
+          "name": "Type Secondary State Loading",
+          "snippet": "const TypeSecondaryStateLoading = () => <Button variant=\"secondary\" loading>Action button</Button>;"
+        },
+        {
+          "id": "frame-button--type-ghost-state-default",
+          "name": "Type Ghost State Default",
+          "snippet": "const TypeGhostStateDefault = () => <Button variant=\"ghost\">Action button</Button>;"
+        },
+        {
+          "id": "frame-button--type-ghost-state-pressed",
+          "name": "Type Ghost State Pressed",
+          "snippet": "const TypeGhostStatePressed = () => <Button variant=\"ghost\" pressed>Action button</Button>;"
+        },
+        {
+          "id": "frame-button--type-ghost-state-disabled",
+          "name": "Type Ghost State Disabled",
+          "snippet": "const TypeGhostStateDisabled = () => <Button variant=\"ghost\" disabled>Action button</Button>;"
+        },
+        {
+          "id": "frame-button--type-ghost-state-loading",
+          "name": "Type Ghost State Loading",
+          "snippet": "const TypeGhostStateLoading = () => <Button variant=\"ghost\" loading>Action button</Button>;"
+        },
+        {
+          "id": "frame-button--matrix",
+          "name": "Matrix",
+          "snippet": "const Matrix = () => <GeneratedButtonMatrix />;"
+        },
+        {
+          "id": "frame-button--contract",
+          "name": "Contract",
+          "snippet": "const Contract = () => <Button variant=\"primary\">Action button</Button>;"
+        }
+      ],
+      "import": "import { GeneratedButton as Button, GeneratedButtonMatrix } from 'design-system';"
+    },
+    "frame-list-item": {
+      "id": "frame-list-item",
+      "name": "ListItem",
+      "path": "./src/generated/ListItem.generated.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "GeneratedListItem",
+        "definedInFile": "/Users/anastasiasuhanek/AgentProjects/design-system/src/generated/ListItem.generated.tsx",
+        "actualName": "GeneratedListItem",
+        "exportName": "GeneratedListItem"
+      },
+      "stories": [
+        {
+          "id": "frame-list-item--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ListItem\n    title=\"Header\"\n    subheading=\"Subheading\"\n    value=\"Text M\"\n    valueSubheading=\"Subheading\"\n    lead=\"flag\"\n    follower\n    density=\"normal\"\n    alignment=\"center\" />;"
+        },
+        {
+          "id": "frame-list-item--density-normal-alignment-center",
+          "name": "Density Normal Alignment Center",
+          "snippet": "const DensityNormalAlignmentCenter = () => <ListItem\n    title=\"Header\"\n    subheading=\"Subheading\"\n    value=\"Text M\"\n    valueSubheading=\"Subheading\"\n    lead=\"flag\"\n    follower\n    density=\"normal\"\n    alignment=\"center\" />;"
+        },
+        {
+          "id": "frame-list-item--density-tight-alignment-center",
+          "name": "Density Tight Alignment Center",
+          "snippet": "const DensityTightAlignmentCenter = () => <ListItem\n    title=\"Header\"\n    subheading=\"Subheading\"\n    value=\"Text M\"\n    valueSubheading=\"Subheading\"\n    lead=\"flag\"\n    follower\n    density=\"tight\"\n    alignment=\"center\" />;"
+        },
+        {
+          "id": "frame-list-item--density-normal-alignment-top",
+          "name": "Density Normal Alignment Top",
+          "snippet": "const DensityNormalAlignmentTop = () => <ListItem\n    title=\"Header\"\n    subheading=\"Subheading\"\n    value=\"Text M\"\n    valueSubheading=\"Subheading\"\n    lead=\"flag\"\n    follower\n    density=\"normal\"\n    alignment=\"top\" />;"
+        },
+        {
+          "id": "frame-list-item--density-tight-alignment-top",
+          "name": "Density Tight Alignment Top",
+          "snippet": "const DensityTightAlignmentTop = () => <ListItem\n    title=\"Header\"\n    subheading=\"Subheading\"\n    value=\"Text M\"\n    valueSubheading=\"Subheading\"\n    lead=\"flag\"\n    follower\n    density=\"tight\"\n    alignment=\"top\" />;"
+        },
+        {
+          "id": "frame-list-item--matrix",
+          "name": "Matrix",
+          "snippet": "const Matrix = () => <GeneratedListItemMatrix />;"
+        },
+        {
+          "id": "frame-list-item--contract",
+          "name": "Contract",
+          "snippet": "const Contract = () => <ListItem\n    title=\"Header\"\n    subheading=\"Subheading\"\n    value=\"Text M\"\n    valueSubheading=\"Subheading\"\n    lead=\"flag\"\n    follower\n    density=\"normal\"\n    alignment=\"center\" />;"
+        }
+      ],
+      "import": "import { GeneratedListItemMatrix, GeneratedListItem as ListItem } from 'design-system';"
     }
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 114
+    "durationMs": 120
   }
 }

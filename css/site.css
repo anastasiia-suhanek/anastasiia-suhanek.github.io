@@ -140,3 +140,38 @@
   .nav-seg { font-size: var(--fs-md); padding: var(--space-4) var(--space-5); border-radius: var(--r-xl); }
   .nav-seg--cta { display: block; color: var(--accent); }
 }
+
+
+/* ── Footer: shared by home, hub, About and cases (moved from the home and hub <style>, 2026-12-12) ── */
+.footer {
+  border-top: 1px solid var(--border);
+  padding-block: var(--space-6);
+}
+
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--fs-xs); color: var(--text-dim); }
+.footer-links a { color: var(--text-mid); text-decoration: none; }
+.footer-links a:hover { color: var(--accent); text-decoration: underline; }
+
+.footer-name {
+  font-family: var(--f-display);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text-mid);
+}
+
+.footer-note {
+  font-size: var(--fs-xs);
+  color: var(--text-mid);
+}
+@media (max-width: 580px) {
+  .footer-inner { padding-inline: var(--gutter-sm); flex-direction: column; gap: var(--space-2); text-align: center; }
+}

@@ -15,13 +15,13 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script src="../js/lang.js?v=6d974462"></script>
-<link rel="stylesheet" href="../fonts/inter.css?v=25d99c35">
+<link rel="stylesheet" href="../fonts/warm.css?v=dbc58f1b">
 <style>
 /* Systems facet: a spec sheet. Blueprint grid, redlines, token names in mono. Every size is a multiple of 4, weights 400/500/600 */
 :root {
   --bg: #FFFFFF; --bg-alt: #F4F4F2; --rule: #E1E1DE; --grid: #EEF2FB;
   --text: #0B0B0B; --muted: #6B6B68; --accent: #1A5AD4; --accent-600: #2F6FEB; --accent-100: #E8F0FE; --red: #C42E17;
-  --sans: 'Inter', system-ui, sans-serif;
+  --sans: 'Onest', system-ui, sans-serif; /* the site's Warm face since 2026-12-12; was Inter */
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --gutter: 16px; --max: 1024px;
 }
@@ -126,7 +126,7 @@ h2 { font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.02
 .scale { border-top: 1px solid var(--rule); }
 .scale div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--rule); overflow: hidden; white-space: nowrap; }
 .scale code { color: var(--muted); }
-.scale .d { font-size: 64px; line-height: 64px; }
+.scale .d { font-size: 56px; line-height: 60px; }
 @media (max-width: 599px) { .scale div { grid-template-columns: 72px 1fr; } .scale .d { font-size: 40px; line-height: 44px; } }
 .kit { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
 .kit span { font-size: 12px; line-height: 16px; padding: 8px 12px; background: var(--bg-alt); }
@@ -259,8 +259,8 @@ footer { padding-block: 24px; font-size: 12px; line-height: 16px; color: var(--m
     <div class="wrap">
       <div class="sec-head"><span class="sec-n">03 — <span lang="en" class="t-en">Toolkit</span><span lang="ru" class="t-ru">Инструменты</span></span><h2><span lang="en" class="t-en">This site’s own type scale</span><span lang="ru" class="t-ru">Шрифтовая шкала этого сайта</span></h2></div>
       <div class="scale" aria-label="Type scale">
-        <div><code>64 / 64</code><span class="d" style="font-weight:600;letter-spacing:-0.03em">Aa Display</span></div>
-        <div><code>32 / 36</code><span style="font-size:32px;line-height:36px;font-weight:600;letter-spacing:-0.02em">Aa Heading</span></div>
+        <div><code>56 / 60</code><span class="d" style="font-weight:800;letter-spacing:-0.03em">Aa Display</span></div>
+        <div><code>32 / 36</code><span style="font-size:32px;line-height:36px;font-weight:800;letter-spacing:-0.02em">Aa Heading</span></div>
         <div><code>20 / 28</code><span style="font-size:20px;line-height:28px;font-weight:600">Aa Title</span></div>
         <div><code>16 / 24</code><span>Aa Body</span></div>
         <div><code>12 / 16</code><span style="font-size:12px;line-height:16px">Aa Caption</span></div>

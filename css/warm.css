@@ -286,6 +286,11 @@ html.warm :is(.case-brief dt, .case-facts dt) { color: var(--text-dim); }
 html.warm .eyebrow-jump { border-bottom: 0; color: var(--text); background: linear-gradient(transparent 60%, var(--highlight) 60%, var(--highlight) 92%, transparent 92%); }
 html.warm .eyebrow-jump:hover { color: var(--accent); }
 html.warm .hero-eyebrow::before { content: none; }
+/* Phones: the meta line fills the width, so «Results ↓» gets its own line on the left instead of hanging alone at the right edge */
+@media (max-width: 580px) {
+  html.warm.g4 .hero-eyebrow:has(.eyebrow-jump) { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  html.warm.g4 .eyebrow-jump { margin-left: 0; }
+}
 
 /* ── 404: the same pill buttons as the home hero (ink main, outlined second) ── */
 html.warm .nf-btn { padding: var(--space-4) var(--space-7); border: var(--line); font-size: var(--ts-body); line-height: var(--lh-body); font-weight: var(--fw-semibold); color: var(--text); transition: transform .15s, box-shadow .15s; }
@@ -293,6 +298,13 @@ html.warm .nf-btn--main { background: var(--bg-inverse); color: var(--text-inver
 html.warm .nf-btn:hover, html.warm .nf-btn--main:hover { border-color: var(--text); color: var(--text); transform: translate(-2px, -2px); box-shadow: var(--pop); }
 html.warm .nf-btn--main:hover { background: var(--bg-inverse); color: var(--text-inverse); }
 @media (prefers-reduced-motion: reduce) { html.warm .nf-btn { transition: none; } }
+/* 404: solid ink like the Warm titles; the portrait-through-letters fill was the Swiss home recipe. Steps instead of a vw clamp keep size and line height ÷4 */
+html.warm.g4 .nf-code {
+  background: none; color: var(--text); -webkit-text-fill-color: currentColor;
+  font-size: 280px; line-height: 224px; letter-spacing: var(--ls-display);
+}
+@media (max-width: 900px) { html.warm.g4 .nf-code { font-size: 200px; line-height: 160px; } }
+@media (max-width: 580px) { html.warm.g4 .nf-code { font-size: 120px; line-height: 96px; } }
 
 /* ━━ Swiss leftovers found in the page review (2026-12-12) ━━
    Controls become Warm pills and cards, the last caps labels go handwritten,

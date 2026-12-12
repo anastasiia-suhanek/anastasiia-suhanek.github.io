@@ -1,15 +1,9 @@
 (function () {
   'use strict';
 
-  // Modular-grid layout is the default; ?grid=0 shows the previous layout for this tab, ?grid brings the grid back
-  (function () {
-    var q = location.search.match(/[?&]grid(=0)?\b/), off = false;
-    try {
-      if (q) q[1] ? sessionStorage.setItem('grid', '0') : sessionStorage.removeItem('grid');
-      off = sessionStorage.getItem('grid') === '0';
-    } catch (e) { off = !!(q && q[1]); }
-    if (!off) document.documentElement.classList.add('g4');
-  })();
+  // Warm is the only style: a skin over the Swiss layout on the four-column grid (css/swiss.css, grid.css, warm.css)
+  document.documentElement.classList.add('swiss', 'warm', 'g4');
+  document.documentElement.setAttribute('data-theme', 'light');
 
   function getSaved() {
     try { return localStorage.getItem('lang'); } catch (e) { return null; }
@@ -69,41 +63,12 @@
     }
   };
 
-  // Visual direction: ?style=swiss | ?style=dusk | ?style=warm, remembered per browser
-  function getStyle() {
-    var q = (location.search.match(/[?&]style=(swiss|dusk|editorial|warm)/) || [])[1];
-    try {
-      if (q) { localStorage.setItem('style', q); localStorage.setItem('styleSwitcher', '1'); }
-      return q || localStorage.getItem('style') || 'swiss';
-    } catch (e) { return q || 'swiss'; }
-  }
-  var style = 'warm';
-  if (style === 'swiss' || style === 'editorial') document.documentElement.classList.add(style);
-  // Warm reuses the Swiss layout and re-skins it: cream paper, Onest + Pangolin, hand-drawn details (css/warm.css)
-  if (style === 'warm') document.documentElement.classList.add('swiss', 'warm');
-  document.documentElement.setAttribute('data-theme', style === 'dusk' ? 'dark' : 'light');
-
   // Set immediately to avoid flash of wrong language
   document.documentElement.lang = detect();
 
   document.addEventListener('DOMContentLoaded', function () {
     // No language picker: the browser language decides, the EN / RU toggle is always in the nav
     apply(detect());
-    var hasSwitcher = false;
-    try { hasSwitcher = false; } catch (e) {}
-    if (hasSwitcher) {
-      var names = { dusk: 'Dusk', swiss: 'Swiss', editorial: 'Editorial', warm: 'Warm' };
-      var a = document.createElement('div');
-      a.setAttribute('style', 'position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;gap:1px;font:500 12px/1 -apple-system,sans-serif;background:#0B0B0B;padding:1px');
-      ['dusk', 'swiss', 'editorial', 'warm'].forEach(function (k) {
-        var l = document.createElement('a');
-        l.href = location.pathname + '?style=' + k + location.hash;
-        l.textContent = names[k];
-        l.setAttribute('style', 'padding:8px 10px;text-decoration:none;' + (k === style ? 'background:#fff;color:#0B0B0B' : 'color:#fff'));
-        a.appendChild(l);
-      });
-      document.body.appendChild(a);
-    }
     // Close mobile nav when any nav link is tapped
     document.querySelectorAll('.nav-links a').forEach(function (link) {
       link.addEventListener('click', function () {

@@ -16,11 +16,11 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/lang.js?v=6d974462"></script>
+<script src="js/lang.js?v=e6069843"></script>
 <script src="js/motion.js?v=feaea849"></script>
-<link rel="stylesheet" href="css/tokens.css?v=0ee5f2a5">
+<link rel="stylesheet" href="css/tokens.css?v=2ec0338a">
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
-<link rel="stylesheet" href="css/buttons.css?v=7ea5eaea">
+<link rel="stylesheet" href="css/buttons.css?v=0055ba6c">
 <link rel="stylesheet" href="css/base.css?v=3ed26907">
 <link rel="stylesheet" href="css/site.css?v=f71526ff">
 
@@ -229,7 +229,7 @@ body {
 html.swiss section.hero { flex-direction: column; align-items: stretch; justify-content: center; padding-bottom: 0; border-bottom: 0; }
 html.swiss .hero .hero-inner { grid-template-columns: 1fr; }
 html.swiss .hero .hero-identity {
-  display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; align-items: start;
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-24); align-items: start;
 }
 html.swiss .hero .hero-eyebrow,
 html.swiss .hero .hero-name { grid-column: 1 / -1; }
@@ -237,27 +237,27 @@ html.swiss .hero .hero-name { font-size: clamp(56px, 7.8vw, 128px); white-space:
 html.swiss .hero .hero-name br { display: none; }
 html.swiss .hero .hero-identity > .hero-desc { grid-column: 1; grid-row: span 2; align-self: start; margin-bottom: 0; }
 html.swiss .hero .hero-chips {
-  grid-column: 2; flex-direction: column; align-items: flex-start; gap: 4px;
-  margin: 0 0 28px; padding-top: 5px;
+  grid-column: 2; flex-direction: column; align-items: flex-start; gap: var(--space-1);
+  margin: 0 0 var(--space-7); 
 }
 html.swiss .hero .hero-chips .hero-chip::before { content: none !important; }
 html.swiss .hero .hero-actions { grid-column: 2; }
 /* Results board: every case's headline number at once – before → after where there is a before.
    Rows are links to the case's Results. Bars grow and numbers count up once, when the board scrolls in */
 /* Same column as the hero text above it */
-.rb-wrap { scroll-margin-top: 64px; max-width: var(--max-w); width: 100%; margin: 0 auto; padding-inline: var(--gutter); box-sizing: border-box; }
-html.swiss .hero .rb { margin-top: 72px; border-top: 1px solid var(--text); }
+.rb-wrap { scroll-margin-top: var(--space-16); max-width: var(--max-w); width: 100%; margin: 0 auto; padding-inline: var(--gutter); box-sizing: border-box; }
+html.swiss .hero .rb { margin-top: var(--space-18); border-top: 1px solid var(--text); }
 .rb-title { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); }
 .rb-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px;
-  padding: 14px 0 12px; border-bottom: 1px solid var(--rule, var(--border));
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; 
+   border-bottom: 1px solid var(--rule, var(--border));
 }
 .rb-list { list-style: none; margin: 0; padding: 0; }
 .rb-row {
   display: grid; grid-template-columns: minmax(0, 1fr) 170px;
   grid-template-areas: "meta num" "case num" "excerpt num" "label num";
-  column-gap: 48px; row-gap: 6px; align-items: center;
-  padding: 28px 0; border-bottom: 1px solid var(--rule, var(--border));
+  column-gap: var(--space-12);  align-items: center;
+  padding: var(--space-7) 0; border-bottom: 1px solid var(--rule, var(--border));
   color: inherit; text-decoration: none;
 }
 /* Case covers show only in Warm (css/warm.css); lazy, so Swiss never downloads them */
@@ -265,7 +265,7 @@ html.swiss .hero .rb { margin-top: 72px; border-top: 1px solid var(--text); }
 .rb-meta { grid-area: meta; align-self: end; font-size: 13px; line-height: 1.3; color: var(--text-dim); }
 .rb-case { grid-area: case; margin: 0; font-size: clamp(22px, 2vw, 28px); font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; color: var(--text); text-wrap: balance; transition: color .2s; }
 .rb-excerpt { grid-area: excerpt; align-self: start; font-size: 15px; line-height: 1.45; color: var(--text-mid); max-width: 46ch; }
-.rb-label { grid-area: label; align-self: start; margin-top: 6px; max-width: 44ch; font-size: 12px; line-height: 1.4; color: var(--text-dim); }
+.rb-label { grid-area: label; align-self: start;  max-width: 44ch; font-size: 12px; line-height: 1.4; color: var(--text-dim); }
 .rb-num {
   grid-area: num; justify-self: end; white-space: nowrap;
   font-size: clamp(34px, 3.4vw, 48px); font-weight: 500; line-height: 1; letter-spacing: -0.03em;
@@ -315,12 +315,12 @@ html.swiss .hero .rb { margin-top: 72px; border-top: 1px solid var(--text); }
   .rb-row {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "meta" "case" "excerpt" "num" "label";
-    column-gap: 14px; row-gap: 6px; padding: 24px 0;
+      padding: var(--space-6) 0;
   }
   .rb-case { font-size: 22px; }
   .rb-excerpt { font-size: 14px; }
-  .rb-num { font-size: 32px; justify-self: start; align-self: start; margin-top: 8px; }
-  .rb-label { align-self: start; margin-top: 2px; }
+  .rb-num { font-size: 32px; justify-self: start; align-self: start; margin-top: var(--space-2); }
+  .rb-label { align-self: start;  }
   .rb-num::after { content: none; }
 }
 @media (min-width: 641px) and (max-width: 900px) {
@@ -336,8 +336,8 @@ html.swiss .hero .rb { margin-top: 72px; border-top: 1px solid var(--text); }
   html.swiss .hero .hero-chips,
   html.swiss .hero .hero-actions,
   html.swiss .hero .hero-identity > .hero-desc { grid-column: 1; grid-row: auto; }
-  html.swiss .hero .hero-identity > .hero-desc { margin-bottom: 24px; }
-  html.swiss .hero .rb { margin-top: 40px; }
+  html.swiss .hero .hero-identity > .hero-desc { margin-bottom: var(--space-6); }
+  html.swiss .hero .rb { margin-top: var(--space-10); }
 }
 
 
@@ -358,7 +358,7 @@ html.g4 .sw {
   min-height: calc(100svh - 64px - 150px);
   position: relative;
 }
-html.swiss.g4 section.hero { padding-top: 40px; justify-content: flex-start; }
+html.swiss.g4 section.hero { padding-top: var(--space-10); justify-content: flex-start; }
 html.g4 .sw p, html.g4 .sw ol { margin: 0; }
 html.g4[lang="ru"] .sw { --fit: 0.2068; }
 html.g4 .sw-meta { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
@@ -367,7 +367,7 @@ html.g4 .sw-meta a { color: var(--text); text-decoration: underline; text-underl
 html.g4 .sw-meta a:hover { color: var(--accent); }
 html.swiss.g4 .hero .sw-name {
   grid-column: 1 / -1; align-self: center;
-  margin: 56px 0 64px;
+  margin: var(--space-14) 0 var(--space-16);
   font-family: var(--f-display); font-weight: 500;
   font-size: calc(var(--G) * var(--fit)); line-height: 0.8; letter-spacing: -0.055em;
   color: var(--text); white-space: nowrap;
@@ -421,23 +421,18 @@ html.swiss.g4 .hero .sw-lead { font-weight: 300; }
 
 /* Facts keep two lines per cell: fewer, wider columns as the screen narrows */
 @media (max-width: 1180px) and (min-width: 901px) {
-  html.g4 .sw-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  html.g4 .sw-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-4); }
 }
 @media (max-width: 560px) {
-  html.g4 .sw-meta { grid-template-columns: 1fr; row-gap: 12px; }
+  html.g4 .sw-meta { grid-template-columns: 1fr; row-gap: var(--space-3); }
 }
 @media (max-width: 900px) {
   html.g4 .sw { --cols: 2; min-height: 0; }
-  html.g4 .sw-meta { row-gap: 16px; }
+  html.g4 .sw-meta { row-gap: var(--space-4); }
   html.g4 .sw-meta p { font-size: 14px; }
-  html.swiss.g4 .hero .sw-name { margin: 40px 0 44px; }
-  html.g4 .sw-foot { row-gap: 32px; }
+  html.g4 .sw-foot { row-gap: var(--space-8); }
   html.g4 .sw-lead { grid-column: 1 / -1; }
     }
-@media (max-width: 480px) {
-      }
-@media (max-width: 640px) {
-}
 
 /* ── SECTION HEADER ── */
 .section-eyebrow {
@@ -613,7 +608,6 @@ html.swiss.g4 .hero .sw-lead { font-weight: 300; }
 
 .about-text p:last-child { margin-bottom: 0; }
 
-.about-aside {}
 
 .aside-block {
   margin-bottom: var(--space-8);
@@ -878,10 +872,10 @@ html.swiss.g4 .hero .sw-lead { font-weight: 300; }
 }
 </style>
 <link rel="stylesheet" href="css/glass.css?v=4812ed06">
-<link rel="stylesheet" href="css/swiss.css?v=44d8a808">
-<link rel="stylesheet" href="css/grid.css?v=df4cd46a">
-<link rel="stylesheet" href="css/motion.css?v=187d3120">
-<link rel="stylesheet" href="css/warm.css?v=1d7ddf99">
+<link rel="stylesheet" href="css/swiss.css?v=22223ae7">
+<link rel="stylesheet" href="css/grid.css?v=99287c41">
+<link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
+<link rel="stylesheet" href="css/warm.css?v=6e444525">
 
 <!-- ── NAV ── -->
 <nav class="nav" id="main-nav"></nav>
@@ -890,7 +884,7 @@ html.swiss.g4 .hero .sw-lead { font-weight: 300; }
 
 <!-- ── HERO ── -->
 <section class="hero">
-  <!-- Warm style (?style=warm): greeting, illustration and proof cards. Hidden in Swiss and Dusk, see css/warm.css -->
+  <!-- Warm: greeting, illustration and proof cards, see css/warm.css -->
   <div class="wm">
     <div class="wm-text">
       <h1><span lang="en" class="t-en">I untangle <span class="wm-wob">messy</span> flows until <span class="wm-hl">they make sense</span></span><span lang="ru" class="t-ru">Распутываю <span class="wm-wob">сложные</span> сценарии, пока <span class="wm-hl">они не станут понятными</span></span></h1>
@@ -906,8 +900,8 @@ html.swiss.g4 .hero .sw-lead { font-weight: 300; }
       <svg class="wm-bloom wm-bloom--b" viewBox="0 0 200 200" aria-hidden="true"><path d="M96.9 94.9C99.4 42.9 94.2 34.8 119.8 44.5C145.5 54.1 138.1 57.4 105.7 98.2Q100.0 100.0 105.8 98.7C151.2 117.7 158.5 115.0 142.3 135.4C126.0 155.7 128.5 146.1 100.0 106.0Q100.0 100.0 102.0 105.7C90.0 146.1 96.3 154.7 71.8 139.2C47.3 123.6 62.5 128.7 94.0 100.6Q100.0 100.0 94.1 100.8C46.2 78.5 31.7 77.4 52.5 55.9C73.2 34.4 76.5 47.1 100.6 94.0M100 108Q112 150 86 196" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#wm-rough)"/></svg>
       <svg class="wm-doodle wm-doodle--star" viewBox="0 0 100 100" aria-hidden="true"><g stroke="var(--doodle-star)" stroke-width="9" stroke-linecap="round"><path d="M50 8v84M8 50h84M20 20l60 60M80 20 20 80"/></g></svg>
       <img src="images/home/illustration.jpg" alt="Illustration: Anastasiia at her laptop, a ginger Abyssinian cat on the desk and a white cat asleep on her lap" data-alt-ru="Иллюстрация: Анастасия за ноутбуком, на столе рыжий абиссинец, на коленях спит белая кошка" width="1200" height="1200" fetchpriority="high" decoding="async">
-      <p class="wm-cap"><span lang="en" class="t-en">+ two cats on design review</span><span lang="ru" class="t-ru">+ два кота на дизайн-ревью</span><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 6c14 0 26 6 30 20m0 0-7-4m7 4 3-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-      <p class="wm-note"><small><span lang="en" class="t-en">currently</span><span lang="ru" class="t-ru">сейчас</span></small><span lang="en" class="t-en">open to new roles<br>· remote ·</span><span lang="ru" class="t-ru">открыта к новым<br>ролям · удалённо</span></p>
+      <p class="wm-cap"><span lang="en" class="t-en">design review with helpers</span><span lang="ru" class="t-ru">дизайн-ревью с помощниками</span><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 6c14 0 26 6 30 20m0 0-7-4m7 4 3-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+      <p class="wm-note"><span lang="en" class="t-en">open to new roles<br>· remote ·</span><span lang="ru" class="t-ru">открыта к новым<br>ролям · удалённо</span></p>
       <svg class="wm-doodle wm-doodle--rainbow" viewBox="0 0 120 64" aria-hidden="true"><path d="M6 58a54 54 0 0 1 108 0M22 58a38 38 0 0 1 76 0M38 58a22 22 0 0 1 44 0" stroke="var(--doodle-rainbow)" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
     </div>
     <div class="wm-proof">
@@ -993,10 +987,10 @@ html.swiss.g4 .hero .sw-lead { font-weight: 300; }
         <li><a class="rb-row" href="case-sber-spasibo.html">
           <span class="rb-cover"><img src="images/covers/sber-spasibo.jpg" alt="" width="1200" height="628" loading="lazy" decoding="async"></span>
           <span class="rb-meta"><span lang="en" class="t-en">SberSpasibo · 2022–2023</span><span lang="ru" class="t-ru">СберСпасибо · 2022–2023</span></span>
-          <h2 class="rb-case"><span lang="en" class="t-en">SberSpasibo: games that make bonuses worth spending</span><span lang="ru" class="t-ru">СберСпасибо: игры, ради которых тратят бонусы</span></h2>
-          <span class="rb-excerpt"><span lang="en" class="t-en">Games and tasks around bonuses, then moved to the web when the app left the stores</span><span lang="ru" class="t-ru">Игры и задания вокруг бонусов, а когда приложение пропало из сторов, перенос в веб</span></span>
-          <span class="rb-label"><span lang="en" class="t-en">bonus redemption after the Sea Treasures redesign</span><span lang="ru" class="t-ru">во столько раз чаще тратят бонусы после редизайна «Морских сокровищ»</span></span>
-          <span class="rb-num"><span lang="en" class="t-en"><span class="rb-pre">up to</span>×3</span><span lang="ru" class="t-ru"><span class="rb-pre">до</span>×3</span></span>
+          <h2 class="rb-case"><span lang="en" class="t-en">SberSpasibo: tasks from every game in one place</span><span lang="ru" class="t-ru">СберСпасибо: задания из всех игр в одном разделе</span></h2>
+          <span class="rb-excerpt"><span lang="en" class="t-en">A Games section where tasks give moves for the games. A few weeks after launch the app left the stores, so we moved to the web</span><span lang="ru" class="t-ru">Раздел «Игры», где задания дают ходы в играх. Через несколько недель после запуска приложение удалили из сторов, и мы переехали в веб</span></span>
+          <span class="rb-label"><span lang="en" class="t-en">bonus spending in Sea Treasures after the redesign</span><span lang="ru" class="t-ru">во столько раз чаще тратят бонусы в «Морских сокровищах» после редизайна</span></span>
+          <span class="rb-num">×3</span>
         </a></li>
         <li><a class="rb-row" href="case-eaveai.html">
           <span class="rb-cover"><img src="images/covers/eaveai.jpg" alt="" width="1200" height="629" loading="lazy" decoding="async"></span>

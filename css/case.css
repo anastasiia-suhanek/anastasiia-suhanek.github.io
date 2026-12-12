@@ -340,7 +340,7 @@
   font-size: 0.9em;
   transition: margin-left 0.15s;
 }
-.next-link:hover .next-arrow { margin-left: 4px; }
+.next-link:hover .next-arrow { margin-left: var(--space-1); }
 
 @media (max-width: 900px) {
   .outcome-strip .container,
@@ -648,7 +648,7 @@
 }
 .proto-label {
   position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
-  white-space: nowrap; padding: 5px 9px; border-radius: 8px;
+  white-space: nowrap;  border-radius: 8px;
   background: #1B1830; color: #fff; font: 500 11px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   letter-spacing: 0; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.25);
 }
@@ -657,7 +657,7 @@
 .proto-label--below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: #1B1830; }
 .proto.is-manual { cursor: default; }
 .proto-hint {
-  margin-top: var(--space-4); padding: 8px 14px; border-radius: var(--r-pill);
+  margin-top: var(--space-4); padding: var(--space-2) var(--space-4); border-radius: var(--r-pill);
   border: 1px solid var(--border); background: var(--bg-alt); color: var(--text-mid);
   font: inherit; font-size: var(--fs-xs); letter-spacing: var(--ls-normal); cursor: pointer;
 }
@@ -695,7 +695,7 @@
   position: fixed; z-index: 90;
   right: max(16px, env(safe-area-inset-right));
   bottom: calc(16px + env(safe-area-inset-bottom));
-  padding: 10px 14px; border: 1px solid var(--text); background: var(--bg);
+   border: 1px solid var(--text); background: var(--bg);
   font: inherit; font-size: 13px; font-weight: 500; color: var(--text); cursor: pointer;
   opacity: 0; transform: translateY(8px); pointer-events: none;
   transition: opacity .2s ease, transform .2s ease, background .15s ease, color .15s ease;
@@ -704,7 +704,6 @@
 .to-top:hover { background: var(--text); color: var(--bg); }
 .to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (min-width: 901px) { .to-top { right: 24px; bottom: 24px; } }
-@media (pointer: coarse) { .to-top { padding: 13px 16px; } }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 /* Same voice as «Jump to results ↓» – caption caps in the accent; the box stays because it floats over text */
 .to-top {
@@ -724,8 +723,8 @@ html.has-lightbox { overflow: hidden; }
   /* One screen at a readable size, the next one peeking in as the swipe cue */
   .screen-item { --shot-w: min(240px, 66vw); }
   /* Viewer: the screen fills the phone, the caption sits under it, arrows at the thumb */
-  .lightbox-stage { padding: calc(56px + env(safe-area-inset-top)) var(--space-4) calc(76px + env(safe-area-inset-bottom)); gap: var(--space-2); }
-  .lightbox-stage img { max-width: 100%; max-height: calc(100dvh - 132px - 5.5em - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border-radius: 14px; }
+  .lightbox-stage { padding: calc(var(--space-14) + env(safe-area-inset-top)) var(--space-4) calc(var(--space-20) + env(safe-area-inset-bottom)); gap: var(--space-2); }
+  .lightbox-stage img { max-width: 100%; max-height: calc(100dvh - var(--space-14) - var(--space-20) - 5.5em - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border-radius: 14px; }
   .lightbox-cap { max-width: 34ch; line-height: 1.4; }
   .lightbox-close { top: calc(var(--space-3) + env(safe-area-inset-top)); right: var(--space-3); }
   .lightbox-prev, .lightbox-next { bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); width: 52px; height: 52px; }

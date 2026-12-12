@@ -1,6 +1,6 @@
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    SWISS — second visual direction over the same markup.
-   Active only when <html class="swiss"> (set by lang.js from ?style=swiss).
+   Active on <html class="swiss">: lang.js always sets it, Warm (warm.css) is a skin on top.
    White page, one grotesque, black rules, one red accent.
    No glass, no gradients, no glow, no pills. Linked last on every page.
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -119,7 +119,7 @@ html.swiss .competitor-tag {
   letter-spacing: var(--ls-normal);
   font-size: 13px;
   font-weight: var(--fw-medium);
-  padding: 4px 9px;
+  
 }
 html.swiss .work-metric,
 html.swiss .iteration-badge {
@@ -185,7 +185,7 @@ html.swiss .nav-name:hover { color: var(--accent); }
 html.swiss .nav-seg {
   border-radius: 0;
   color: var(--text-mid);
-  padding: 6px 12px;
+  
 }
 html.swiss .nav-seg:hover { background: none; color: var(--text); }
 html.swiss .nav-seg.active {
@@ -203,13 +203,13 @@ html.swiss .back-btn {
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  padding: 6px 0;
+  
   color: var(--text);
 }
 html.swiss .nav-back:hover,
 html.swiss .back-btn:hover { background: none; color: var(--accent); }
 html.swiss .lang-toggle { background: none; border: 1px solid var(--text); border-radius: 0; padding: 0; gap: 0; }
-html.swiss .lang-toggle .lang-btn { border-radius: 0; color: var(--text); padding: 5px 8px; }
+html.swiss .lang-toggle .lang-btn { border-radius: 0; color: var(--text);  }
 html.swiss .lang-toggle .lang-btn.lang-active { background: var(--text); color: #fff; box-shadow: none; }
 @media (max-width: 640px) {
   html.swiss .nav { padding-inline: var(--gutter-sm); }
@@ -430,7 +430,7 @@ html.swiss .insight {
   border: 0;
   border-left: 3px solid var(--accent);
   border-radius: 0;
-  padding: 2px 0 2px var(--space-5);
+  
   font-family: var(--f-display);
   font-size: clamp(20px, 1.9vw, 26px);
   line-height: 1.3;
@@ -567,7 +567,7 @@ html.swiss .work-card::before {
   font-size: 15px;
   font-weight: var(--fw-medium);
   color: var(--accent);
-  padding-top: 6px;
+  
 }
 html.swiss .work-body {
   grid-area: body;
@@ -603,11 +603,11 @@ html.swiss .work-card:hover .work-title { color: var(--accent); }
 /* Facts, not buttons: chips lose their box and read as a line of metadata */
 /* Each chip carries its separator in a 24px slot to its left; the list clips its own left edge,
    so the dot of whichever chip starts a line is hidden and a wrap never leaves a dangling "·" */
-html.swiss .hero-chips { gap: 0 24px; overflow: hidden; }
+html.swiss .hero-chips { gap: 0 var(--space-6); overflow: hidden; }
 html.swiss .hero-chip {
   border: 0;
-  padding: 0 0 0 24px;
-  margin-left: -24px;
+  padding: 0 0 0 var(--space-6);
+  margin-left: calc(-1 * var(--space-6));
   font-size: 15px;
   font-weight: var(--fw-medium);
   color: var(--text-mid);
@@ -616,7 +616,7 @@ html.swiss .hero-chips .hero-chip::before {
   content: '·';
   display: inline-block;
   width: 24px;
-  margin-left: -24px;
+  margin-left: calc(-1 * var(--space-6));
   text-align: center;
   color: var(--text-dim);
 }
@@ -624,7 +624,7 @@ html.swiss .tag,
 html.swiss .competitor-tag {
   border: 0;
   background: var(--bg-alt);
-  padding: 5px 9px;
+  
 }
 
 /* Nav right side: quiet text controls instead of two black blocks */
@@ -633,15 +633,15 @@ html.swiss .nav-cta {
   background: none;
   border: 0;
   color: var(--text);
-  padding: 6px 0;
+  
   font-weight: var(--fw-medium);
 }
 html.swiss .nav-cta::after { content: ' →'; color: var(--accent); }
 html.swiss .nav-cta:hover { background: none; color: var(--accent); }
-html.swiss .lang-toggle { border: 0; gap: 2px; }
-html.swiss .lang-toggle .lang-btn { padding: 4px 2px; color: var(--text-dim); font-weight: var(--fw-medium); letter-spacing: var(--ls-caps); }
+html.swiss .lang-toggle { border: 0;  }
+html.swiss .lang-toggle .lang-btn {  color: var(--text-dim); font-weight: var(--fw-medium); letter-spacing: var(--ls-caps); }
 html.swiss .lang-toggle .lang-btn.lang-active { background: none; color: var(--text); box-shadow: none; }
-html.swiss .lang-toggle .lang-btn + .lang-btn::before { content: '/'; margin-right: 4px; color: var(--text-dim); }
+html.swiss .lang-toggle .lang-btn + .lang-btn::before { content: '/'; margin-right: var(--space-1); color: var(--text-dim); }
 
 /* Device details keep their real shapes even though Swiss squares everything else */
 html.swiss .phone-island { border-radius: 999px; }
@@ -651,53 +651,44 @@ html.swiss .proto-hot::before { border-radius: 999px; }
 html.swiss .proto-label { border-radius: 8px; }
 
 /* ━━ More air: white pages need wider margins and a slower vertical rhythm ━━ */
-html.swiss { --max-w: 1200px; --max-w-content: 820px; --gutter: 64px; }
-@media (max-width: 900px) { html.swiss { --gutter: 32px; } }
-@media (max-width: 580px) { html.swiss { --gutter: 20px; } }
+html.swiss { --max-w: 1200px; --max-w-content: 820px; --gutter: var(--space-16); }
+@media (max-width: 900px) { html.swiss { --gutter: var(--space-8); } }
+@media (max-width: 580px) { html.swiss { --gutter: var(--space-5); } }
 
 /* home */
-html.swiss .hero { padding-block: 120px 128px; }
-html.swiss .hero-inner { gap: 96px; }
-html.swiss .hero-name { margin-bottom: 40px; }
-html.swiss .hero-inner .hero-desc { margin-bottom: 36px; }
-html.swiss .hero-chips { margin-bottom: 48px; }
-html.swiss .section-work { padding-block: 128px; }
-html.swiss .work-grid { margin-top: 32px; }
+html.swiss .hero-inner { gap: var(--space-24); }
+html.swiss .hero-name { margin-bottom: var(--space-10); }
+html.swiss .hero-chips { margin-bottom: var(--space-12); }
+html.swiss .work-grid { margin-top: var(--space-8); }
 html.swiss .work-card,
-html.swiss .work-card--wide { padding: 48px 0; }
-html.swiss .section-contact { padding-block: 144px; }
-html.swiss .footer { padding-block: 40px; }
+html.swiss .work-card--wide { padding: var(--space-12) 0; }
+html.swiss .footer { padding-block: var(--space-10); }
 
 /* cases */
 html.swiss .container,
 html.swiss .container-wide { padding-inline: var(--gutter); }
-html.swiss section.hero:has(h1) { padding-block: 104px 88px; }
-html.swiss .hero h1 { margin-bottom: 36px; }
-html.swiss .hero .hero-desc { margin-bottom: 56px; }
-html.swiss .case-facts { margin-top: 56px; padding-top: 28px; row-gap: 28px; }
-html.swiss .outcome-strip { padding-block: 56px 96px; }
-html.swiss .section { padding-block: 112px; }
-html.swiss .section > .section-label { margin-bottom: 40px; }
-html.swiss .section h2 { margin-bottom: 32px; }
-html.swiss .section p { margin-bottom: 20px; }
-html.swiss .screens-scroll { margin-block: 48px; }
-html.swiss .screens-row { column-gap: 32px; }
-html.swiss .metrics { margin-top: 56px; padding-top: 32px; }
-html.swiss .phone-scene { padding-block: 96px; }
-html.swiss .insight { margin-block: 40px; }
-html.swiss .next-case { padding-block: 96px 128px; }
+html.swiss .hero .hero-desc { margin-bottom: var(--space-14); }
+html.swiss .case-facts { margin-top: var(--space-14); padding-top: var(--space-7); row-gap: var(--space-7); }
+html.swiss .outcome-strip { padding-block: var(--space-14) var(--space-24); }
+html.swiss .section > .section-label { margin-bottom: var(--space-10); }
+html.swiss .section h2 { margin-bottom: var(--space-8); }
+html.swiss .section p { margin-bottom: var(--space-5); }
+html.swiss .screens-scroll { margin-block: var(--space-12); }
+html.swiss .screens-row { column-gap: var(--space-8); }
+html.swiss .metrics { margin-top: var(--space-14); padding-top: var(--space-8); }
+html.swiss .phone-scene { padding-block: var(--space-24); }
+html.swiss .insight { margin-block: var(--space-10); }
 
 /* about */
-html.swiss .page { padding-block: 104px 160px; }
-html.swiss .about-section { column-gap: 72px; }
-html.swiss .about-section { padding-block: 72px; }
+html.swiss .about-section { column-gap: var(--space-18); }
+html.swiss .about-section { padding-block: var(--space-18); }
 
 @media (max-width: 640px) {
-  html.swiss .hero { padding-block: 72px 80px; }
-  html.swiss .section-work { padding-block: 80px; }
-  html.swiss .section { padding-block: 72px; }
-  html.swiss section.hero:has(h1) { padding-block: 64px 56px; }
-  html.swiss .section-contact { padding-block: 96px; }
+  html.swiss .hero { padding-block: var(--space-18) var(--space-20); }
+  html.swiss .section-work { padding-block: var(--space-20); }
+  html.swiss .section { padding-block: var(--space-18); }
+  html.swiss section.hero:has(h1) { padding-block: var(--space-16) var(--space-14); }
+  html.swiss .section-contact { padding-block: var(--space-24); }
 }
 
 /* All rules hairline grey — structure comes from space and the red numbers, not black lines */
@@ -735,13 +726,12 @@ html.swiss .hero-metric:hover { background: #372B87; }
 html.swiss .hero-metric-foot { border-top-color: rgba(255,255,255,0.3); }
 
 /* Tighter gap between sections: ~128px at a seam instead of ~224 */
-html.swiss .section { padding-block: 64px; }
-@media (max-width: 640px) { html.swiss .section { padding-block: 44px; } }
+html.swiss .section { padding-block: var(--space-16); }
 
 /* Emails are quoted documents — keep them at mail-client size, not body-copy size */
 html.swiss .section .mail-body p,
-html.swiss .section .mail-body li { font-size: 14px; line-height: 1.55; margin-bottom: 10px; color: #2B2840; }
-html.swiss .section .mail-body ul { margin-bottom: 10px; }
+html.swiss .section .mail-body li { font-size: 14px; line-height: 1.55; margin-bottom: var(--space-3); color: #2B2840; }
+html.swiss .section .mail-body ul { margin-bottom: var(--space-3); }
 html.swiss .section .mail-body li { margin-bottom: 0; }
 html.swiss .section .mail-body p strong { color: #1B1830; }
 html.swiss .mail-chrome { font-size: 12px; }
@@ -752,18 +742,17 @@ html.swiss .section .mails .screen-cap span,
 html.swiss .section .mails .screen-cap strong {
   font-size: var(--t-small); line-height: var(--lh-small); letter-spacing: var(--ls-normal);
 }
-html.swiss .section .mails .screen-cap { margin-top: 12px; color: var(--text-dim); font-weight: var(--fw-regular); }
-html.swiss .section .mails .screen-cap strong { display: block; margin-bottom: 2px; color: var(--text); font-weight: var(--fw-semibold); }
+html.swiss .section .mails .screen-cap { margin-top: var(--space-3); color: var(--text-dim); font-weight: var(--fw-regular); }
+html.swiss .section .mails .screen-cap strong { display: block;  color: var(--text); font-weight: var(--fw-semibold); }
 
 /* KYC research map: more air in the tree and between the tree and the findings table */
-html.swiss .kyc-map { margin-block: 72px; }
-html.swiss .mm-caption { margin-bottom: 40px; font-size: 16px; }
-html.swiss .mm { row-gap: 44px; column-gap: 56px; }
-html.swiss .mm-leaves { gap: 10px; }
+html.swiss .kyc-map { margin-block: var(--space-18); }
+html.swiss .mm-caption { margin-bottom: var(--space-10); font-size: 16px; }
+html.swiss .mm {  column-gap: var(--space-14); }
 html.swiss .mm-leaf { font-size: 15px; }
-html.swiss .mm-findings { margin-top: 80px; }
-html.swiss .mm-findings-head { padding-bottom: 16px; }
-html.swiss .mm-finding { padding-block: 22px; font-size: 16px; line-height: 1.55; gap: 40px; border-color: var(--rule, var(--border)); }
+html.swiss .mm-findings { margin-top: var(--space-20); }
+html.swiss .mm-findings-head { padding-bottom: var(--space-4); }
+html.swiss .mm-finding {  font-size: 16px; line-height: 1.55; gap: var(--space-10); border-color: var(--rule, var(--border)); }
 
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -899,21 +888,21 @@ html.swiss .mm-branch-label { font-size: var(--t-small); }
 
 /* Work index: tighter rows, smaller thumbnail so the row height follows the text */
 html.swiss .work-card,
-html.swiss .work-card--wide { padding: 28px 0; align-items: center; grid-template-columns: 56px 1fr 220px; }
+html.swiss .work-card--wide { padding: var(--space-7) 0; align-items: center; grid-template-columns: 56px 1fr 220px; }
 html.swiss .work-cover,
-html.swiss .work-card--wide .work-cover { height: 140px; padding-top: 14px; }
+html.swiss .work-card--wide .work-cover { height: 140px;  }
 html.swiss .work-cover img,
 html.swiss .work-card--wide .work-cover img { width: 72px; border-radius: 8px; }
 html.swiss .work-title,
-html.swiss .work-card--wide .work-title { margin-bottom: 8px; }
-html.swiss .work-meta { margin-top: 12px; }
-html.swiss .work-card::before { align-self: start; padding-top: 10px; }
+html.swiss .work-card--wide .work-title { margin-bottom: var(--space-2); }
+html.swiss .work-meta { margin-top: var(--space-3); }
+html.swiss .work-card::before { align-self: start;  }
 
 /* Case titles and the About headline are article titles, not posters */
 html.swiss { --t-title: clamp(40px, 4.4vw, 60px); }
 html.swiss .hero h1,
 html.swiss .about-headline { font-size: var(--t-title); line-height: 1.05; letter-spacing: var(--ls-display); }
-html.swiss .hero h1 { margin-bottom: 28px; }
+html.swiss .hero h1 { margin-bottom: var(--space-7); }
 
 /* Phone screenshots: one corner radius for every mock, scaled to its width
    like the live phone (44/324 ≈ 13%). It is always larger than the corners
@@ -929,7 +918,7 @@ html.swiss .work-cover img,
 html.swiss .work-card--wide .work-cover img { border-radius: 9px; }
 /* Platform pair: the screen stands on its own, the label is a caption */
 html.swiss .platform-card { border: 0; background: none; overflow: visible; border-radius: 0; }
-html.swiss .platform-label { border-top: 0; background: none; padding: 12px 0 0; font-size: var(--t-small); }
+html.swiss .platform-label { border-top: 0; background: none; padding: var(--space-3) 0 0; font-size: var(--t-small); }
 /* Cropped screen recording: rounded like the screens, framed on all sides */
 html.swiss .clip video { border-radius: 16px; border: 1px solid var(--border); }
 
@@ -940,25 +929,25 @@ html.swiss .clip video { border-radius: 16px; border: 1px solid var(--border); }
   html.swiss .work-card--wide {
     grid-template-columns: 32px 1fr;
     grid-template-areas: "num body" ". cover";
-    row-gap: 20px;
-    column-gap: 12px;
+    row-gap: var(--space-5);
+    column-gap: var(--space-3);
     align-items: start;
   }
   html.swiss .work-cover,
   html.swiss .work-card--wide .work-cover { width: 100%; height: 150px; }
-  html.swiss .work-meta { flex-wrap: wrap; row-gap: 4px; }
+  html.swiss .work-meta { flex-wrap: wrap; row-gap: var(--space-1); }
 }
 @media (max-width: 640px) {
   /* Feature metric: the number sits in the flow instead of floating over the caption */
-  html.swiss .hero-metric { min-height: 0; justify-content: flex-start; padding: 24px; }
+  html.swiss .hero-metric { min-height: 0; justify-content: flex-start; padding: var(--space-6); }
   html.swiss .hero-metric-num {
     position: static; transform: none;
-    font-size: 64px; line-height: 1; margin: 40px 0 24px;
+    font-size: 64px; line-height: 1; margin: var(--space-10) 0 var(--space-6);
   }
   html.swiss .hero-metric:hover .hero-metric-num { transform: none; }
 
   /* Hero facts: one per line, no dangling separators */
-  html.swiss .hero-chips { flex-direction: column; align-items: flex-start; gap: 4px; }
+  html.swiss .hero-chips { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
   html.swiss .hero-chips .hero-chip::before { content: none !important; }
 
   /* Status table: each status becomes a card; column names move into labels */
@@ -967,15 +956,14 @@ html.swiss .clip video { border-radius: 16px; border: 1px solid var(--border); }
   html.swiss .status-table tr,
   html.swiss .status-table td { display: block; width: 100%; }
   html.swiss .status-table thead { display: none; }
-  html.swiss .status-table tr { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  html.swiss .status-table tr { padding: var(--space-4) 0; border-bottom: 1px solid var(--rule); }
   html.swiss .status-table td { padding: 0; border: 0; }
-  html.swiss .status-table td:nth-child(1) { display: inline-block; width: auto; margin-right: 10px; font-size: 17px; }
+  html.swiss .status-table td:nth-child(1) { display: inline-block; width: auto;  font-size: 17px; }
   html.swiss .status-table td:nth-child(2) { display: inline-block; width: auto; vertical-align: 2px; }
   html.swiss .status-table td:nth-child(3),
-  html.swiss .status-table td:nth-child(4) { margin-top: 10px; }
   html.swiss .status-table td:nth-child(3)::before,
   html.swiss .status-table td:nth-child(4)::before {
-    display: block; margin-bottom: 2px;
+    display: block; 
     font-size: 12px; letter-spacing: var(--ls-wide); text-transform: uppercase; color: var(--text-dim);
   }
   html.swiss[lang="en"] .status-table td:nth-child(3)::before { content: 'Copy strategy'; }
@@ -988,17 +976,15 @@ html.swiss .clip video { border-radius: 16px; border: 1px solid var(--border); }
    SPACING SYSTEM — near and far. Last block on purpose: it overrides the
    ad-hoc margins above. One rule: the space inside a group is always smaller
    than the space around it, so the eye reads what belongs together.
-     s1  4   a label and its value, a heading and its subline
-     s2  8   a number and its caption, a quote and its source
-     s3 16   paragraph to paragraph, section label to its heading
-     s4 24   items in one list or row set, heading to its text
-     s5 40   text to a figure, table, quote or list inside a section
-     s6 64   sub-block to sub-block (map → findings, screen group → group)
-     s7 96   section to section
-   Phones compress only the large steps; the near ones stay as they are
+   Near steps are plain --space-* tokens (tokens.css); the far ones are
+   --rhythm-* so phones can compress them:
+     --rhythm-1 40 (32 on phones)  text to a figure, table, quote or list inside a section
+     --rhythm-2 64 (48)            sub-block to sub-block (map → findings, screen group → group)
+     --rhythm-3 96 (72)            section to section
+   In Warm the g4 block in grid.css overrides most of this with its four steps
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-html.swiss { --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px; --s7: 96px; }
-@media (max-width: 640px) { html.swiss { --s5: 32px; --s6: 48px; --s7: 72px; } }
+html.swiss { --rhythm-1: var(--space-10); --rhythm-2: var(--space-16); --rhythm-3: var(--space-24); }
+@media (max-width: 640px) { html.swiss { --rhythm-1: var(--space-8); --rhythm-2: var(--space-12); --rhythm-3: var(--space-18); } }
 
 /* Reading: a comfortable measure on desktop, a slightly smaller body on phones */
 html.swiss .section > p,
@@ -1011,32 +997,32 @@ html.swiss .hero .hero-desc { max-width: 680px; }
 }
 
 /* ── Case hero: eyebrow → title → lead → facts, then the outcomes ── */
-html.swiss .hero .hero-eyebrow { margin-bottom: var(--s3); }
-html.swiss .hero h1 { margin-bottom: var(--s4); }
+html.swiss .hero .hero-eyebrow { margin-bottom: var(--space-8); }
+html.swiss .hero h1 { margin-bottom: var(--space-24); }
 html.swiss .hero .hero-desc { margin-bottom: 0; }
-html.swiss .case-facts { margin-top: var(--s5); padding-top: var(--s4); row-gap: var(--s3); }
+html.swiss .case-facts { margin-top: var(--rhythm-1); padding-top: var(--space-24); row-gap: var(--space-8); }
 html.swiss .case-facts dt { margin-bottom: 0; line-height: 1.3; }
 html.swiss .case-facts dd { line-height: 1.45; }
-html.swiss .case-facts-wide { margin-top: 0; padding-top: var(--s4); }
-html.swiss section.hero:has(h1) { padding-bottom: var(--s6); }
-html.swiss .outcome-strip { padding-block: var(--s5) calc(var(--s7) / 2); }
-html.swiss .outcome-num { margin-bottom: var(--s2); }
+html.swiss .case-facts-wide { margin-top: 0; padding-top: var(--space-24); }
+html.swiss section.hero:has(h1) { padding-bottom: var(--rhythm-2); }
+html.swiss .outcome-strip { padding-block: var(--rhythm-1) calc(var(--rhythm-3) / 2); }
+html.swiss .outcome-num { margin-bottom: var(--space-4); }
 @media (max-width: 640px) {
   html.swiss .outcome-strip .container { row-gap: 0; }
-  html.swiss .outcome-item { padding-block: 20px; }
+  html.swiss .outcome-item { padding-block: var(--space-5); }
   html.swiss .outcome-item:first-child { padding-top: 0; }
   html.swiss .outcome-item:last-child { padding-bottom: 0; }
 }
 /* Media bands right after the outcomes sit on the section rhythm */
 html.swiss .outcome-strip:has(+ .phone-scene),
-html.swiss .outcome-strip:has(+ .video-demo) { padding-bottom: calc(var(--s7) / 2); }
+html.swiss .outcome-strip:has(+ .video-demo) { padding-bottom: calc(var(--rhythm-3) / 2); }
 html.swiss .video-demo { margin: 0; }
 
 /* ── Sections ── */
-html.swiss .section { padding-block: calc(var(--s7) / 2); }
-html.swiss .section > .section-label { margin-bottom: var(--s3); }
-html.swiss .section h2 { margin-bottom: var(--s4); }
-html.swiss .section p { margin-bottom: var(--s3); }
+html.swiss .section { padding-block: calc(var(--rhythm-3) / 2); }
+html.swiss .section > .section-label { margin-bottom: var(--space-8); }
+html.swiss .section h2 { margin-bottom: var(--space-24); }
+html.swiss .section p { margin-bottom: var(--space-8); }
 /* The last visible child adds no margin to the section padding. Plain :last-child
    misses it: the hidden twin in the other language usually comes last */
 html.swiss[lang="en"] :is(.section, .split-text, .kyc-map, .tradeoff) > :nth-last-child(1 of :not(.t-ru, script, style, noscript)),
@@ -1058,69 +1044,68 @@ html.swiss .section .clip,
 html.swiss .section .tradeoff,
 html.swiss .section .platform-split,
 html.swiss .section .before-grid,
-html.swiss .screens-scroll { margin-block: var(--s5); }
-html.swiss .section .metrics { margin-top: var(--s5); padding-top: var(--s4); }
-html.swiss .section .metrics + .tradeoff { margin-top: var(--s5); }
+html.swiss .screens-scroll { margin-block: var(--rhythm-1); }
+html.swiss .section .metrics { margin-top: var(--rhythm-1); padding-top: var(--space-24); }
+html.swiss .section .metrics + .tradeoff { margin-top: var(--rhythm-1); }
 /* A quote and its source are one unit: the source is a small caption hung under the quote text.
    The RU/EN twins sit between them in the markup, hence the second :has */
 html.swiss .insight:is(:has(+ .insight-source), :has(+ .insight + .insight-source)) { margin-bottom: 0; }
 html.swiss .section .insight-source {
-  margin: 12px 0 var(--s5) calc(3px + var(--space-5));
+  
   font-size: var(--t-small); line-height: var(--lh-small); font-weight: var(--fw-regular);
   letter-spacing: var(--ls-normal); text-transform: none; color: var(--text-dim);
 }
 /* A figure and its caption */
 html.swiss .board-figure figcaption,
-html.swiss .clip figcaption { margin-top: var(--s2); }
+html.swiss .clip figcaption { margin-top: var(--space-4); }
 /* Competitor tags are one line of metadata right under their sentence */
-html.swiss .section .competitors { margin-top: calc(var(--s3) * -0.5); }
+html.swiss .section .competitors { margin-top: calc(var(--space-8) * -0.5); }
 
 /* Steps and decisions: close inside, separated by a rule between */
-html.swiss .steps { gap: var(--s4); }
-html.swiss .step-body strong { display: block; margin-bottom: var(--s1); }
+html.swiss .steps { gap: var(--space-24); }
+html.swiss .step-body strong { display: block; margin-bottom: var(--space-2); }
 html.swiss .decisions { gap: 0; }
-html.swiss .decision { padding-block: 20px; row-gap: var(--s2); }
-html.swiss .decision h3 { margin-bottom: var(--s2); }
+html.swiss .decision { padding-block: var(--space-5); row-gap: var(--space-4); }
+html.swiss .decision h3 { margin-bottom: var(--space-4); }
 html.swiss .decision p { margin-bottom: 0; }
 
 /* Ledger and findings tables: on phones each row stacks tight, rows stay apart */
-html.swiss .ledger-row { padding-block: 20px; }
-html.swiss .mm-finding { padding-block: 20px; }
+html.swiss .ledger-row { padding-block: var(--space-5); }
+html.swiss .mm-finding { padding-block: var(--space-5); }
 @media (max-width: 640px) {
-  html.swiss .ledger-row { row-gap: var(--s1); }
-  html.swiss .mm-finding { row-gap: 6px; gap: 6px; }
+  html.swiss .ledger-row { row-gap: var(--space-2); }
 }
 
 /* Results: number → period → label read as one tile */
-html.swiss .metric-num { margin-bottom: var(--s2); }
-html.swiss .metric-delta { margin-bottom: var(--s1); }
+html.swiss .metric-num { margin-bottom: var(--space-4); }
+html.swiss .metric-delta { margin-bottom: var(--space-2); }
 @media (max-width: 640px) {
-  html.swiss .metric-tile { padding-block: 20px; }
+  html.swiss .metric-tile { padding-block: var(--space-5); }
   html.swiss .metric-tile:first-child { padding-top: 0; }
 }
 
 /* ── KYC research map: its own block on the section rhythm ── */
-html.swiss .kyc-map { margin-block: 0; padding-block: calc(var(--s7) / 2); }
-html.swiss .kyc-map > .section-label { margin-bottom: var(--s3); }
-html.swiss .mm-caption { margin-bottom: var(--s5); }
-html.swiss .mm-findings { margin-top: var(--s6); }
+html.swiss .kyc-map { margin-block: 0; padding-block: calc(var(--rhythm-3) / 2); }
+html.swiss .kyc-map > .section-label { margin-bottom: var(--space-8); }
+html.swiss .mm-caption { margin-bottom: var(--rhythm-1); }
+html.swiss .mm-findings { margin-top: var(--rhythm-2); }
 
 /* ── Screen groups: head → screens close, group → group far ── */
-html.swiss .screen-group-head { margin-top: var(--s6); padding-top: var(--s4); }
+html.swiss .screen-group-head { margin-top: var(--rhythm-2); padding-top: var(--space-24); }
 html.swiss .section + .container > .screen-group-head:first-child,
-html.swiss .container > .screen-group-head:first-child { margin-top: calc(var(--s6) - var(--s7) / 2); }
-html.swiss .screen-group-head h3 { margin-bottom: var(--s2); }
-html.swiss .screen-group-head + .slider-controls { margin-top: var(--s3); }
-html.swiss .screen-group-head ~ .screens-scroll { margin-block: var(--s4) 0; }
-html.swiss .container:has(> .screen-group-head) { padding-bottom: calc(var(--s7) / 2); }
-html.swiss .screen-cap { margin-top: 12px; }
+html.swiss .container > .screen-group-head:first-child { margin-top: calc(var(--rhythm-2) - var(--rhythm-3) / 2); }
+html.swiss .screen-group-head h3 { margin-bottom: var(--space-4); }
+html.swiss .screen-group-head + .slider-controls { margin-top: var(--space-8); }
+html.swiss .screen-group-head ~ .screens-scroll { margin-block: var(--space-24) 0; }
+html.swiss .container:has(> .screen-group-head) { padding-bottom: calc(var(--rhythm-3) / 2); }
+html.swiss .screen-cap { margin-top: var(--space-3); }
 
 /* ── Phone scene (prototype, success video) ── */
-html.swiss .phone-scene { padding-block: var(--s6); }
-html.swiss .phone-scene + .container > .section:first-child { padding-top: calc(var(--s7) / 2); }
-html.swiss .proto-hint { margin-top: var(--s4); }
-html.swiss .phone-caption { margin-top: var(--s4); }
-html.swiss .phone-caption strong { display: block; margin-bottom: var(--s2); }
+html.swiss .phone-scene { padding-block: var(--rhythm-2); }
+html.swiss .phone-scene + .container > .section:first-child { padding-top: calc(var(--rhythm-3) / 2); }
+html.swiss .proto-hint { margin-top: var(--space-24); }
+html.swiss .phone-caption { margin-top: var(--space-24); }
+html.swiss .phone-caption strong { display: block; margin-bottom: var(--space-4); }
 html.swiss .phone-caption { line-height: 1.5; }
 html.swiss .phone-caption span { display: block; line-height: 1.5; }
 @media (max-width: 640px) {
@@ -1129,52 +1114,52 @@ html.swiss .phone-caption span { display: block; line-height: 1.5; }
 }
 
 /* ── Next case ── */
-html.swiss .next-case { padding-block: calc(var(--s7) / 2) var(--s7); }
+html.swiss .next-case { padding-block: calc(var(--rhythm-3) / 2) var(--rhythm-3); }
 /* Accent, same as sub-labels: "not a chapter", and it sits above a link */
-html.swiss .next-label { margin-bottom: var(--s2); color: var(--accent); }
+html.swiss .next-label { margin-bottom: var(--space-4); color: var(--accent); }
 
 /* ── Home ── */
-html.swiss .hero-eyebrow { margin-bottom: var(--s3); }
-html.swiss .hero-name { margin-bottom: var(--s4); }
-html.swiss .hero-inner .hero-desc { margin-bottom: var(--s5); }
-html.swiss .hero-chips { margin-bottom: var(--s4); }
-html.swiss .section-work { padding-block: var(--s7) calc(var(--s7) / 2); }
+html.swiss .hero-eyebrow { margin-bottom: var(--space-8); }
+html.swiss .hero-name { margin-bottom: var(--space-24); }
+html.swiss .hero-inner .hero-desc { margin-bottom: var(--rhythm-1); }
+html.swiss .hero-chips { margin-bottom: var(--space-24); }
+html.swiss .section-work { padding-block: var(--rhythm-3) calc(var(--rhythm-3) / 2); }
 html.swiss .section-eyebrow { margin-bottom: 0; }
-html.swiss .work-grid { margin-top: var(--s4); }
+html.swiss .work-grid { margin-top: var(--space-24); }
 html.swiss .work-card,
-html.swiss .work-card--wide { padding-block: 32px; }
+html.swiss .work-card--wide { padding-block: var(--space-8); }
 html.swiss .work-title,
-html.swiss .work-card--wide .work-title { margin-bottom: var(--s2); }
-html.swiss .work-meta { margin-top: var(--s3); }
-html.swiss .section-contact { padding-block: calc(var(--s7) / 2) var(--s7); }
-html.swiss .contact-text h2 { margin-bottom: var(--s3); }
+html.swiss .work-card--wide .work-title { margin-bottom: var(--space-4); }
+html.swiss .work-meta { margin-top: var(--space-8); }
+html.swiss .section-contact { padding-block: calc(var(--rhythm-3) / 2) var(--rhythm-3); }
+html.swiss .contact-text h2 { margin-bottom: var(--space-8); }
 html.swiss .contact-text p { margin-bottom: 0; }
-html.swiss .contact-link { padding-block: 20px; }
-html.swiss .contact-link-label { margin-bottom: var(--s1); }
+html.swiss .contact-link { padding-block: var(--space-5); }
+html.swiss .contact-link-label { margin-bottom: var(--space-2); }
 @media (max-width: 640px) {
-  html.swiss .hero { padding-block: var(--s6) var(--s7); }
-  html.swiss .hero-inner { gap: var(--s6); }
+  html.swiss .hero { padding-block: var(--rhythm-2) var(--rhythm-3); }
+  html.swiss .hero-inner { gap: var(--rhythm-2); }
   html.swiss .work-card,
-  html.swiss .work-card--wide { padding-block: var(--s4); }
-  html.swiss .contact-inner { gap: var(--s5); }
+  html.swiss .work-card--wide { padding-block: var(--space-24); }
+  html.swiss .contact-inner { gap: var(--rhythm-1); }
 }
 
 /* ── About ── */
-html.swiss .page-eyebrow { margin-bottom: var(--s3); }
-html.swiss .about-header { margin-bottom: var(--s6); }
-html.swiss .about-section { padding-block: calc(var(--s7) / 2); }
-html.swiss .info-text p { margin-bottom: var(--s3); }
-html.swiss .belief-item { padding-block: var(--s4); }
+html.swiss .page-eyebrow { margin-bottom: var(--space-8); }
+html.swiss .about-header { margin-bottom: var(--rhythm-2); }
+html.swiss .about-section { padding-block: calc(var(--rhythm-3) / 2); }
+html.swiss .info-text p { margin-bottom: var(--space-8); }
+html.swiss .belief-item { padding-block: var(--space-24); }
 html.swiss .belief-item:first-child { padding-top: 0; }
 html.swiss .belief-item:last-child { padding-bottom: 0; }
-html.swiss .tags-grid--after { margin-top: var(--s4); }
+html.swiss .tags-grid--after { margin-top: var(--space-24); }
 @media (max-width: 640px) {
-  html.swiss .about-section > .section-label { margin-bottom: var(--s4); }
-  html.swiss .about-header { gap: var(--s5); }
+  html.swiss .about-section > .section-label { margin-bottom: var(--space-24); }
+  html.swiss .about-header { gap: var(--rhythm-1); }
 }
 
 /* ── About · principles: a numbered rule, then one line of why ── */
-html.swiss .belief-item { grid-template-columns: 72px 1fr; column-gap: var(--s4); padding-block: var(--s5); align-items: baseline; }
+html.swiss .belief-item { grid-template-columns: 72px 1fr; column-gap: var(--space-24); padding-block: var(--rhythm-1); align-items: baseline; }
 html.swiss .belief-item:first-child { padding-top: 0; }
 html.swiss .belief-item:last-child { padding-bottom: 0; }
 html.swiss .belief-num {
@@ -1185,11 +1170,11 @@ html.swiss .belief-num {
 html.swiss .belief-title {
   font-family: var(--f-display); font-size: var(--t-h3); font-weight: var(--fw-medium);
   line-height: var(--lh-head); letter-spacing: var(--ls-tight); color: var(--text);
-  margin: 0 0 var(--s2); text-wrap: balance;
+  margin: 0 0 var(--space-4); text-wrap: balance;
 }
 html.swiss .belief-note { font-size: var(--t-body); line-height: var(--lh-read); color: var(--text-mid); margin: 0; max-width: 56ch; }
 @media (max-width: 580px) {
-  html.swiss .belief-item { grid-template-columns: 1fr; row-gap: var(--s3); }
+  html.swiss .belief-item { grid-template-columns: 1fr; row-gap: var(--space-8); }
   html.swiss .belief-num { font-size: 32px; }
 }
 
@@ -1210,17 +1195,17 @@ html.swiss .outcome-item,
 html.swiss .metric-tile { border-left: 0; border-top: 0; }
 /* No dividers: the row spans the container in equal columns, labels wrap inside their own column */
 html.swiss .outcome-strip .container,
-html.swiss .metrics { column-gap: var(--s5); }
+html.swiss .metrics { column-gap: var(--rhythm-1); }
 @media (min-width: 901px) {
   html.swiss .outcome-strip .container,
   html.swiss .metrics { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 }
 html.swiss .outcome-item,
 html.swiss .metric-tile { padding-inline: 0; }
-html.swiss .outcome-meta { display: block; margin-top: 4px; color: var(--text-dim); }
+html.swiss .outcome-meta { display: block; margin-top: var(--space-1); color: var(--text-dim); }
 html.swiss .outcome-label,
 html.swiss .metric-label { text-wrap: balance; }
-html.swiss .section .metrics { margin-bottom: var(--s5); }
+html.swiss .section .metrics { margin-bottom: var(--rhythm-1); }
 
 html.swiss .phone-scene,
 html.swiss .video-demo,
@@ -1258,8 +1243,8 @@ html.swiss .next-link .next-arrow { font-size: 0.85em; }
                  principles, goals: a 13px/600 accent tabular number in one gutter (--num-col + --num-gap),
                  sitting on the first baseline of the item's title
    L3 · point    unnumbered points: an en dash in --text-dim at text size, hanging; accent stays with numbers */
-html.swiss { --num-col: 40px; --num-gap: 16px; }
-@media (max-width: 580px) { html.swiss { --num-col: 28px; --num-gap: 12px; } }
+html.swiss { --num-col: 40px; --num-gap: var(--space-4); }
+@media (max-width: 580px) { html.swiss { --num-col: 28px; --num-gap: var(--space-3); } }
 
 /* L2 · the number */
 html.swiss .work-card::before,
@@ -1299,17 +1284,17 @@ html.swiss .section > .section-label::before { font-variant-numeric: tabular-num
 html.swiss .page-eyebrow::before,
 html.swiss .hero-eyebrow::before { width: 28px; }
 /* Inset blocks – quote, trade-off, the About note – put their text on one inset: rule + padding = 24px */
-html.swiss { --inset: 24px; }
-html.swiss .insight { border-left-width: 3px; padding-left: calc(var(--inset) - 3px); }
+html.swiss { --inset: var(--space-6); }
+html.swiss .insight { border-left-width: 3px;  }
 html.swiss .tradeoff { padding-left: var(--inset); padding-right: var(--inset); }
-html.swiss .info-looking { border-left-width: 3px; padding-left: calc(var(--inset) - 3px); }
+html.swiss .info-looking { border-left-width: 3px;  }
 html.swiss .section .insight-source { margin-left: var(--inset); }
 /* Inline clips sit flush left on the text column like everything else, caption included */
 html.swiss .clip video { margin: 0; }
 html.swiss .clip figcaption { text-align: left; }
 /* Slider arrows belong to their strip: one tight gap, never the 40px between blocks */
 html.swiss .section .slider-controls + .screens-scroll,
-html.swiss .slider-controls + .screens-scroll { margin-top: 16px; }
+html.swiss .slider-controls + .screens-scroll { margin-top: var(--space-4); }
 
 /* ━━ Phones ━━ */
 /* The longest title word («KYC‑верификация:», non-breaking hyphen) is ~9.2 ems in Inter Text: never let it run off screen */
@@ -1324,17 +1309,17 @@ html.swiss .slider-controls + .screens-scroll { margin-top: 16px; }
 }
 /* Touch: small inline links and toggles get a ~44px hit area without changing how they look */
 @media (pointer: coarse) {
-  html.swiss .lang-btn { padding: 12px 8px !important; margin: -12px -4px; }
-  html.swiss .lang-btn:first-child { margin-left: -8px; }
-  html.swiss .nav-sheet-lang { padding-left: 12px; }
+  html.swiss .lang-btn { padding: var(--space-3) var(--space-2) !important; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-1)); }
+  html.swiss .lang-btn:first-child { margin-left: calc(-1 * var(--space-2)); }
+  html.swiss .nav-sheet-lang { padding-left: var(--space-3); }
   html.swiss .eyebrow-jump { border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   html.swiss .eyebrow-jump,
   html.swiss .board-figure a,
   html.swiss figcaption a,
-  html.swiss .screen-cap a { display: inline-block; padding-block: 14px; margin-block: -14px; }
+  html.swiss .screen-cap a { display: inline-block; padding-block: var(--space-4); margin-block: calc(-1 * var(--space-4)); }
   html.swiss .nav-links .nav-seg { min-height: 48px; display: flex; align-items: center; }
   html.swiss .nav-actions .nav-seg { min-height: 0; }
-  html.swiss .nav-name { padding-block: 11px; margin-block: -11px; }
+  html.swiss .nav-name { padding-block: var(--space-3); margin-block: calc(-1 * var(--space-3)); }
 }
 
 /* Home covers on phones: the screens were 96px wide – big enough to tell apart, too small to read as UI */
@@ -1346,4 +1331,4 @@ html.swiss .slider-controls + .screens-scroll { margin-top: 16px; }
 }
 /* Touch hint under the first strip of screens (case.js): a caption, not body text */
 html.swiss p.screens-hint,
-html.swiss .section p.screens-hint { margin: -16px 0 var(--s5); font-size: var(--t-small); line-height: 1.4; color: var(--text-dim); }
+html.swiss .section p.screens-hint { margin: calc(-1 * var(--space-4)) 0 var(--rhythm-1); font-size: var(--t-small); line-height: 1.4; color: var(--text-dim); }

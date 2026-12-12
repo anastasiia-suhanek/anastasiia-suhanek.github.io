@@ -1,4 +1,4 @@
-/* Onest (variable 400–800) and Pangolin (400) for the Warm style, self-hosted like Inter */
+/* Onest (variable 400–800) and Chickpeas (400) for the Warm style, self-hosted like Inter */
 /* Onest · cyrillic */
 @font-face {
   font-family: 'Onest';
@@ -26,30 +26,13 @@
   src: url(onest-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Pangolin · cyrillic */
+/* Chickpeas by Roland Huse (2014), free for personal and commercial use per the font's licence field.
+   One file: Latin + Cyrillic subset of her Chickpeas-Regular.ttf. No arrows, «», dashes or middle dot: those fall back to Onest.
+   Replaced Pangolin 2026-12-12; the pangolin-*.woff2 files stay in fonts/ for a rollback, build.py ships only what CSS references */
 @font-face {
-  font-family: 'Pangolin';
+  font-family: 'Chickpeas';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(pangolin-cyrillic.woff2) format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* Pangolin · latin-ext */
-@font-face {
-  font-family: 'Pangolin';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(pangolin-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Pangolin · latin */
-@font-face {
-  font-family: 'Pangolin';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(pangolin-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url(chickpeas.woff2) format('woff2');
 }

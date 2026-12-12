@@ -17,7 +17,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/inter.css?v=25d99c35">
-<link rel="stylesheet" href="fonts/warm.css?v=dbc58f1b">
+<link rel="stylesheet" href="fonts/warm.css?v=dff1e4d2">
+<link rel="stylesheet" href="css/tokens.css?v=2ec0338a">
 <script>
 /* One CV, two languages: opens in the language the visitor chose on the site */
 (function () {
@@ -26,14 +27,8 @@
   var lang = q || saved || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
   if (lang !== 'ru') lang = 'en';
   document.documentElement.lang = lang;
-  // Same modular-grid layout as the site: on by default, ?grid=0 shows the previous layout for this tab
-  var gridOff = false;
-  try {
-    var g = location.search.match(/[?&]grid(=0)?\b/);
-    if (g) g[1] ? sessionStorage.setItem('grid', '0') : sessionStorage.removeItem('grid');
-    gridOff = sessionStorage.getItem('grid') === '0';
-  } catch (e) {}
-  if (!gridOff) document.documentElement.classList.add('g4');
+  // Same modular-grid layout as the site, the only one since the style switcher was removed
+  document.documentElement.classList.add('g4');
   document.title = lang === 'ru' ? 'Анастасия Суханек — резюме' : 'Anastasiia Sukhanek – CV';
   // The description meta comes after this script: switch it once the head is parsed, and on every toggle
   function desc(l) {
@@ -72,15 +67,15 @@
 html { background: var(--bg); }
 body {
   font-family: var(--f); font-size: var(--t-body); line-height: 1.55; color: var(--text);
-  background: var(--bg); padding-inline: 24px; -webkit-font-smoothing: antialiased;
+  background: var(--bg); padding-inline: var(--space-6); -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
 ::selection { background: var(--accent); color: #fff; }
 
-.doc { max-width: 900px; margin: 0 auto; padding-block: 40px 72px; }
+.doc { max-width: 900px; margin: 0 auto; padding-block: var(--space-10) var(--space-18); }
 
 /* top bar: back to the site + print */
-.print-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 56px; }
+.print-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-14); }
 .cv-back { font-size: 14px; font-weight: 500; color: var(--text); }
 .cv-back:hover { color: var(--accent); }
 .print-btn {
@@ -92,67 +87,65 @@ a { color: inherit; text-decoration: none; }
 
 /* header */
 .cv-header {
-  display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end;
-  padding-bottom: 32px; margin-bottom: 40px; border-bottom: 1px solid var(--rule);
+  display: grid; grid-template-columns: 1fr auto; gap: var(--space-8); align-items: end;
+  padding-bottom: var(--space-8); margin-bottom: var(--space-10); border-bottom: 1px solid var(--rule);
 }
-.name { font-size: var(--t-name); font-weight: 500; letter-spacing: -0.035em; line-height: 1; margin-bottom: 12px; }
+.name { font-size: var(--t-name); font-weight: 500; letter-spacing: -0.035em; line-height: 1; margin-bottom: var(--space-3); }
 .role-tag { font-size: var(--t-small); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.contact-block { list-style: none; display: flex; flex-direction: column; gap: 3px; align-items: flex-end; }
+.contact-block { list-style: none; display: flex; flex-direction: column; align-items: flex-end; }
 .contact-block li { font-size: var(--t-small); color: var(--text-dim); line-height: 1.5; }
 .contact-block a { color: var(--text); }
 .contact-block a:hover { color: var(--accent); }
 
 /* two columns */
-.cv-body { display: grid; grid-template-columns: 200px 1fr; gap: 0 56px; }
-.sidebar { display: flex; flex-direction: column; gap: 36px; }
-.main { display: flex; flex-direction: column; gap: 40px; }
+.cv-body { display: grid; grid-template-columns: 200px 1fr; gap: 0 var(--space-14); }
+.sidebar { display: flex; flex-direction: column; }
+.main { display: flex; flex-direction: column; gap: var(--space-10); }
 
 .sec-label {
   font-size: var(--t-small); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text);
-  padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--rule);
+  margin-bottom: var(--space-4); border-bottom: 1px solid var(--rule);
 }
 
 /* sidebar */
-.skill-row { margin-bottom: 14px; }
-.skill-row:last-child { margin-bottom: 0; }
-.skill-cat { font-size: var(--t-small); font-weight: 500; color: var(--text-dim); margin-bottom: 3px; }
+.skill-cat { font-size: var(--t-small); font-weight: 500; color: var(--text-dim); }
 .skill-items { font-size: var(--t-small) !important; color: var(--text); line-height: 1.7 !important; }
-.edu { margin-bottom: 12px; }
+.edu { margin-bottom: var(--space-3); }
 .edu:last-child { margin-bottom: 0; }
 .edu-org { font-size: var(--t-small); font-weight: 600; line-height: 1.4; }
 .edu-detail { font-size: var(--t-small); color: var(--text-dim); line-height: 1.5; }
-.lang-row { display: flex; justify-content: space-between; gap: 8px; font-size: var(--t-small); padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.lang-row { display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--t-small); border-bottom: 1px solid var(--rule); }
 .lang-row:last-child { border-bottom: 0; }
 .lang-level { color: var(--text-dim); text-align: right; }
 
 /* main */
 .summary { font-size: 16px; line-height: 1.6; color: var(--text); }
-.job { padding-bottom: 32px; margin-bottom: 32px; border-bottom: 1px solid var(--rule); }
+.job { padding-bottom: var(--space-8); margin-bottom: var(--space-8); border-bottom: 1px solid var(--rule); }
 .job:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
-.job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.job-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-1); }
 .job-co { font-size: var(--t-h3); font-weight: 600; letter-spacing: -0.01em; }
-.job-dates { font-size: var(--t-small); color: var(--text-dim); white-space: nowrap; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+.job-dates { font-size: var(--t-small); color: var(--text-dim); white-space: nowrap; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: var(--space-2); }
 .badge-now { font-size: var(--t-small); font-weight: 600; color: var(--accent); }
 .badge-now::before { content: '● '; font-size: 8px; vertical-align: 2px; }
-.job-title { font-size: var(--t-small); color: var(--text-mid); margin-bottom: 14px; }
-.bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
-.bullets li { font-size: var(--t-body); padding-left: 18px; position: relative; color: var(--text-mid); line-height: 1.55; }
+.job-title { font-size: var(--t-small); color: var(--text-mid); }
+.bullets { list-style: none; display: flex; flex-direction: column; }
+.bullets li { font-size: var(--t-body); position: relative; color: var(--text-mid); line-height: 1.55; }
 .bullets li::before { content: '–'; position: absolute; left: 0; color: var(--text-dim); }
-.outcomes { border-left: 2px solid var(--accent); padding: 2px 0 2px 16px; }
-.outcomes-hd { font-size: var(--t-small); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); margin-bottom: 10px; }
-.outcomes-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.outcomes { border-left: 2px solid var(--accent); padding: 0 0 0 var(--space-4); }
+.outcomes-hd { font-size: var(--t-small); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+.outcomes-list { list-style: none; display: flex; flex-direction: column; }
 .outcomes-list li { font-size: var(--t-body); color: var(--text); line-height: 1.5; }
 .m { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
 
 /* language: only the document in the current language is shown and printed */
 html[lang="ru"] .doc[data-lang="en"],
 html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
-.bar-right { display: flex; align-items: center; gap: 24px; }
-.cv-lang { display: flex; gap: 2px; font-size: 14px; }
-.cv-lang button { font: 500 14px var(--f); color: var(--text-dim); background: none; border: 0; padding: 0 2px; cursor: pointer; letter-spacing: 0.02em; }
-.cv-lang button + button::before { content: '/'; margin-right: 8px; color: var(--text-dim); }
+.bar-right { display: flex; align-items: center; gap: var(--space-6); }
+.cv-lang { display: flex; font-size: 14px; }
+.cv-lang button { font: 500 14px var(--f); color: var(--text-dim); background: none; border: 0; padding: 0 var(--space-1); cursor: pointer; letter-spacing: 0.02em; }
+.cv-lang button + button::before { content: '/'; margin-right: var(--space-2); color: var(--text-dim); }
 /* The slash belongs to the gap: equal space on both sides of it */
-.cv-lang button + button { padding-left: 0 !important; }
+.cv-lang button + button { padding-left: 0; }
 .cv-lang button.is-on { color: var(--text); }
 /* Hover only where there is a pointer: on touch the tapped language must not stay tinted */
 @media (hover: hover) { .cv-lang button:not(.is-on):hover { color: var(--accent); } }
@@ -160,16 +153,15 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
 .cv-back, .print-btn, .cv-lang { white-space: nowrap; }
 
 @media (pointer: coarse) {
-  .contact-block a, .cv-back, .print-btn, .cv-lang button { display: inline-block; padding-block: 12px; margin-block: -12px; }
-  .cv-lang button { padding-inline: 8px; }
+  .contact-block a, .cv-back, .print-btn, .cv-lang button { display: inline-block; padding-block: var(--space-3); margin-block: calc(-1 * var(--space-3)); }
+  .cv-lang button { padding-inline: var(--space-2); }
 }
 @media (max-width: 680px) {
-  body { padding-inline: 20px; }
-  .print-bar { margin-bottom: 40px; }
-  .cv-header { grid-template-columns: 1fr; align-items: start; gap: 20px; }
+  .print-bar { margin-bottom: var(--space-10); }
+  .cv-header { grid-template-columns: 1fr; align-items: start; gap: var(--space-5); }
   .contact-block { align-items: flex-start; }
   .cv-body { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { order: 2; padding-top: 40px; margin-top: 40px; border-top: 1px solid var(--rule); }
+  .sidebar { order: 2; padding-top: var(--space-10); margin-top: var(--space-10); border-top: 1px solid var(--rule); }
   .name { font-size: 34px; }
 }
 
@@ -181,11 +173,20 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
   .print-bar { display: none; }
   .cv-header { margin-bottom: 22px; padding-bottom: 18px; break-after: avoid; }
   .name { font-size: 28pt; }
-  .cv-body { gap: 0 32px; grid-template-columns: 170px 1fr; }
-  .main { gap: 24px; }
+  .cv-body { gap: 0 var(--space-8); grid-template-columns: 170px 1fr; }
+  .main { gap: var(--space-6); }
   .sidebar { gap: 22px; }
   .job { padding-bottom: 18px; margin-bottom: 18px; }
   .job-top, .job-title, .outcomes-hd { break-after: avoid; }
+  /* Print-only rhythm, in px on purpose: the PDF is tuned to two A4 pages, not to the screen scale */
+  .skill-row { margin-bottom: 14px; }
+  .skill-row:last-child { margin-bottom: 0; }
+  .skill-cat { margin-bottom: 3px; }
+  .lang-row { padding: 6px 0; }
+  .bullets li { padding-left: 18px; }
+  .outcomes { padding-block: 2px; }
+  .outcomes-hd { margin-bottom: 10px; }
+  .contact-block { gap: 3px; }
   .bullets li, .outcomes-list li { break-inside: avoid; }
   .sidebar section, .edu, .skill-row { break-inside: avoid; }
   .sec-label { break-after: avoid; }
@@ -194,14 +195,14 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
   .outcomes-list { gap: 3px; }
   .summary { font-size: 9.5pt; line-height: 1.5; }
   body { font-size: 9.5pt; line-height: 1.45; }
-  .job-title { margin-bottom: 8px; }
+  .job-title { margin-bottom: var(--space-2); }
   .sec-label { margin-bottom: 10px; padding-bottom: 6px; }
   .skill-items, .edu-org, .edu-detail, .lang-row, .skill-cat { font-size: 8.5pt !important; }
   /* Russian runs ~12% longer: tighten the rhythm so it fits the same two pages */
   html[lang="ru"] .job { padding-bottom: 14px; margin-bottom: 14px; }
   html[lang="ru"] .bullets li, html[lang="ru"] .outcomes-list li { line-height: 1.34; }
-  html[lang="ru"] .bullets { gap: 2px; margin-bottom: 8px; }
-  html[lang="ru"] .main { gap: 20px; }
+  html[lang="ru"] .bullets { gap: 2px; margin-bottom: var(--space-2); }
+  html[lang="ru"] .main { gap: var(--space-5); }
 }
 
 /* ━━ Modular grid on screen (html.g4, same preview as the site). Print keeps the compact two-page layout ━━
@@ -213,24 +214,24 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
   /* The name fills the grid: width-to-size ratio of each language's name at weight 800, tracking −0.05em (measured) */
   html.g4 { --name-fit: 0.1106; }
   html.g4[lang="ru"] { --name-fit: 0.1129; }
-  html.g4 body { padding-inline: 64px; }
-  html.g4 .doc { max-width: 1072px; padding-block: 24px 96px; }
+  html.g4 body { padding-inline: var(--space-16); }
+  html.g4 .doc { max-width: 1072px; padding-block: var(--space-6) var(--space-24); }
   html.g4 .cv-header,
-  html.g4 .cv-body { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; }
-  html.g4 .print-bar { display: flex; justify-content: space-between; align-items: center; height: 40px; margin-bottom: 72px; }
-  html.g4 .print-bar .bar-right { display: flex; align-items: center; gap: 32px; }
+  html.g4 .cv-body { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-6); }
+  html.g4 .print-bar { display: flex; justify-content: space-between; align-items: center; height: 40px; margin-bottom: var(--space-18); }
+  html.g4 .print-bar .bar-right { display: flex; align-items: center; gap: var(--space-8); }
 
   /* Header: the name across all four columns, contacts as a row of cells under a black rule */
-  html.g4 .cv-header { align-items: start; padding-bottom: 0; margin-bottom: 72px; border-bottom: 0; row-gap: 0; }
+  html.g4 .cv-header { align-items: start; padding-bottom: 0; margin-bottom: var(--space-18); border-bottom: 0; row-gap: 0; }
   html.g4 .cv-header > div { grid-column: 1 / -1; }
   html.g4 .name {
     font-size: calc(min(100vw - 128px, 1072px) * var(--name-fit)); font-weight: 800; letter-spacing: -0.05em; line-height: 0.86;
-    white-space: nowrap; margin-bottom: 20px;
+    white-space: nowrap; margin-bottom: var(--space-5);
   }
-  html.g4 .role-tag { font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text); margin-bottom: 40px; }
+  html.g4 .role-tag { font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text); }
   html.g4 .contact-block {
-    grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 4px;
-    border-top: 1px solid var(--text); padding-top: 16px; align-items: start;
+    grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: var(--space-1);
+    border-top: 1px solid var(--text); padding-top: var(--space-4); align-items: start;
   }
   html.g4 .contact-block li { font-size: 15px; line-height: 1.4; color: var(--text); }
   /* Contacts fill the columns top-down, two per cell; the location takes the last cell */
@@ -240,30 +241,30 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
 
   /* Body: sidebar is column 1, experience runs across 2–4; every section opens under a black rule */
   html.g4 .cv-body { row-gap: 0; }
-  html.g4 .sidebar { grid-column: 1; gap: 48px; }
-  html.g4 .main { grid-column: 2 / -1; gap: 56px; }
+  html.g4 .sidebar { grid-column: 1; gap: var(--space-12); }
+  html.g4 .main { grid-column: 2 / -1; gap: var(--space-14); }
   html.g4 .sec-label {
     font-size: 13px; letter-spacing: 0.06em; border-bottom: 0; border-top: 1px solid var(--text);
-    padding: 12px 0 0; margin-bottom: 20px;
+    
   }
   html.g4 .skill-cat, html.g4 .skill-items, html.g4 .edu-org, html.g4 .edu-detail, html.g4 .lang-row { font-size: 14px !important; }
   html.g4 .summary { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.35; letter-spacing: -0.01em; max-width: 34em; }
-  html.g4 .job { padding-bottom: 40px; margin-bottom: 40px; }
+  html.g4 .job { padding-bottom: var(--space-10); margin-bottom: var(--space-10); }
   html.g4 .job-co { font-size: clamp(24px, 2.2vw, 30px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
   html.g4 .job-dates { font-size: 14px; }
-  html.g4 .job-title { font-size: 15px; margin: 6px 0 18px; }
+  html.g4 .job-title { font-size: 15px; }
   html.g4 .bullets li { font-size: 15px; }
-  html.g4 .outcomes { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 14px; }
+  html.g4 .outcomes { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
   html.g4 .outcomes-hd { font-size: 13px; }
   html.g4 .outcomes-list li { font-size: 15px; }
 }
 @media screen and (min-width: 681px) and (max-width: 1000px) {
-  html.g4 body { padding-inline: 32px; }
+  html.g4 body { padding-inline: var(--space-8); }
   html.g4 .name { font-size: calc((100vw - 64px) * var(--name-fit)); }
   /* Tablet: two columns filled row by row – the desktop 4-column flow put the email under LinkedIn */
-  html.g4 .contact-block { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-flow: row; column-gap: 24px; }
-  html.g4 .contact-block li:last-child { grid-column: 1 / -1; grid-row: auto; margin-top: 4px; }
-  html.g4 .sidebar { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; order: 2; margin-top: 56px; }
+  html.g4 .contact-block { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-flow: row; column-gap: var(--space-6); }
+  html.g4 .contact-block li:last-child { grid-column: 1 / -1; grid-row: auto; margin-top: var(--space-1); }
+  html.g4 .sidebar { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-6); order: 2; margin-top: var(--space-14); }
   html.g4 .main { grid-column: 1 / -1; }
 }
 @media screen and (max-width: 680px) {
@@ -272,13 +273,13 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
   html.g4 .name { white-space: normal; }
   /* The first section already opens with a black rule: no second, grey one under the header */
   html.g4 .cv-header { border-bottom: 0; padding-bottom: 0; }
-  html.g4 .role-tag { font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text); margin-top: 8px; }
+  html.g4 .role-tag { font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text); }
   html.g4 .contact-block a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  html.g4 .sec-label { border-bottom: 0; border-top: 1px solid var(--text); padding: 12px 0 0; }
+  html.g4 .sec-label { border-bottom: 0; border-top: 1px solid var(--text); }
   /* Long RU words must wrap on a 320px screen, not push the page sideways */
   html.g4 :is(.skill-items, .bullets li, .summary) { overflow-wrap: break-word; }
   /* A long company name + dates don't fit one 280px line: dates drop under the name */
-  html.g4 .job-top { flex-wrap: wrap; row-gap: 2px; }
+  html.g4 .job-top { flex-wrap: wrap; }
   /* The sidebar's grey rule sat 40px above the black rule of its first section: keep only the black one */
   html.g4 .sidebar { border-top: 0; padding-top: 0; }
 }
@@ -293,7 +294,7 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
 }
 /* Small phones: back link, EN/RU and Download PDF stay on one line each instead of wrapping into two */
 @media screen and (max-width: 480px) {
-  .bar-right { gap: 16px; }
+  .bar-right { gap: var(--space-4); }
   .pb-word { display: none; }
   html.g4 .summary { font-size: 18px !important; }
 }
@@ -302,65 +303,64 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
 @media screen {
   html .print-bar, html.g4 .print-bar {
     position: sticky; top: 0; z-index: 50; height: 64px;
-    margin: 0 calc(50% - 50vw) 56px; padding: 0 calc(50vw - 50%);
+    margin: 0 calc(50% - 50vw) var(--space-14); padding: 0 calc(50vw - 50%);
     background: var(--bg); border-bottom: 1px solid var(--rule);
   }
   html.g4 .print-bar .cv-back, html .print-bar .cv-back { font-size: 20px !important; font-weight: 800 !important; letter-spacing: -0.035em; line-height: 1; }
   .doc { padding-top: 0 !important; }
 }
 @media screen and (max-width: 680px) {
-  html .print-bar, html.g4 .print-bar { margin-bottom: 40px; }
+  html .print-bar, html.g4 .print-bar { margin-bottom: var(--space-10); }
   html.g4 .print-bar .cv-back, html .print-bar .cv-back { font-size: 18px !important; }
 }
 /* 320px: wordmark + EN/RU + PDF ran 15px past the edge */
 @media screen and (max-width: 360px) {
   html.g4 .print-bar .cv-back, html .print-bar .cv-back { font-size: 16px !important; }
-  .bar-right { gap: 12px; }
+  .bar-right { gap: var(--space-3); }
 }
 
-/* ━━ Spacing on screen: the site's four steps (print keeps its own) ━━
-   s1 8 inside an item · s2 16 between items · s3 32 between groups, page margin, column gap · s4 96 between sections; page margin 24 on phones */
+/* ━━ Spacing on screen: the site's --space-* scale from css/tokens.css (print keeps its own px) ━━
+   8 inside an item · 16 between items · 32 between groups, page margin, column gap · 96 between sections; page margin 24 on phones */
 @media screen {
-  html.g4 { --s1: 8px; --s2: 16px; --s3: 32px; --s4: 96px; }
-  html.g4 body { padding-inline: var(--s3) !important; }
-  html.g4 .doc { padding-bottom: var(--s4) !important; }
-  html.g4 .print-bar, html .print-bar { margin-bottom: var(--s3) !important; }
-  html.g4 .bar-right { gap: var(--s3); }
-  html.g4 .cv-header { margin-bottom: var(--s4) !important; column-gap: var(--s3) !important; }
-  html.g4 .cv-body, html.g4 .contact-block { column-gap: var(--s3) !important; }
-  html.g4 .name { margin-bottom: var(--s2) !important; }
-  html.g4 .role-tag { margin: 0 0 var(--s3) !important; }
-  html.g4 .contact-block { padding-top: var(--s2) !important; row-gap: var(--s1) !important; }
-  html.g4 .main, html.g4 .sidebar { gap: var(--s4) !important; }
-  html.g4 .sec-label { padding: var(--s2) 0 0 !important; margin-bottom: var(--s2) !important; }
-  html.g4 .job { padding-bottom: var(--s3) !important; margin-bottom: var(--s3) !important; }
-  html.g4 .job:last-child { padding-bottom: 0 !important; margin-bottom: 0 !important; }
-  html.g4 .job-top { margin-bottom: 0 !important; column-gap: var(--s2) !important; row-gap: 0 !important; }
-  html.g4 .job-title { margin: var(--s1) 0 var(--s2) !important; }
-  html.g4 .bullets { gap: var(--s1) !important; margin-bottom: var(--s2) !important; }
-  html.g4 .outcomes { padding-top: var(--s2) !important; }
-  html.g4 .outcomes-hd { margin-bottom: var(--s1) !important; }
-  html.g4 .outcomes-list { gap: var(--s1) !important; }
-  html.g4 .skill-row, html.g4 .edu { margin-bottom: var(--s2) !important; }
-  html.g4 .skill-row:last-child, html.g4 .edu:last-child { margin-bottom: 0 !important; }
-  html.g4 .skill-cat { margin-bottom: 0 !important; }
-  html.g4 .lang-row { padding-block: var(--s1) !important; }
+  html.g4 body { padding-inline: var(--space-8); }
+  html.g4 .doc { padding-bottom: var(--space-24); }
+  html.g4 .print-bar, html .print-bar { margin-bottom: var(--space-8); }
+  html.g4 .bar-right { gap: var(--space-8); }
+  html.g4 .cv-header { margin-bottom: var(--space-24); column-gap: var(--space-8); }
+  html.g4 .cv-body, html.g4 .contact-block { column-gap: var(--space-8); }
+  html.g4 .name { margin-bottom: var(--space-4); }
+  html.g4 .role-tag { margin: 0 0 var(--space-8); }
+  html.g4 .contact-block { padding-top: var(--space-4); row-gap: var(--space-2); }
+  html.g4 .main, html.g4 .sidebar { gap: var(--space-24); }
+  html.g4 .sec-label { padding: var(--space-4) 0 0; margin-bottom: var(--space-4); }
+  html.g4 .job { padding-bottom: var(--space-8); margin-bottom: var(--space-8); }
+  html.g4 .job:last-child { padding-bottom: 0; margin-bottom: 0; }
+  html.g4 .job-top { margin-bottom: 0; column-gap: var(--space-4); row-gap: 0; }
+  html.g4 .job-title { margin: var(--space-2) 0 var(--space-4); }
+  html.g4 .bullets { gap: var(--space-2); margin-bottom: var(--space-4); }
+  html.g4 .outcomes { padding-top: var(--space-4); }
+  html.g4 .outcomes-hd { margin-bottom: var(--space-2); }
+  html.g4 .outcomes-list { gap: var(--space-2); }
+  html.g4 .skill-row, html.g4 .edu { margin-bottom: var(--space-4); }
+  html.g4 .skill-row:last-child, html.g4 .edu:last-child { margin-bottom: 0; }
+  html.g4 .skill-cat { margin-bottom: 0; }
+  html.g4 .lang-row { padding-block: var(--space-2); }
 }
 @media screen and (min-width: 681px) { html.g4 .doc { max-width: 1136px !important; } }
-@media screen and (min-width: 1001px) { html.g4 .name { font-size: calc(min(100vw - 2 * var(--s3), 1136px) * var(--name-fit)) !important; } }
+@media screen and (min-width: 1001px) { html.g4 .name { font-size: calc(min(100vw - 2 * var(--space-8), 1136px) * var(--name-fit)) !important; } }
 @media screen and (min-width: 681px) and (max-width: 1000px) {
-  html.g4 .sidebar { margin-top: var(--s4) !important; column-gap: var(--s3) !important; }
+  html.g4 .sidebar { margin-top: var(--space-24); column-gap: var(--space-8); }
 }
 @media screen and (max-width: 680px) {
-  html.g4 body { padding-inline: 24px !important; }
+  html.g4 body { padding-inline: var(--space-6); }
   html.g4 .name { font-size: min(64px, (100vw - 48px) * 0.2) !important; }
-  html.g4 .cv-header { row-gap: var(--s2) !important; }
-  html.g4 .role-tag { margin: 0 !important; }
-  html.g4 .sidebar { margin-top: var(--s4) !important; }
+  html.g4 .cv-header { row-gap: var(--space-4); }
+  html.g4 .role-tag { margin: 0; }
+  html.g4 .sidebar { margin-top: var(--space-24); }
 }
 /* 320px: wordmark + EN/RU + PDF must fit – later than the spacing system on purpose */
 @media screen and (max-width: 360px) {
-  html.g4 .bar-right, html .bar-right { gap: 12px; }
+  html.g4 .bar-right, html .bar-right { gap: var(--space-3); }
 }
 
 /* ━━ Type on screen, the site's ÷4 steps: heading 32/36 (24/32 phones) · lead 20/28 · body 16/24 · caption 12/16 (print keeps its own) ━━ */
@@ -372,10 +372,10 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
   html.g4 body :is(.sec-label, .outcomes-hd, .job-dates, .skill-cat, .skill-items, .edu-org, .edu-detail, .lang-row, .badge-now, .lang-level) { font-size: 12px !important; line-height: 16px !important; }
   html.g4 :is(.sec-label, .outcomes-hd) { letter-spacing: 0.06em !important; }
   html.g4 .print-bar .cv-back, html .print-bar .cv-back { font-size: 20px !important; line-height: 24px !important; }
-  html.g4 .cv-lang { gap: 0 !important; }
-  html.g4 .cv-lang button { padding: 0 4px !important; }
-  html.g4 .bullets li { padding-left: 16px !important; }
-  html.g4 .outcomes { padding-bottom: 0 !important; }
+  html.g4 .cv-lang { gap: 0; }
+  html.g4 .cv-lang button { padding: 0 var(--space-1); }
+  html.g4 .bullets li { padding-left: var(--space-4); }
+  html.g4 .outcomes { padding-bottom: 0; }
   html.g4 .name { line-height: 0.875 !important; }
 }
 @media screen and (max-width: 580px) { html.g4 .job-co { font-size: 24px !important; line-height: 32px !important; } }
@@ -395,7 +395,7 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
   .print-btn:hover { color: var(--accent); }
 }
 /* The download link as the site's outlined pill; on phones it stays a plain «PDF ↓», the bar has no room */
-@media screen and (min-width: 481px) { .print-btn { border: 2px solid var(--text); border-radius: 999px; padding: 8px 16px; } }
+@media screen and (min-width: 481px) { .print-btn { border: 2px solid var(--text); border-radius: 999px; padding: var(--space-2) var(--space-4); } }
 </style>
 
 <div class="doc" data-lang="en" lang="en">

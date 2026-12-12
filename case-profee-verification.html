@@ -16,13 +16,13 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/lang.js?v=6d974462"></script>
+<script src="js/lang.js?v=e6069843"></script>
 <script src="js/motion.js?v=feaea849"></script>
-<link rel="stylesheet" href="css/tokens.css?v=0ee5f2a5">
+<link rel="stylesheet" href="css/tokens.css?v=2ec0338a">
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
-<link rel="stylesheet" href="css/buttons.css?v=7ea5eaea">
+<link rel="stylesheet" href="css/buttons.css?v=0055ba6c">
 <link rel="stylesheet" href="css/base.css?v=3ed26907">
-<link rel="stylesheet" href="css/case.css?v=e6d260ea">
+<link rel="stylesheet" href="css/case.css?v=3e510ff3">
 <link rel="stylesheet" href="css/site.css?v=f71526ff">
 
 <style>
@@ -199,8 +199,8 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 .mail-chrome {
-  display: flex; flex-direction: column; gap: 2px;
-  padding: 14px 28px;
+  display: flex; flex-direction: column; gap: var(--space-1);
+  padding: var(--space-4) var(--space-7);
   background: #ECEBF3; color: #4A4762;
   border-radius: var(--r-lg) var(--r-lg) 0 0;
   border: 1px solid var(--border); border-bottom: 0;
@@ -209,18 +209,18 @@ body {
 .mail-subject { color: #1B1830; font-weight: 600; font-size: 12px; }
 .mail-body {
   background: #FFFFFF; color: #2B2840;
-  padding: 28px 28px 16px;
+  padding: var(--space-7) var(--space-7) var(--space-4);
   border-radius: 0 0 var(--r-lg) var(--r-lg);
   border: 1px solid var(--border); border-top: 0;
   font-size: 13px; line-height: 1.55;
 }
-.mail-body p, .mail-body ul { margin: 0 0 12px; color: inherit; font-size: inherit; line-height: inherit; }
-.mail-body ul { padding-left: 18px; }
+.mail-body p, .mail-body ul { margin: 0 0 var(--space-3); color: inherit; font-size: inherit; line-height: inherit; }
+.mail-body ul { padding-left: var(--space-5); }
 .mail-body li { margin: 0; }
 .section .mail-body p strong, .mail-body strong { color: #1B1830; font-weight: 600; }
 .section .mail-body p, .section .mail-body li { color: #2B2840; }
 .mail-body a { color: #5B4BDB; text-decoration: underline; word-break: break-all; }
-.mail-logo { display: block; width: auto; height: 18px; margin-bottom: 22px; }
+.mail-logo { display: block; width: auto; height: 18px; margin-bottom: var(--space-6); }
 @media (max-width: 580px) { .before-grid { grid-template-columns: 1fr; } }
 /* Before email: the letter at real reading size – the wall of text is the point, marks show the problems */
 .mails {
@@ -234,10 +234,10 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 .mail-sheet .mail-chrome { border-radius: 14px 14px 0 0; }
-.mail-sheet .mail-body { border-radius: 0 0 14px 14px; padding-bottom: 8px; }
+.mail-sheet .mail-body { border-radius: 0 0 14px 14px; padding-bottom: var(--space-2); }
 .mail-body mark {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
-  color: inherit; padding: 1px 2px; border-radius: 2px;
+  color: inherit; padding: 0 var(--space-1); border-radius: 2px;
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
 @media (max-width: 640px) { .mails { grid-template-columns: 1fr; row-gap: var(--space-8); } .mail-card { grid-row: auto; display: block; } }
@@ -255,8 +255,8 @@ body {
     border-radius: 0 0 14px 14px;
   }
   .mail-card.is-collapsed .mail-more {
-    display: block; position: relative; z-index: 1; width: 100%; min-height: 48px; margin-top: 4px;
-    padding: 12px 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600;
+    display: block; position: relative; z-index: 1; width: 100%; min-height: 48px; margin-top: var(--space-1);
+    padding: var(--space-3) 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600;
     letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); cursor: pointer; text-align: center;
   }
   .mail-card.is-collapsed .mail-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -284,11 +284,11 @@ body {
 </style>
 <link rel="stylesheet" href="css/glass.css?v=4812ed06">
 <link rel="stylesheet" href="css/theme-profee.css?v=575b22b4">
-<link rel="stylesheet" href="css/kyc-map.css?v=02f211b2">
-<link rel="stylesheet" href="css/swiss.css?v=44d8a808">
-<link rel="stylesheet" href="css/grid.css?v=df4cd46a">
-<link rel="stylesheet" href="css/motion.css?v=187d3120">
-<link rel="stylesheet" href="css/warm.css?v=1d7ddf99">
+<link rel="stylesheet" href="css/kyc-map.css?v=86100b7f">
+<link rel="stylesheet" href="css/swiss.css?v=22223ae7">
+<link rel="stylesheet" href="css/grid.css?v=99287c41">
+<link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
+<link rel="stylesheet" href="css/warm.css?v=6e444525">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>

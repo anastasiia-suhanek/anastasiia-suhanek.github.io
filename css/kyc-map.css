@@ -131,7 +131,7 @@
   .mm-branch { display: flex; width: max-content; margin: var(--space-6) 0 var(--space-2) var(--space-4); padding: 0; }
   .mm-leaves { margin-left: var(--space-8); padding-left: var(--space-4); border-left: 1px solid var(--mm-line); }
   .mm-leaf { min-height: 28px; align-items: flex-start; padding-block: var(--space-1); }
-  .mm-leaf::before { margin-top: 7px; }
+  .mm-leaf::before { margin-top: var(--space-2); }
   .mm-findings-head { display: none; }
   .mm-finding { grid-template-columns: 1fr; gap: var(--space-1); }
 }
@@ -141,14 +141,14 @@
 }
 
 /* KYC STATES – one component, every scenario (kyc-states.js) */
-.kyc-states-wrap { padding-block: 64px; border-top: 1px solid var(--text); }
+.kyc-states-wrap { padding-block: var(--space-16); border-top: 1px solid var(--text); }
 .kyc-states-wrap h3 { font-size: var(--ts-lead, 20px); line-height: var(--lh-lead, 28px); font-weight: 600; }
-.kyc-states-wrap > p { margin-top: 8px; color: var(--text-mid); max-width: 640px; }
-.kyc-states { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px 64px; align-items: start; margin-top: 40px; }
-.ks-form { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-mid); margin: 24px 0 8px; }
+.kyc-states-wrap > p { margin-top: var(--space-2); color: var(--text-mid); max-width: 640px; }
+.kyc-states { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-12) var(--space-16); align-items: start; margin-top: var(--space-10); }
+.ks-form { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-mid); margin: var(--space-6) 0 var(--space-2); }
 .ks-form:first-child { margin-top: 0; }
 .ks-list { list-style: none; border-top: 1px solid var(--border); }
-.ks-item { position: relative; display: grid; gap: 2px; width: 100%; text-align: left; padding: 12px 12px 12px 16px; background: none; border: 0; border-bottom: 1px solid var(--border); cursor: pointer; font: inherit; color: var(--text); }
+.ks-item { position: relative; display: grid; gap: var(--space-1); width: 100%; text-align: left; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); background: none; border: 0; border-bottom: 1px solid var(--border); cursor: pointer; font: inherit; color: var(--text); }
 .ks-item::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; background: transparent; }
 .ks-item:hover { background: var(--bg-alt); }
 .ks-item.is-on { background: var(--bg-alt); }
@@ -166,20 +166,20 @@
 .ks-screen.is-prev { opacity: 0; transform: none; transition: opacity .45s ease .1s; }
 .ks-screen.is-on { opacity: 1; transform: none; z-index: 2; }
 .no-anim .ks-screen { transition: none; }
-.ks-caption { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--text-mid); text-align: center; max-width: 300px; min-height: 40px; }
+.ks-caption { margin-top: var(--space-4); font-size: 14px; line-height: 20px; color: var(--text-mid); text-align: center; max-width: 300px; min-height: 40px; }
 .ks-caption b { font-weight: 600; color: var(--text); }
-.ks-play { margin-top: 12px; padding: 8px 16px; font: inherit; font-size: 14px; line-height: 20px; background: none; border: 1px solid var(--text); color: var(--text); cursor: pointer; }
+.ks-play { margin-top: var(--space-3); padding: var(--space-2) var(--space-4); font: inherit; font-size: 14px; line-height: 20px; background: none; border: 1px solid var(--text); color: var(--text); cursor: pointer; }
 .ks-play:hover { background: var(--text); color: var(--bg, #fff); }
 @media (max-width: 899px) {
-  .kyc-states { grid-template-columns: 1fr; gap: 24px; }
+  .kyc-states { grid-template-columns: 1fr; gap: var(--space-6); }
   .ks-stage { position: static; order: -1; }
   .ks-phone { width: min(200px, 54vw); border-radius: 36px; }
   .ks-screens { border-radius: 30px; }
   .ks-phone .phone-island { top: 12px; width: 72px; height: 18px; }
-  .ks-caption { min-height: 0; margin-top: 12px; }
-  .ks-play { margin-top: 8px; }
+  .ks-caption { min-height: 0; margin-top: var(--space-3); }
+  .ks-play { margin-top: var(--space-2); }
   /* Phones: the scenarios become a swipeable strip right under the phone */
-  .ks-nav { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter-sm, 16px)); padding: 0 var(--gutter-sm, 16px) 8px; scrollbar-width: none; }
+  .ks-nav { display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter-sm)); padding: 0 var(--gutter-sm) var(--space-2); scrollbar-width: none; }
   .ks-nav::-webkit-scrollbar { display: none; }
   .ks-form { display: none; }
   .ks-list { display: contents; }

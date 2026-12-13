@@ -556,12 +556,9 @@ html.swiss.g4 section.hero { padding-top: var(--space-8); padding-bottom: 0; }
 html.swiss.g4 .hero .sw-name { margin-block: var(--space-8); }
 html.swiss.g4 .hero .rb { margin-top: var(--space-24); }
 html.swiss.g4 .rb-head { padding-block: var(--space-4); gap: var(--space-2) var(--space-4); }
-html.swiss.g4 .rb-legend { gap: var(--space-4); }
 html.swiss.g4 .rb-row { padding-block: var(--space-8); row-gap: var(--space-2); }
-html.swiss.g4 .rb-bars { row-gap: var(--space-2); }
 html.swiss.g4 .rb-label, html.swiss.g4 .rb-num { margin-top: 0 !important; }
 @media (max-width: 580px) {
-  html.swiss.g4 .rb-bars { margin-top: var(--space-2); }
   html.swiss.g4 .hero .sw-name { margin: 0 0 var(--space-8); }
   html.swiss.g4 .hero .sw-lead { margin-bottom: var(--space-8); }
   html.swiss.g4 .hero .sw-meta { padding-top: var(--space-4); }
@@ -577,7 +574,6 @@ html.swiss.g4 .container > .screens-scroll { margin-bottom: var(--space-8); }
 html.swiss.g4 .container:has(+ .container > :is(.slider-controls, .screens-scroll):first-child) > .section:last-child { padding-bottom: 0 !important; }
 html.swiss.g4 .container > .slider-controls[style*="none"] + .screens-scroll { margin-top: var(--space-8); }
 html.swiss.g4 .goals li { column-gap: var(--space-4); }
-html.swiss.g4 .rb-bars { column-gap: var(--space-2); }
 html.swiss.g4 .screen-group-head { padding-top: var(--space-4); row-gap: var(--space-2); }
 html.swiss.g4 .container > .screen-group-head { margin-top: var(--space-8); }
 /* The phone scene is a full-width band under the cover: the next chapter keeps its s4 */
@@ -605,15 +601,13 @@ html.swiss.g4 .container > .hero h1 { font-size: var(--ts-title) !important; lin
 /* Home: case titles are section headings, results are display numbers 48/48 (40/40 phones) */
 html.swiss.g4 .rb-case { font-size: var(--ts-heading) !important; line-height: var(--lh-heading) !important; }
 html.swiss.g4 .rb-num { font-size: 48px !important; line-height: 48px !important; }
-html.swiss.g4 .rb-pre { font-size: var(--ts-lead) !important; line-height: var(--lh-lead) !important; vertical-align: 0 !important; }
 @media (max-width: 580px) {
   html.swiss.g4 .rb-num { font-size: 40px !important; line-height: 40px !important; }
-  html.swiss.g4 .rb-pre { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
 }
-html.swiss.g4 :is(.rb-title, .rb-legend, .rb-legend span, .rb-meta, .rb-label, .rb-excerpt + *, .footer-inner, .footer-inner *) { font-size: var(--ts-caption) !important; line-height: var(--lh-caption) !important; }
+html.swiss.g4 :is(.rb-title, .rb-meta, .rb-label, .rb-excerpt + *, .footer-inner, .footer-inner *) { font-size: var(--ts-caption) !important; line-height: var(--lh-caption) !important; }
 html.swiss.g4 .rb-excerpt { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
 /* Labels: one caps style everywhere – 12/16, 600, tracking 0.06em */
-html.swiss.g4 :is(.section-label, .next-label, .tradeoff-label, .mm-branch-label, .rb-title, .rb-legend, .ab-next-label, .eyebrow-meta, .eyebrow-jump, .hero-eyebrow, .case-toc a, .outcomes-hd, .sec-label) { letter-spacing: var(--ls-wide) !important; }
+html.swiss.g4 :is(.section-label, .next-label, .tradeoff-label, .mm-branch-label, .rb-title, .ab-next-label, .eyebrow-meta, .eyebrow-jump, .hero-eyebrow, .case-toc a, .outcomes-hd, .sec-label) { letter-spacing: var(--ls-wide) !important; }
 /* Captions: plain weight – the title line in the text colour, the note under it grey */
 html.swiss.g4 :is(.screen-cap strong, figcaption strong, .case-facts dt, .ledger-row.header .ledger-cell) { font-weight: var(--fw-regular) !important; }
 html.swiss.g4 :is(.screen-cap strong, figcaption strong) { color: var(--text) !important; }

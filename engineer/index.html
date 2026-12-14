@@ -4,12 +4,12 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-ru="Анастасия Суханек — дизайн-инженер, продуктовый дизайнер">Anastasiia Sukhanek – Design Engineer, Product Designer</title>
-<meta name="description" content="Product designer who carries design into code: tokens, React components, Storybook with accessibility tests and AI agents for UX copy. Prague or remote" data-ru="Продуктовый дизайнер, который доводит дизайн до кода: токены, React-компоненты, Storybook с тестами доступности и AI-агенты для текстов. Прага или удалённо">
+<meta name="description" content="Design engineer who designs in Figma and ships it in code. Tokens, React components, Storybook with accessibility tests and AI agents for UX copy. Prague or remote" data-ru="Дизайн-инженер, делаю макет в Figma и довожу его до кода. Токены, React-компоненты, Storybook с тестами доступности и AI-агенты для текстов. Прага или удалённо">
 <meta name="author" content="Anastasiia Sukhanek">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Anastasiia Sukhanek – Design Engineer">
 <meta property="og:description" content="Figma to code: tokens, React components, Storybook with accessibility tests and AI agents for UX copy">
-<meta property="og:image" content="https://anastasiia-suhanek.github.io/og-image.jpg?v=1">
+<meta property="og:image" content="https://anastasiia-suhanek.github.io/images/og/engineer.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -40,7 +40,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 /* Top bar */
 .top { border-bottom: 1px solid var(--rule); }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: 56px; font: 400 12px/16px var(--mono); }
-.top-home { font-weight: 600; }
+.top-home { font-weight: 600; padding-block: 4px; }
 .lang { display: flex; gap: 4px; margin-left: auto; }
 .lang-btn { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: 4px; }
 .lang-btn.lang-active, .lang-btn:hover { color: var(--text); }
@@ -64,6 +64,7 @@ h1 { font-size: 64px; line-height: 64px; font-weight: 600; letter-spacing: -0.03
 .term .p { color: var(--accent); }
 .term .ok { color: var(--ok); }
 .term .c { color: #8A8A86; }
+@media (max-width: 579px) { .term .c { display: block; padding-left: 16px; } } /* phones: the comment drops under its command instead of scrolling out of view */
 
 /* Sections */
 section { padding-block: 80px; border-top: 1px solid var(--rule); }
@@ -81,9 +82,9 @@ h2 { font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.02
 .job p em { font-style: normal; color: var(--text); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; font: 400 12px/16px var(--mono); color: var(--muted); }
 .tags span::before { content: '#'; color: #5A5A56; }
-.links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; font: 500 12px/16px var(--mono); }
-.links a { color: var(--accent); border-bottom: 1px solid transparent; }
-.links a:hover { border-color: var(--accent); }
+.links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; font: 500 12px/16px var(--mono); }
+.links a { color: var(--accent); padding-block: 4px; text-decoration: underline 1px transparent; text-underline-offset: 4px; }
+.links a:hover { text-decoration-color: var(--accent); }
 .job-k { text-align: right; }
 .job-k b { display: block; font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; }
 .job-k small { display: block; font: 400 12px/16px var(--mono); color: var(--muted); margin-top: 8px; }
@@ -109,7 +110,7 @@ h2 { font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.02
 .kpi > span { display: block; color: var(--muted); margin-top: 12px; }  /* captions only: the number's own EN/RU spans keep the number style */
 .kpi small { display: block; font: 400 12px/16px var(--mono); color: var(--accent); margin-top: 16px; }
 @media (max-width: 719px) { .kpis { grid-template-columns: 1fr; gap: 12px; } }
-.more { display: inline-block; margin-top: 32px; font: 500 12px/16px var(--mono); color: var(--accent); }
+.more { display: inline-block; margin-top: 28px; padding-block: 4px; font: 500 12px/16px var(--mono); color: var(--accent); }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
@@ -132,7 +133,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px; font: 400 12px/
 
 <header class="top">
   <div class="wrap">
-    <a class="top-home" href="#">anastasiia-suhanek</a>
+    <a class="top-home" href="../">anastasiia-suhanek</a>
     <div class="lang"><button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button><button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button></div>
   </div>
 </header>
@@ -146,7 +147,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px; font: 400 12px/
       <p lang="en" class="lead t-en"><strong>Tokens, React components, Storybook with accessibility tests</strong> and AI agents that write and translate the copy</p>
       <p lang="ru" class="lead t-ru"><strong>Токены, React-компоненты, Storybook с тестами доступности</strong> и AI-агенты, которые пишут и переводят тексты</p>
       <div class="chips">
-        <span lang="en" class="chip chip--on t-en">● open to design engineer roles</span><span lang="ru" class="chip chip--on t-ru">● открыта к предложениям на роль дизайн-инженера</span>
+        <span lang="en" class="chip chip--on t-en">● open to design engineer roles</span><span lang="ru" class="chip chip--on t-ru">● открыта к роли дизайн-инженера</span>
         <span lang="en" class="chip t-en">8 years in design</span><span lang="ru" class="chip t-ru">8 лет в дизайне</span>
         <span lang="en" class="chip t-en">Prague · remote</span><span lang="ru" class="chip t-ru">Прага · удалённо</span>
       </div>
@@ -159,10 +160,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px; font: 400 12px/
     <div class="term" aria-label="Terminal">
       <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i></div>
 <pre tabindex="0" aria-label="Terminal output"><span class="p">~/design-system $</span> npm run tokens
-<span class="ok">✓</span> tokens.json → tokens.css   <span class="c"># primitives → semantic</span>
-<span class="p">~/design-system $</span> npx vitest --run
-<span class="ok">✓</span> 21/21 stories pass axe     <span class="c"># caught 3.98:1 contrast → fixed to 5.3:1</span>
-<span class="p">~/portfolio $</span> python3 build.py
+<span class="ok">✓</span> tokens.json → tokens.css   <span class="c"># primitives → semantic
+</span><span class="p">~/design-system $</span> npx vitest --run
+<span class="ok">✓</span> 21/21 stories pass axe     <span class="c"># caught 3.98:1 contrast → fixed to 5.3:1
+</span><span class="p">~/portfolio $</span> python3 build.py
 <span class="ok">✓</span> dist/ → GitHub Pages        <span class="c"># this site</span></pre>
     </div>
   </div>
@@ -198,8 +199,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px; font: 400 12px/
           <span class="job-n">03</span>
           <div>
             <h3><span lang="en" class="t-en">A clickable prototype in plain JavaScript</span><span lang="ru" class="t-ru">Кликабельный прототип на чистом JavaScript</span></h3>
-            <p lang="en" class="t-en">The whole Cards flow runs in the browser: issue, top up, card details, freeze. Screens slide, sheets rise and states cross-fade like in the app, and a scripted demo plays it for anyone who won’t click</p>
-            <p lang="ru" class="t-ru">Весь сценарий карт работает в браузере: выпуск, пополнение, данные карты, заморозка. Экраны сдвигаются, шторки поднимаются, состояния сменяются, как в приложении, а для тех, кто не хочет кликать, есть демо, которое проигрывается само</p>
+            <p lang="en" class="t-en">The whole Cards flow runs in the browser, from issuing a card and topping it up to its details and freezing it. Screens slide and sheets rise like in the app. For anyone who won’t click, “Play it for me” runs a scripted demo</p>
+            <p lang="ru" class="t-ru">Весь сценарий карт работает в браузере, от выпуска и пополнения до данных карты и заморозки. Экраны сдвигаются и шторки поднимаются, как в приложении. Кто не хочет кликать, нажимает «Смотреть демо», и сценарий проигрывается сам</p>
             <div class="tags"><span>javascript</span><span>css</span><span>prototyping</span></div>
             <div class="links"><a href="../case-profee-cards.html"><span lang="en" class="t-en">Try it →</span><span lang="ru" class="t-ru">Попробовать →</span></a></div>
           </div>
@@ -209,9 +210,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px; font: 400 12px/
           <span class="job-n">04</span>
           <div>
             <h3><span lang="en" class="t-en">This portfolio</span><span lang="ru" class="t-ru">Это портфолио</span></h3>
-            <p lang="en" class="t-en">Built with Claude Code: static HTML, CSS and JS on a 4&nbsp;px grid, two languages in one page, self-hosted fonts. A Python build strips dev-only styles, reserves every image’s box so the page doesn’t jump, fixes Russian line breaks and cache-busts assets before pushing to GitHub Pages</p>
-            <p lang="ru" class="t-ru">Собрано с Claude Code: статичные HTML, CSS и JS на сетке 4&nbsp;px, два языка на одной странице, свои шрифты. Сборка на Python вырезает dev-стили, резервирует место под картинки, чтобы страница не прыгала, не оставляет предлоги в конце строки и сбрасывает кэш ассетов перед публикацией на GitHub Pages</p>
+            <p lang="en" class="t-en">Built with Claude Code as static HTML, CSS and JS on a 4&nbsp;px grid. Both languages live in one page, and the fonts are self-hosted. Before each push to GitHub Pages, a Python build strips dev-only styles, reserves every image’s box so the page doesn’t jump, keeps Russian prepositions off the end of a line and cache-busts the assets</p>
+            <p lang="ru" class="t-ru">Собрано с Claude Code на статичных HTML, CSS и JS по сетке 4&nbsp;px. Оба языка живут на одной странице, шрифты свои. Перед публикацией на GitHub Pages сборка на Python вырезает dev-стили, резервирует место под картинки, чтобы страница не прыгала, не оставляет предлоги в конце строки и сбрасывает кэш ассетов</p>
             <div class="tags"><span>html</span><span>css</span><span>python</span><span>github-pages</span></div>
+            <div class="links"><a href="https://github.com/anastasiia-suhanek/anastasiia-suhanek.github.io" target="_blank" rel="noopener">GitHub ↗</a></div>
           </div>
           <div class="job-k"><b>EN/RU</b><small lang="en" class="t-en">one source, two languages</small><small lang="ru" class="t-ru">один исходник, два языка</small></div>
         </li>

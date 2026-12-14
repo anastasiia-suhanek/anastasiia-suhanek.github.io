@@ -548,8 +548,11 @@ html.warm.g4 :is(.lang-toggle .lang-btn, .footer-links a, .ab-more a)::after { c
 
 /* ━━ Case hero art (2026-12-14): the case's home cover fills the empty right column beside the title and lead ━━ */
 html.warm.g4 .container > .hero:has(.hero-art) { grid-template-rows: auto auto 1fr; } /* the art's extra height goes under the lead, not between title and lead */
-html.warm.g4 .container > .hero:has(.hero-art) > :is(h1, .hero-desc) { grid-column: 1 / 3; }
+html.warm.g4 .container > .hero:has(.hero-art) > .hero-desc { grid-column: 1 / 3; grid-row: 3; }
 /* One real screen from the case (2026-12-14, her call: the decorated *-art.png collages are out), drawn like .screen-item shots in the case body */
 html.warm.g4 .container > .hero > .hero-art { --shot-w: 256px; grid-column: 3 / -1; grid-row: 2 / 4; align-self: start; justify-self: end; width: var(--shot-w); margin: 0; }
 html.warm .hero-art img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: calc(var(--shot-w) * 0.13); }
 @media (max-width: 900px) { html.warm.g4 .container > .hero > .hero-art { display: none; } }
+/* 2026-12-15: the title runs up to the shot, not to half the page: long RU titles («подтверждение») broke into 4 lines */
+html.warm.g4 .container > .hero:has(.hero-art) > h1 { grid-column: 1 / -1; grid-row: 2; max-width: none; padding-right: calc(256px + 48px); }
+@media (max-width: 900px) { html.warm.g4 .container > .hero:has(.hero-art) > h1 { padding-right: 0; } }

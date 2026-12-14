@@ -150,7 +150,7 @@ html.warm .wm-text { align-self: center; }
   padding: var(--space-2) var(--space-3); background: var(--bg-card); border: var(--line); /* no pop shadow: the note was the loudest thing on the screen */
   font-size: var(--ts-body); line-height: var(--lh-note); font-weight: var(--fw-regular); text-align: center; color: var(--text); /* body size: at 20px the note outweighed the caption (2026-12-12) */
 }
-.wm-cap { position: absolute; z-index: 2; left: 0; top: 36%; /* lower: near the cats, clear of the flower */ text-wrap: balance; max-width: 30%; margin: 0; transform: rotate(-6deg); font-family: var(--f-hand); -webkit-text-stroke: var(--hand-stroke); font-size: var(--ts-hand); line-height: var(--lh-hand); font-weight: var(--fw-regular); color: var(--text-mid); }
+.wm-cap { position: absolute; z-index: 2; left: 0; top: 36%; /* lower: near the cats, clear of the flower */ white-space: nowrap; margin: 0; /* fixed two lines (<br> in the markup): with balance + max-width 30% the breaks jumped with the art width */ transform: rotate(-6deg); font-family: var(--f-hand); -webkit-text-stroke: var(--hand-stroke); font-size: var(--ts-hand); line-height: var(--lh-hand); font-weight: var(--fw-regular); color: var(--text-mid); }
 .wm-cap svg { display: block; width: 40px; height: 28px; margin: var(--space-1) 0 0 40%; }
 /* Decoration on a diet (2026-12-12): a big flower top left, a small one right, the cats caption and the note. Star and rainbow are off */
 .wm-doodle { display: none; }
@@ -209,9 +209,9 @@ html.warm .hero { overflow-x: clip; }
 .wm--ind .wm-slash--a { left: 0; top: 4%; width: 16%; }
 .wm--ind .wm-slash--b { right: -4%; top: 52%; width: 8%; }
 @media (max-width: 580px) { .wm--ind .wm-slash--b { right: 0; } }
-/* Note → status plate: straight, mono, a blinking LED */
-.wm--ind .wm-note { transform: rotate(2deg); background: var(--sand); display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--r-sm); font-family: var(--f-mono); font-size: var(--ts-caption); line-height: var(--lh-caption); letter-spacing: 0.04em; text-transform: uppercase; text-align: left; }
-.wm--ind .wm-note::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--led); box-shadow: 0 0 0 2px rgba(198, 42, 34, 0.16), 0 0 8px rgba(198, 42, 34, 0.6); animation: wm-led 2.4s steps(1) infinite; }
+/* Note → status line as on the LinkedIn banner: green dot + bold text, no plate (2026-12-14, one indicator across pages) */
+.wm--ind .wm-note { transform: none; background: none; border: 0; padding: 0; display: flex; align-items: center; gap: 12px; font-size: var(--ts-body); line-height: var(--lh-body); font-weight: 600; text-align: left; white-space: nowrap; }
+.wm--ind .wm-note::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2E8B57; box-shadow: 0 0 0 4px rgba(46, 139, 87, 0.18); }
 @keyframes wm-led { 0%, 70% { opacity: 1; } 71%, 100% { opacity: 0.3; } }
 /* Proof → instrument panel: tighter corners, four rivets, numbered bays */
 .wm--ind .wm-proof { position: relative; counter-reset: bay; border-radius: var(--r-md);
@@ -376,6 +376,9 @@ html.warm.g4 .contact-links .contact-link .contact-link-label {
 html.warm .contact-arrow { color: var(--text); }
 html.warm.g4 .contact-links .contact-arrow { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
 html.warm.g4 .contact-links .contact-link--cv { margin-top: var(--space-4) !important; }
+/* Hover like «Thin»: only the fill changes. swiss.css turns the value coral (4.2:1 on sand, below AA), index.html slides the arrow */
+html.warm.g4 .contact-links .contact-link:hover .contact-link-value { color: var(--text); }
+html.warm .contact-link:hover .contact-arrow { transform: none; }
 @media (prefers-reduced-motion: reduce) { html.warm .contact-link, html.warm .rb-row { transition: none; } }
 
 /* ━━ Inner pages: one title style and sentence-case labels (2026-12-12) ━━

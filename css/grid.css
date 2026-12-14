@@ -209,6 +209,7 @@ html.swiss.g4 .ab-title {
   color: var(--text); margin-bottom: var(--space-8); text-wrap: balance;
 }
 html.swiss.g4 .ab-sub { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.4; color: var(--text-mid); max-width: 32ch; margin: 0; }
+html.swiss.g4 .ab-facts { list-style: none; margin: var(--space-8) 0 0; padding: var(--space-4) 0 0; border-top: 1px solid var(--rule); display: grid; gap: var(--space-2); font-size: 16px; line-height: 24px; color: var(--text); }
 
 /* Experience ledger: years | company | role | the one result */
 html.swiss.g4 .ab-ledger { display: block; list-style: none; margin: 0; padding: 0; }

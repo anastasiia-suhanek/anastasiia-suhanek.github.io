@@ -472,3 +472,54 @@ html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint
 @media (prefers-reduced-motion: reduce) {
   html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .to-top, .slider-btn) { transition: none; }
 }
+
+/* ━━ Case cards on the home page (2026-12-14): replaced .rb-list, approved in dev/home-preview.html ━━ */
+/* Case cards (2026-12-14, from dev/home-preview.py): video or art on a tint. Every size is a multiple of 4 */
+.vc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+@media (max-width: 960px) { .vc-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .vc-grid { grid-template-columns: 1fr; } }
+.vc { position: relative; display: block; height: 560px; overflow: hidden; border-radius: 28px; background: #1B1830; color: #fff; text-decoration: none; isolation: isolate; }
+.vc video, .vc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.vc:hover video, .vc:hover img { transform: scale(1.06); }
+.vc::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(16,12,32,.92) 0%, rgba(16,12,32,.76) 32%, rgba(16,12,32,.36) 50%, rgba(16,12,32,.36) 56%, rgba(16,12,32,.8) 76%, rgba(16,12,32,.96) 100%); }
+.vc--art { background: var(--tint); }
+.vc--art img { inset: 120px 0 104px 0; width: 100%; height: auto; object-fit: contain; object-position: 50% 60%; }
+.vc--art::before { content: none; }
+.vc-top { position: absolute; z-index: 2; left: 24px; right: 24px; top: 24px; }
+.vc-meta { font-size: 14px; opacity: .8; }
+.vc-title { margin: 8px 0 0; font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+.vc-bot { position: absolute; z-index: 2; left: 24px; right: 24px; bottom: 24px; display: flex; gap: 16px; align-items: flex-end; }
+.vc-bot b { flex: none; font-size: 64px; line-height: 64px; font-weight: 800; letter-spacing: -0.03em; }
+.vc-bot > span { padding-bottom: 8px; font-size: 14px; line-height: 20px; opacity: .88; }
+.vc:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* Bottom sheet from the case, rebuilt in HTML */
+.vc--sheet { background: var(--tint); }
+.vc--sheet::before { content: none; }
+.vc--sheet .vc-bot { top: 140px; bottom: auto; }
+.vc-sheet { position: absolute; z-index: 3; left: 24px; right: 24px; bottom: 0; height: 324px; padding: 32px 24px 24px; box-sizing: border-box; border-radius: 28px 28px 0 0; background: #fff; color: #16130F; text-align: center; display: flex; flex-direction: column; align-items: center;
+  box-shadow: 0 -12px 40px rgba(16,12,32,.24); animation: vs-up 7.2s infinite cubic-bezier(.2,.8,.2,1); }
+.vs-grab { position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 4px; background: #D9D9E3; }
+.vs-x { position: absolute; top: 16px; right: 16px; width: 24px; height: 24px; }
+.vs-x::before, .vs-x::after { content: ''; position: absolute; left: 4px; top: 11px; width: 16px; height: 2px; border-radius: 2px; background: #8A8A99; transform: rotate(45deg); }
+.vs-x::after { transform: rotate(-45deg); }
+.vc-sheet:not(.tu) { height: auto; padding-top: 48px; padding-bottom: 40px; }
+.vc-sheet img { position: static; width: 88px; height: 72px; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.08) brightness(1.04); transform: none !important; }
+.vc-sheet b { margin-top: 16px; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -0.01em; }
+.vc-sheet p { margin: 8px 0 0; max-width: 264px; text-wrap: balance; font-size: 14px; line-height: 20px; color: #5C5C6B; }
+.vc-sheet em { margin-top: 24px; align-self: stretch; height: 48px; border-radius: 12px; background: #5046E5; color: #fff; font-style: normal; font-size: 16px; line-height: 48px; font-weight: 600; animation: vs-tap 7.2s infinite; }
+.vc-sheet small { margin-top: 4px; font-size: 14px; line-height: 32px; font-weight: 600; color: #5046E5; }
+@keyframes vs-up { 0%, 4% { transform: translateY(100%); } 14%, 86% { transform: translateY(0); } 96%, 100% { transform: translateY(100%); } }
+@keyframes vs-tap { 0%, 62% { transform: scale(1); filter: none; } 66% { transform: scale(.96); filter: brightness(.88); } 72%, 100% { transform: scale(1); filter: none; } }
+@media (prefers-reduced-motion: reduce) { .vc-sheet, .vc-sheet em { animation: none; } }
+
+/* Top-up: the real sending-method screen in a tilted phone, the Top up button pulses */
+.vc--phone { background: var(--tint); }
+.vc--phone::before { content: ''; z-index: 2; top: auto; height: 136px; background: linear-gradient(180deg, transparent, var(--tint) 56%); }
+.tp-phone { position: absolute; z-index: 1; left: 50%; top: 128px; width: 232px; padding: 8px; border-radius: 40px; background: #16130F; box-shadow: 0 24px 48px rgba(22,19,15,.32); transform: translateX(-50%) rotate(-6deg); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.vc--phone:hover .tp-phone { transform: translateX(-50%) rotate(0deg) translateY(-8px); }
+.tp-scr { position: relative; overflow: hidden; border-radius: 32px; }
+.vc .tp-scr img { position: static; display: block; width: 100%; height: auto; transform: none !important; }
+.tp-hit { position: absolute; left: 4.4%; width: 91.2%; top: 51.5%; height: 6.2%; border-radius: 8px; animation: tp-hit 3.2s infinite; }
+@keyframes tp-hit { 0% { box-shadow: 0 0 0 0 rgba(80,70,229,.48); } 48%, 100% { box-shadow: 0 0 0 16px rgba(80,70,229,0); } }
+@media (prefers-reduced-motion: reduce) { .tp-hit { animation: none; } .tp-phone { transition: none; } }
+

@@ -132,8 +132,8 @@ html.warm .wm {
   max-width: var(--max-w); margin: 0 auto; padding: calc(var(--lh-body) + var(--eyebrow-gap)) var(--gutter) var(--space-8); box-sizing: border-box;
   row-gap: var(--space-8); /* row gap trimmed so the proof panel fits a 1440×800 laptop screen */
 }
-/* Text pinned to the top: centred on the art it slid 30 px below the other pages' titles */
-html.warm .wm-text { align-self: start; }
+/* Text centred on the art: pinned to the top it sat ~80 px above the drawing (her call 2026-12-14, over matching other pages' title height) */
+html.warm .wm-text { align-self: center; }
 .wm h1, html.warm .hero .wm h1 { margin: 0; font-family: var(--f-display); font-size: var(--ts-hero); font-weight: var(--fw-heavy); line-height: var(--lh-hero); letter-spacing: var(--ls-display); color: var(--text); text-wrap: balance; }
 /* One accent per heading: coral «messy». The yellow marker under «they make sense» is off, two accents fought (2026-12-12) */
 .wm-wob { display: inline-block; transform: rotate(-4deg) translateY(-4px); color: var(--accent); }

@@ -366,7 +366,15 @@ html.warm.g4 .contact-links .contact-link { border-color: var(--border-strong) !
 html.warm.g4 .contact-links .contact-link { padding: calc(var(--space-4) - var(--btn-border)) calc(var(--space-5) - var(--btn-border)) !important; background: transparent; border: var(--btn-border) solid var(--border-strong); border-radius: var(--btn-radius); transition: background .15s; }
 html.warm.g4 .contact-links .contact-link:hover { background: var(--sand); }
 html.warm.g4 .contact-links .contact-link-value { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
+/* Label = the Warm label style (Onest 600 16/24), like the other sentence-case labels; grid.css pins 12/16 and 400 with !important */
+html.warm.g4 .contact-links .contact-link .contact-link-label {
+  --ts-caption: var(--ts-body); --lh-caption: var(--lh-body);
+  font-size: var(--ts-body) !important; line-height: var(--lh-body) !important;
+  font-weight: var(--fw-semibold) !important; letter-spacing: var(--ls-normal); text-transform: none;
+}
+/* Arrow at the text size, like the arrow inside the «Thin» buttons */
 html.warm .contact-arrow { color: var(--text); }
+html.warm.g4 .contact-links .contact-arrow { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
 html.warm.g4 .contact-links .contact-link--cv { margin-top: var(--space-4) !important; }
 @media (prefers-reduced-motion: reduce) { html.warm .contact-link, html.warm .rb-row { transition: none; } }
 

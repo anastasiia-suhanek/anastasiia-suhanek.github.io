@@ -535,6 +535,8 @@ body {
    Text starts at the same height as on the other pages (96px). The page style comes before grid.css, hence body in the selectors */
 .ab-doodle { display: none; }
 html.warm.g4 body .ab-hero { align-items: start; }
+/* The hero no longer repeats the home page: a personal paragraph instead of role and facts, so a wider measure */
+html.warm.g4 body .ab-sub { max-width: 40ch; }
 html.warm.g4 body .ab-portrait { position: relative; justify-self: center; width: min(100%, 400px); margin-top: var(--space-4); }
 html.warm.g4 body .ab-portrait img { position: relative; z-index: 1; border: var(--line); border-radius: var(--r-2xl); box-shadow: var(--pop); background: var(--bg-deep); transform: rotate(-2deg); }
 html.warm .ab-doodle { display: block; position: absolute; pointer-events: none; }
@@ -594,15 +596,9 @@ html.warm.g4 body .ab-next-stop { margin-top: var(--space-16); font-style: norma
   <!-- ── Grid layout (?grid): a short statement and a large portrait ── -->
   <div class="ab-hero">
     <div class="ab-hero-text">
-      <p class="ab-eyebrow"><span lang="en" class="t-en">About</span><span lang="ru" class="t-ru">Обо мне</span></p>
-      <h1 class="ab-title"><span lang="en" class="t-en">Senior product designer</span><span lang="ru" class="t-ru">Senior продуктовый дизайнер</span></h1>
-      <p class="ab-sub"><span lang="en" class="t-en">Payments, verification, cards and transfer statuses</span><span lang="ru" class="t-ru">Платежи, верификация, карты и статусы переводов</span></p>
-      <ul class="ab-facts">
-        <li><span lang="en" class="t-en">8 years in design · Profee, Sber, Beeline</span><span lang="ru" class="t-ru">8 лет в дизайне · Profee, Сбер, Билайн</span></li>
-        <li><span lang="en" class="t-en">Prague, permanent residence · remote, CET</span><span lang="ru" class="t-ru">Прага, ПМЖ · удалённо</span></li>
-        <li><span lang="en" class="t-en">English B2</span><span lang="ru" class="t-ru">Английский B2</span></li>
-        <li><span lang="en" class="t-en">Available now</span><span lang="ru" class="t-ru">Готова выйти сейчас</span></li>
-      </ul>
+      <h1 class="ab-title"><span lang="en" class="t-en">About</span><span lang="ru" class="t-ru">Обо мне</span></h1>
+      <p class="ab-sub"><span lang="en" class="t-en">I moved to Prague, so I know what it’s like to figure out a new country from scratch. That’s why I feel close to Profee’s users. Many of them live far from home too</span><span lang="ru" class="t-ru">Я переехала в Прагу и знаю, каково разбираться в новой стране с нуля. Поэтому мне близки пользователи Profee. Многие из них тоже живут вдали от дома</span></p>
+      <ul class="ab-facts"><li><span lang="en" class="t-en">Czech permanent residence, no work permit needed</span><span lang="ru" class="t-ru">ПМЖ в Чехии, разрешение на работу не нужно</span></li></ul>
     </div>
     <figure class="ab-portrait"><svg class="ab-doodle ab-doodle--bloom" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="ab-rough"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs><path d="M96.9 94.9C99.4 42.9 94.2 34.8 119.8 44.5C145.5 54.1 138.1 57.4 105.7 98.2Q100.0 100.0 105.8 98.7C151.2 117.7 158.5 115.0 142.3 135.4C126.0 155.7 128.5 146.1 100.0 106.0Q100.0 100.0 102.0 105.7C90.0 146.1 96.3 154.7 71.8 139.2C47.3 123.6 62.5 128.7 94.0 100.6Q100.0 100.0 94.1 100.8C46.2 78.5 31.7 77.4 52.5 55.9C73.2 34.4 76.5 47.1 100.6 94.0M100 108Q112 150 86 196" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#ab-rough)"/></svg><svg class="ab-doodle ab-doodle--star" viewBox="0 0 100 100" aria-hidden="true"><g stroke="var(--doodle-star)" stroke-width="9" stroke-linecap="round"><path d="M50 8v84M8 50h84M20 20l60 60M80 20 20 80"/></g></svg><img src="images/about/photo-about-prague.jpg" alt="Anastasiia Sukhanek on a street in Prague with a yellow tram behind" data-alt-ru="Анастасия Суханек на улице в Праге, позади жёлтый трамвай" width="1110" height="1298"></figure>
   </div>
@@ -629,18 +625,12 @@ html.warm.g4 body .ab-next-stop { margin-top: var(--space-16); font-style: norma
     <h2 class="section-label"><span lang="en" class="t-en">Information</span><span lang="ru" class="t-ru">Коротко</span></h2>
     <div class="section-content">
       <div class="info-text">
-        <p lang="en" class="t-en">I’ve worked as a product designer in fintech, telecom and e-commerce for 8 years</p>
-        <p lang="ru" class="t-ru">Восемь лет работаю продуктовым дизайнером в финтехе, телекоме и e-commerce</p>
-
         <p lang="en" class="t-en">At Profee I worked under the head of design on a product for people who send money from Europe to India, Pakistan, Uzbekistan and other countries. My part was verification, cards, transfer statuses and wallet top-ups</p>
         <p lang="ru" class="t-ru">В Profee под руководством хеда дизайна работала над продуктом для тех, кто переводит деньги из Европы в Индию, Пакистан, Узбекистан и другие страны. Там я делала верификацию, карты, статусы переводов и пополнение кошелька</p>
 
         <p lang="en" class="t-en">I’ve also mentored other designers. I like seeing someone stop second-guessing their own decisions</p>
         <p lang="ru" class="t-ru">Ещё я была ментором для других дизайнеров. Мне нравится видеть, как человек перестаёт сомневаться в своих решениях</p>
 
-
-        <p lang="en" class="t-en">I moved to Prague, so I know what it’s like to figure out a new country from scratch. That’s why I feel close to Profee’s users. Many of them live far from home too</p>
-        <p lang="ru" class="t-ru">Я переехала в Прагу и знаю, каково разбираться в новой стране с нуля. Поэтому мне близки пользователи Profee. Многие из них тоже живут вдали от дома</p>
       </div>
     </div>
   </div>

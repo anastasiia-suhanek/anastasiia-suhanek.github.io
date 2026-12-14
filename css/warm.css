@@ -12,9 +12,11 @@
 /* ── Tokens ── */
 html.warm {
   /* Layer 1: palette. Read only inside this block; components use the semantic layer below */
-  --paper:    #F8F0E3;   /* sampled from the illustration background, so it melts into the page */
+  --paper:    #FAF7F2;   /* light paper (2026-12-13, picked on dev/backgrounds.html); was #F8F0E3 sampled from the illustration, which has a transparent ground */
   --ink:      #1F1B16;
-  --coral:    #BD3F28;   /* text accent: 4.75:1 on paper, 4.5:1 on --bg-alt, 5.3:1 on cards (AA for small text) */
+  --coral:    #C62A22;   /* signal red (cockpit reference, 2026-12-13); was #BD3F28. Text accent: 5.2:1 on paper, 5.0:1 on --bg-alt, 5.5:1 on cards (AA for small text) */
+  --teal:     #1E4A48;   /* cockpit metal (2026-12-13, moodboard): filled buttons. 9.2:1 with paper; replaced ultramarine #233A80 */
+  --sand:     #EEDCBC;   /* cockpit suit: hover and secondary plates. Text-dim 4.7:1, coral 4.2:1 (large/bold only) */
   --orange:   #E5793A;   /* doodles only */
   --pink:     #EFA9C3;
   --blue:     #8EA6DE;
@@ -23,30 +25,30 @@ html.warm {
 
   /* Layer 2: semantic */
   --bg:       var(--paper);
-  --bg-deep:  #EFE6D7;
-  --bg-alt:   #F3EADC;
+  --bg-deep:  #F1EDE6;
+  --bg-alt:   #F5F1EB;
   --bg-card:  #FFFDF9;
-  --bg-inverse:   var(--ink);     /* filled button */
+  --bg-inverse:   var(--ink);   /* filled button (Thin, 2026-12-14); was --ink, ultramarine, teal. Teal is now its hover */
   --text-inverse: var(--paper);   /* text on --bg-inverse */
 
   --text:     var(--ink);
-  --text-mid: #4A433B;   /* 8.6:1 on paper */
-  --text-dim: #675E53;   /* 5.6:1 on paper */
+  --text-mid: #4A433B;   /* 9.1:1 on paper */
+  --text-dim: #675E53;   /* 6.0:1 on paper */
 
   --border:        #E2D7C6;
   --border-strong: var(--ink);
   --rule:          #E2D7C6;
 
   --accent:       var(--coral);
-  --accent-hover: #A93620;
+  --accent-hover: #A8221B;
   --accent-ink:   #FFFFFF;
-  --accent-soft:  rgba(189, 63, 40, 0.10);
+  --accent-soft:  rgba(198, 42, 34, 0.10);
   --m-text:       var(--accent);
   --highlight:    var(--butter);  /* marker under words, text selection, the CV card */
 
   --doodle-bloom:   var(--marigold);
   --doodle-star:    var(--orange);
-  --doodle-rainbow: var(--blue);
+  --doodle-rainbow: var(--teal);  /* was --blue */
 
   --orb-1: var(--bg); --orb-2: var(--bg); --orb-3: var(--bg);
   --glass-fill: var(--bg-card);
@@ -54,6 +56,13 @@ html.warm {
 
   /* Swiss zeroes the radius scale; Warm brings back the tokens.css values under the same names */
   --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px; --r-2xl: 24px; --r-3xl: 32px; --r-pill: 999px;
+  /* Buttons: one system, «Thin» (2026-12-14, her pick 2 on dev/buttons-minimal.html; was 12 px / 2 px frames, spec dev/buttons.html).
+     Heights are fixed and padding is horizontal only, so the 1 px line never breaks the ÷4 sizes */
+  --btn-radius: var(--r-md);   /* 8 */
+  --btn-border: 1px;
+  --btn-h-l: 48px;  --btn-pad-l: 0 var(--space-5);  /* 20 */
+  --btn-h-s: 40px;  --btn-pad-s: 0 var(--space-4);  /* 16 */
+  --btn-icon: 40px;
 
   /* Text uses the grid.css scale (--ts-* / --lh-*); every size and line height is a multiple of 4 */
   --lh-note: 20px;  /* the note on the art: body text set tighter, 24 looked loose in a small box */
@@ -98,10 +107,8 @@ html.warm .metric-num,
 html.warm .outcome-num,
 html.warm .principle-num { font-weight: var(--fw-heavy); letter-spacing: var(--ls-display); }
 
-/* ── Nav: the contact link becomes an outlined pill ── */
+/* ── Nav: the contact link becomes an outlined button ── */
 html.warm .nav { background: color-mix(in srgb, var(--bg) 92%, transparent); }
-/* g4 in the selector: grid.css resets html.swiss.g4 .nav-cta to a bare link (no border, no padding) */
-html.warm.g4 .nav-cta { border: var(--line); border-radius: var(--r-pill); padding: var(--space-2) var(--space-4); }
 
 /* ━━ Page top: one source for every page (2026-12-12) ━━
    --page-top: nav → first line of the page (a label, or the home heading's slot).
@@ -122,7 +129,7 @@ html.warm .hero > .sw,
 html.warm .hero > .hero-inner { display: none !important; }
 html.warm .wm {
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--space-10); align-items: center;
-  max-width: var(--max-w); margin: 0 auto; padding: calc(var(--lh-body) + var(--eyebrow-gap)) var(--gutter) var(--space-12); box-sizing: border-box;
+  max-width: var(--max-w); margin: 0 auto; padding: calc(var(--lh-body) + var(--eyebrow-gap)) var(--gutter) var(--space-8); box-sizing: border-box;
   row-gap: var(--space-8); /* row gap trimmed so the proof panel fits a 1440×800 laptop screen */
 }
 /* Text pinned to the top: centred on the art it slid 30 px below the other pages' titles */
@@ -131,18 +138,13 @@ html.warm .wm-text { align-self: start; }
 /* One accent per heading: coral «messy». The yellow marker under «they make sense» is off, two accents fought (2026-12-12) */
 .wm-wob { display: inline-block; transform: rotate(-4deg) translateY(-4px); color: var(--accent); }
 .wm-hl { background: none; }
-.wm-sub { margin: var(--space-6) 0 0; max-width: 32em; font-size: var(--ts-lead); line-height: var(--lh-lead); color: var(--text-mid); }
+.wm-sub b { font-weight: var(--fw-semibold); color: var(--text); } /* employers: what HR scans first */
+.wm-sub .nw { white-space: nowrap; }
+.wm-sub { margin: var(--space-6) 0 0; max-width: 32em; /* three short fact lines, each fits the column */ font-size: var(--ts-lead); line-height: var(--lh-lead); color: var(--text-mid); }
 .wm-btns { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
-.wm-btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-4) var(--space-7); border: var(--line); border-radius: var(--r-pill); font-size: var(--ts-body); line-height: var(--lh-body); font-weight: var(--fw-semibold); color: var(--text); text-decoration: none; transition: transform .15s, box-shadow .15s; }
-.wm-btn--fill { background: var(--bg-inverse); color: var(--text-inverse); }
-.wm-btn:hover { transform: translate(-2px, -2px); box-shadow: var(--pop); }
-.wm-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .wm-art { position: relative; aspect-ratio: 1; max-width: 440px; /* was 520: the art set the hero height and pushed the numbers below the fold */ justify-self: end; width: 100%; }
-.wm-art > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: contain;
-  /* soft edges: the illustration's paper fades into the page instead of showing a box */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
+.wm-art > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: contain; } /* transparent WebP: no paper box, so no soft-edge mask (2026-12-13) */
 .wm-note {
   position: absolute; right: 0; top: 0; transform: rotate(5deg); z-index: 2; /* inside the art box: it stuck out past the content edge and up into the header */
   padding: var(--space-2) var(--space-3); background: var(--bg-card); border: var(--line); /* no pop shadow: the note was the loudest thing on the screen */
@@ -193,38 +195,85 @@ html.warm .hero { overflow-x: clip; }
   .wm-card > span { font-size: var(--ts-caption); line-height: var(--lh-caption); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wm-btn, .wm-card, .wm-card i { transition: none; }
+  .wm-card, .wm-card i { transition: none; }
 }
 
+/* ━━ Experiment 2026-12-13: retro-futurism × 90s anime × industrial UI, home hero only.
+   Off = remove .wm--ind from the hero in index.html. Same sizes as the base hero, only the surface changes:
+   instrument-panel corners and rivets, mono labels with signal LEDs, a status plate instead of the paper note ━━ */
+.wm--ind { --f-mono: ui-monospace, 'SF Mono', Menlo, monospace; --led: var(--coral); --rivet: #A39886; }
+/* Flowers → hazard slashes: two red bars like marking on machinery (moodboard, 2026-12-13) */
+.wm-slash { display: none; }
+.wm--ind .wm-bloom { display: none; }
+.wm--ind .wm-slash { display: block; position: absolute; z-index: 1; pointer-events: none; color: var(--coral); opacity: 0.88; }
+.wm--ind .wm-slash--a { left: 0; top: 4%; width: 16%; }
+.wm--ind .wm-slash--b { right: -4%; top: 52%; width: 8%; }
+@media (max-width: 580px) { .wm--ind .wm-slash--b { right: 0; } }
+/* Note → status plate: straight, mono, a blinking LED */
+.wm--ind .wm-note { transform: rotate(2deg); background: var(--sand); display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--r-sm); font-family: var(--f-mono); font-size: var(--ts-caption); line-height: var(--lh-caption); letter-spacing: 0.04em; text-transform: uppercase; text-align: left; }
+.wm--ind .wm-note::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--led); box-shadow: 0 0 0 2px rgba(198, 42, 34, 0.16), 0 0 8px rgba(198, 42, 34, 0.6); animation: wm-led 2.4s steps(1) infinite; }
+@keyframes wm-led { 0%, 70% { opacity: 1; } 71%, 100% { opacity: 0.3; } }
+/* Proof → instrument panel: tighter corners, four rivets, numbered bays */
+.wm--ind .wm-proof { position: relative; counter-reset: bay; border-radius: var(--r-md);
+  background:
+    radial-gradient(circle at 8px 8px, var(--rivet) 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 8px) 8px, var(--rivet) 2.5px, transparent 3px),
+    radial-gradient(circle at 8px calc(100% - 8px), var(--rivet) 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), var(--rivet) 2.5px, transparent 3px),
+    var(--bg-card); }
+.wm--ind .wm-card { position: relative; counter-increment: bay; }
+.wm--ind .wm-card:hover { background: var(--sand); }
+.wm--ind .wm-card:hover i { color: var(--text); } /* coral on sand is 4.2:1, under AA for 12 px; the LED carries the red */
+.wm--ind .wm-card::after { content: counter(bay, decimal-leading-zero); position: absolute; top: var(--space-5); right: var(--space-6); font-family: var(--f-mono); font-size: var(--ts-caption); line-height: var(--lh-caption); color: var(--text-dim); }
+/* Card link → mono tag with an LED that lights on hover */
+.wm--ind .wm-card i { display: flex; align-items: center; gap: var(--space-2); font-family: var(--f-mono); font-size: var(--ts-caption); line-height: var(--lh-caption); letter-spacing: 0.08em; text-transform: uppercase; padding-top: var(--space-3); }
+.wm--ind .wm-card i::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--border); box-shadow: inset 0 0 0 1px rgba(31, 27, 22, 0.2); transition: background .15s, box-shadow .15s; }
+.wm--ind .wm-card:hover i::before, .wm--ind .wm-card:focus-visible i::before { background: var(--led); box-shadow: 0 0 8px rgba(198, 42, 34, 0.6); }
+@media (max-width: 580px) { .wm--ind .wm-card::after { right: var(--space-4); } }
+@media (prefers-reduced-motion: reduce) { .wm--ind .wm-note::before { animation: none; } .wm--ind .wm-card i::before { transition: none; } }
+
+/* Variant B (2026-12-13): no proof strip, the case list carries the numbers. Off = remove .wm--nostrip */
+.wm--nostrip .wm-proof { display: none; }
+
 /* ━━ Case list: rows become cards on paper ━━ */
+/* Test (2026-12-13): cases without covers. Off = remove .rb-wrap--nocover in index.html */
+html.warm .rb-wrap--nocover .rb-cover { display: none; }
+html.warm .rb-wrap--nocover .rb-row { padding-top: var(--space-1) !important; } /* meta margin 20 + 4 = 24, same as the bottom */
+
 html.warm .hero .rb { border-top: 0; }
-html.warm.g4 .hero .rb { margin-top: var(--space-12) !important; }
+html.warm.g4 .hero .rb { margin-top: var(--space-4) !important; } /* was 12: cases start closer to the fold (2026-12-13) */
 html.warm .rb-head { border-bottom: 0; }
 /* grid.css pins captions with !important under .g4, so the title has to as well */
 html.warm.g4 .rb .rb-title { font-size: var(--ts-heading) !important; font-weight: var(--fw-bold); line-height: var(--lh-heading) !important; letter-spacing: var(--ls-normal) !important; text-transform: none; }
-/* Bento: Profee (.rb-wide) runs across with its cover on the left, the other cases sit in two columns, cover on top.
-   Covers are full-bleed, cut off from the text by the ink line; the result (number + what it counts) closes each card */
-html.warm .rb-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-6); }
+/* Bento: Profee (.rb-wide) runs across with its cover on the left, the other cases sit in two columns.
+   Case card (2026-12-13, her reference): the art floats on the card on the left, the result sits right of it –
+   the big number with what it counts under it; year, title and excerpt follow under the art */
+html.warm .rb-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16) var(--space-10); margin-top: var(--space-6); }
 html.warm .rb-list > li { display: grid; }
 html.warm .rb-list > .rb-wide { grid-column: 1 / -1; }
 /* grid.css pins row padding and gaps with !important under .g4 */
 html.warm.g4 .rb .rb-row { padding: 0 !important; row-gap: var(--space-2) !important; column-gap: var(--space-4) !important; }
 html.warm .rb-row {
-  grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto;
-  grid-template-areas: "cover cover" "meta meta" "case case" "excerpt excerpt" "num label";
-  align-items: start; overflow: hidden;
-  background: var(--bg-card); border: var(--line); border-radius: var(--r-2xl);
-  transition: transform .15s, box-shadow .15s;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto auto auto auto 1fr;
+  grid-template-areas: "cover num" "cover label" "meta meta" "case case" "excerpt excerpt";
+  align-items: start;
+  transition: transform .15s;
 }
-html.warm .rb-cover { grid-area: cover; display: block; aspect-ratio: 1200 / 628; overflow: hidden; border-bottom: var(--line); background: var(--bg-deep); }
-html.warm .rb-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-html.warm .rb-meta { margin: var(--space-5) var(--space-6) 0; align-self: start; }
-html.warm .rb-case, html.warm .rb-excerpt { margin-inline: var(--space-6); }
-html.warm .rb-num { justify-self: start; align-self: last baseline; margin: var(--space-4) 0 var(--space-6) var(--space-6); font-weight: var(--fw-heavy); }
-html.warm .rb-label { align-self: last baseline; margin: var(--space-4) var(--space-6) var(--space-6) 0; max-width: 32ch; }
+/* No tile (2026-12-13, her call): no fill and no outline, the art and the text sit on the paper */
+html.warm.g4 .rb .rb-row { border: 0 !important; background: none; }
+/* Art: transparent 800×800 PNGs, real mockup crops with flat Warm decor around them, a different scene per case, rendered from dev/case-art.html (tools: dev/case-covers.sh) */
+/* Square field, so titles line up across a row */
+html.warm .rb-cover { grid-area: cover; display: block; aspect-ratio: 1; }
+html.warm .rb-cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* The two rows beside the art share its height: the number ends on its middle, the caption starts there */
+html.warm.g4 .rb .rb-num { font-size: var(--ts-title) !important; line-height: var(--lh-title) !important; letter-spacing: var(--ls-tighter); }
+html.warm .rb-num { justify-self: start; align-self: end; margin: 0; font-weight: var(--fw-heavy); }
+html.warm .rb-label { align-self: start; margin: 0; max-width: 28ch; }
+html.warm .rb-meta { margin: var(--space-4) 0 0; align-self: start; }
+html.warm .rb-case, html.warm .rb-excerpt { margin-inline: 0; }
 html.warm .rb-num::after { content: none; }
-/* EaveAI has no number: the caption takes the whole bottom row */
-html.warm .rb-label--solo { grid-column: 1 / -1; margin-left: var(--space-6); }
+/* EaveAI has no number: the caption stands alone beside the art, centred on it */
+html.warm .rb-label--solo { grid-row: 1 / 3; align-self: center; }
 html.warm .rb-case { font-weight: var(--fw-bold); }
 
 /* Profee: cover left, text right */
@@ -232,18 +281,20 @@ html.warm .rb-wide > .rb-row {
   grid-template-columns: minmax(0, 7fr) auto minmax(0, 5fr); grid-template-rows: auto auto 1fr auto;
   grid-template-areas: "cover meta meta" "cover case case" "cover excerpt excerpt" "cover num label";
 }
-html.warm .rb-wide .rb-cover { align-self: stretch; aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: var(--line); }
+html.warm .rb-wide .rb-cover { align-self: stretch; aspect-ratio: auto; min-height: 100%; margin: 0; overflow: hidden; border-right: var(--line); background: var(--bg-deep); }
+html.warm .rb-wide .rb-cover img { object-fit: cover; }
 html.warm .rb-wide .rb-meta { margin: var(--space-8) var(--space-8) 0; }
 html.warm .rb-wide :is(.rb-case, .rb-excerpt) { margin-inline: var(--space-8); }
-html.warm .rb-wide .rb-num { margin: var(--space-4) 0 var(--space-8) var(--space-8); }
-html.warm .rb-wide .rb-label { margin: var(--space-4) var(--space-8) var(--space-8) 0; }
+html.warm .rb-wide .rb-excerpt { margin-bottom: 0; }
+html.warm .rb-wide .rb-num { align-self: last baseline; margin: var(--space-4) 0 var(--space-8) var(--space-8); }
+html.warm .rb-wide .rb-label { align-self: last baseline; margin: var(--space-4) var(--space-8) var(--space-8) 0; }
 
-html.warm .rb-row:hover { transform: translate(-2px, -2px); box-shadow: var(--pop); }
-html.warm .rb-row:hover .rb-cover img { transform: scale(1.03); }
+html.warm .rb-row:hover { transform: translateY(-2px); }
+html.warm .rb-row:hover .rb-case { color: var(--accent); }
 html.warm .rb-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 html.warm .rb-facets a { text-decoration-color: var(--accent); }
 /* grid.css drops the last row's bottom border (Swiss draws rules, not cards) */
-html.warm.g4 .rb .rb-list li:last-child > .rb-row { border-bottom: var(--line) !important; padding-bottom: 0 !important; }
+html.warm.g4 .rb .rb-list li:last-child > .rb-row { padding-bottom: 0 !important; }
 
 @media (max-width: 900px) {
   html.warm .rb-list { grid-template-columns: minmax(0, 1fr); }
@@ -257,25 +308,61 @@ html.warm.g4 .rb .rb-list li:last-child > .rb-row { border-bottom: var(--line) !
   html.warm .rb-wide .rb-num { margin: var(--space-4) 0 var(--space-6) var(--space-6); }
   html.warm .rb-wide .rb-label { margin: var(--space-4) var(--space-6) var(--space-6) 0; }
 }
+/* Phones: art on top, then the number and its caption, then the text */
 @media (max-width: 580px) {
-  html.warm .rb-list { gap: var(--space-4); }
-  html.warm .rb-row { grid-template-areas: "cover cover" "meta meta" "case case" "excerpt excerpt" "num num" "label label"; grid-template-rows: auto auto auto 1fr auto auto; }
-  html.warm .rb-wide > .rb-row { grid-template-areas: "cover cover" "meta meta" "case case" "excerpt excerpt" "num num" "label label"; grid-template-rows: auto auto auto 1fr auto auto; }
-  html.warm .rb-meta, html.warm .rb-wide .rb-meta { margin: var(--space-4) var(--space-5) 0; }
-  html.warm :is(.rb-case, .rb-excerpt), html.warm .rb-wide :is(.rb-case, .rb-excerpt) { margin-inline: var(--space-5); }
-  html.warm .rb-num, html.warm .rb-wide .rb-num { margin: var(--space-3) var(--space-5) 0; }
-  html.warm .rb-label, html.warm .rb-wide .rb-label { margin: var(--space-1) var(--space-5) var(--space-5); }
-  html.warm .rb-label--solo { margin-top: var(--space-4); }
+  html.warm .rb-list { gap: var(--space-14); }
+  html.warm .rb-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cover" "num" "label" "meta" "case" "excerpt"; grid-template-rows: auto auto auto auto auto 1fr; }
+  html.warm .rb-wide > .rb-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cover" "meta" "case" "excerpt" "num" "label"; grid-template-rows: auto auto auto 1fr auto auto; }
+  html.warm .rb-meta { margin: var(--space-4) 0 0; }
+  html.warm .rb-cover { aspect-ratio: auto; }
+  html.warm .rb-cover img { height: auto; }
+  html.warm .rb-wide .rb-meta { margin: var(--space-2) var(--space-5) 0; }
+  html.warm .rb-wide :is(.rb-case, .rb-excerpt) { margin-inline: var(--space-5); }
+  html.warm .rb-num { margin: 0; }
+  html.warm .rb-label { margin: 0; }
+  html.warm .rb-wide .rb-num, html.warm .rb-wide .rb-label { margin-inline: var(--space-5); }
+  html.warm .rb-wide .rb-num { margin-top: var(--space-3); }
+  html.warm .rb-wide .rb-label { margin-bottom: var(--space-5); }
+  html.warm .rb-label--solo { grid-row: auto; }
 }
-@media (prefers-reduced-motion: reduce) { html.warm .rb-cover img { transition: none; } html.warm .rb-row:hover .rb-cover img { transform: none; } }
+
+/* ━━ Flow cover (Top up, 2026-12-14): real Figma screens (images/covers/topup-flow/, 3× export → WebP) in a phone.
+   Hovering the card plays the flow once (js/cover-flow.js): the camera pushes in on each button, a touch dot taps it,
+   the next screen slides in, then it pulls back and a check lands. Prototype: dev/cover-flow.html ━━ */
+html.warm .rb-cover.rb-flow { position: relative; overflow: hidden; aspect-ratio: 1; }
+.rb-flow .fl-stage { position: absolute; left: 0; top: 0; width: 400px; height: 400px; transform-origin: 0 0; transform: scale(var(--k, 1)); }
+.rb-flow .fl-stage > * { position: absolute; display: block; }
+.rb-flow .fl-cam { left: 100px; top: 24px; width: 200px; height: 433px; transform-origin: 0 0; }
+.rb-flow .fl-phone { position: absolute; inset: 0; display: block; border-radius: 24px; overflow: hidden; background: #fff; isolation: isolate;
+  box-shadow: 0 16px 40px rgba(31, 27, 22, .18), 0 2px 6px rgba(31, 27, 22, .08); }
+.rb-flow .fl-scr { position: absolute; inset: 0; display: block; background-size: 100% 100%; }
+.rb-flow .fl-method { background-image: url(../images/covers/topup-flow/method.webp); }
+.rb-flow .fl-amount { background-image: url(../images/covers/topup-flow/amount.webp); clip-path: inset(17px 0 0 0 round 14px 14px 0 0); transform: translateY(100%); }
+.rb-flow .fl-confirm { background-image: url(../images/covers/topup-flow/confirm.webp); clip-path: inset(17px 0 0 0 round 14px 14px 0 0); transform: translateX(100%); }
+.rb-flow .fl-success { background-image: url(../images/covers/topup-flow/success.webp); transform: translateX(100%); }
+.rb-flow .fl-scrim { position: absolute; inset: 0; display: block; background: #000; opacity: 0; }
+.rb-flow .fl-btn { position: absolute; display: block; overflow: hidden; left: 9px; width: 182px; height: 27px; }
+.rb-flow .fl-b1 { top: 223px; border-radius: 6px; }
+.rb-flow .fl-b2 { top: 253px; border-radius: 14px; }
+.rb-flow .fl-b3 { top: 367px; border-radius: 7px; }
+.rb-flow .fl-rip { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; opacity: 0; transform: scale(0); background: rgba(255, 255, 255, .45); }
+.rb-flow .fl-b1 .fl-rip { background: rgba(80, 70, 229, .28); }
+.rb-flow .fl-touch { position: absolute; left: 0; top: 0; display: block; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; opacity: 0;
+  background: rgba(31, 27, 22, .32); border: 2px solid #fff; box-shadow: 0 2px 8px rgba(31, 27, 22, .3); }
+.rb-flow .fl-check { left: 264px; top: 40px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; transform: scale(0);
+  background: #1E4A48; border: 2px solid var(--ink, #1F1B16); box-shadow: 4px 4px 0 var(--ink, #1F1B16); }
+.rb-flow .fl-check svg { width: 32px; }
+.rb-flow .fl-check path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; }
+.rb-flow .fl-burst { left: 236px; top: 12px; width: 120px; height: 120px; overflow: visible; opacity: 0; }
+.rb-flow .fl-burst path { fill: none; stroke: var(--ink, #1F1B16); stroke-width: 3; stroke-linecap: round; }
 
 /* ━━ Contact: each way to reach me is its own card ━━ */
 html.warm.g4 .contact-inner { border-top: 0; }
 html.warm .contact-links { display: grid; gap: var(--space-3); border-top: 0; }
 /* swiss.css paints every contact border with the hairline colour, !important */
 html.warm.g4 .contact-links .contact-link { border-color: var(--border-strong) !important; }
-html.warm.g4 .contact-links .contact-link { padding: var(--space-4) var(--space-6) !important; background: var(--bg-card); border: var(--line); border-radius: var(--r-2xl); transition: transform .15s, box-shadow .15s; }
-html.warm .contact-link:hover { transform: translate(-2px, -2px); box-shadow: var(--pop); }
+html.warm.g4 .contact-links .contact-link { padding: var(--space-4) var(--space-6) !important; background: var(--bg-card); border: var(--line); border-radius: var(--r-2xl); transition: background .15s; }
+html.warm.g4 .contact-links .contact-link:hover { background: var(--sand); }
 html.warm .contact-arrow { color: var(--accent); }
 html.warm.g4 .contact-links .contact-link--cv { margin-top: var(--space-3) !important; background: var(--highlight); }
 @media (max-width: 480px) {
@@ -318,12 +405,6 @@ html.warm .hero-eyebrow::before { content: none; }
   html.warm.g4 .eyebrow-jump { margin-left: 0; }
 }
 
-/* ── 404: the same pill buttons as the home hero (ink main, outlined second) ── */
-html.warm .nf-btn { padding: var(--space-4) var(--space-7); border: var(--line); font-size: var(--ts-body); line-height: var(--lh-body); font-weight: var(--fw-semibold); color: var(--text); transition: transform .15s, box-shadow .15s; }
-html.warm .nf-btn--main { background: var(--bg-inverse); color: var(--text-inverse); border: var(--line); }
-html.warm .nf-btn:hover, html.warm .nf-btn--main:hover { border-color: var(--text); color: var(--text); transform: translate(-2px, -2px); box-shadow: var(--pop); }
-html.warm .nf-btn--main:hover { background: var(--bg-inverse); color: var(--text-inverse); }
-@media (prefers-reduced-motion: reduce) { html.warm .nf-btn { transition: none; } }
 /* 404: solid ink like the Warm titles; the portrait-through-letters fill was the Swiss home recipe. Steps instead of a vw clamp keep size and line height ÷4 */
 html.warm.g4 .nf-code {
   background: none; color: var(--text); -webkit-text-fill-color: currentColor;
@@ -335,24 +416,6 @@ html.warm.g4 .nf-code {
 /* ━━ Swiss leftovers found in the page review (2026-12-12) ━━
    Controls become Warm pills and cards, the last caps labels go sentence case,
    and small text sits on the 12/16 caption or 16/24 body step */
-
-/* To-top: a round card with the arrow instead of the coral square */
-html.warm.g4 .to-top {
-  border: var(--line); border-radius: var(--r-pill); background: var(--bg-card); color: var(--text);
-  letter-spacing: var(--ls-normal); text-transform: none;
-  transition: opacity .2s, transform .15s, box-shadow .15s;
-}
-html.warm.g4 .to-top:hover { background: var(--bg-card); color: var(--text); transform: translate(-2px, -2px); box-shadow: var(--pop); }
-
-/* About: the same pill buttons as the home hero (ink main, outlined second) */
-html.warm.g4 .contact-row .contact-btn {
-  padding: var(--space-4) var(--space-7); border: var(--line); border-radius: var(--r-pill);
-  background: none; color: var(--text); font-weight: var(--fw-semibold); box-shadow: none;
-  transition: transform .15s, box-shadow .15s;
-}
-html.warm.g4 .contact-row .contact-btn-primary { background: var(--bg-inverse); color: var(--text-inverse); }
-html.warm.g4 .contact-row .contact-btn:hover { background: none; color: var(--text); border-color: var(--border-strong); gap: var(--space-2); transform: translate(-2px, -2px); box-shadow: var(--pop); }
-html.warm.g4 .contact-row .contact-btn-primary:hover { background: var(--bg-inverse); color: var(--text-inverse); }
 
 /* The last caps labels: sentence case */
 html.warm.g4 :is(.rb-facets > span, .ab-sheet-cap, .mm-branch-label, .ks-form) {
@@ -374,15 +437,38 @@ html.warm.g4 .ledger-row.header { letter-spacing: var(--ls-normal); text-transfo
 html.warm.g4 .ks-caption { min-height: 32px; }
 html.warm.g4 .proto-label { padding: var(--space-1) var(--space-2); font-size: var(--ts-caption); line-height: var(--lh-caption); }
 
-/* Small controls: pills with the Warm line instead of Swiss squares */
-html.warm.g4 :is(.slider-btn, .ks-play, .proto-hint) {
-  border: var(--line); border-radius: var(--r-pill); background: var(--bg-card); color: var(--text);
-  transition: transform .15s, box-shadow .15s;
+/* ━━ Buttons: one system, «Thin» (2026-12-14, her pick 2 on dev/buttons-minimal.html) ━━
+   Primary: solid ink, hover teal. Secondary: 1 px ink line on the page, no fill, hover fills with ink.
+   L 48 px: home hero, About contacts, 404. S 40 px: nav, case controls. Icon: 40 px square.
+   Only colours change on hover, nothing moves. Text is the same everywhere: Onest 600 16/24.
+   !important on size only: grid.css pins .to-top / .proto-hint to caption text and a 48 px .to-top */
+html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .to-top, .slider-btn) {
+  align-items: center; justify-content: center; gap: var(--space-2);
+  height: var(--btn-h-l); padding: var(--btn-pad-l);
+  border: var(--btn-border) solid var(--border-strong); border-radius: var(--btn-radius);
+  background: transparent; color: var(--text); box-shadow: none;
+  font-family: var(--f-sans); font-size: var(--ts-body) !important; line-height: var(--lh-body) !important;
+  font-weight: var(--fw-semibold); letter-spacing: var(--ls-normal); text-transform: none; text-decoration: none; white-space: nowrap;
+  cursor: pointer; transition: opacity .2s, background-color .15s, border-color .15s, color .15s;
 }
-html.warm.g4 .ks-play { padding: var(--space-2) var(--space-5); font-size: var(--ts-body); line-height: var(--lh-body); }
-html.warm.g4 .slider-btn { font-family: inherit; font-size: var(--ts-body); line-height: var(--lh-body); }
-html.warm.g4 :is(.slider-btn, .ks-play, .proto-hint):hover:not(:disabled) { background: var(--bg-card); color: var(--text); border-color: var(--border-strong); transform: translate(-2px, -2px); box-shadow: var(--pop); }
+html.warm.g4 :is(.wm-btn--fill, .contact-btn-primary, .nf-btn--main) {
+  background: var(--bg-inverse); border-color: var(--bg-inverse); color: var(--text-inverse);
+}
+html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn) { display: inline-flex; }
+html.warm.g4 :is(.nav-cta, .ks-play, .proto-hint) { height: var(--btn-h-s); padding: var(--btn-pad-s); }
+html.warm.g4 :is(.to-top, .slider-btn) { width: var(--btn-icon) !important; height: var(--btn-icon) !important; padding: 0; }
+html.warm.g4 .nav-cta::after { color: inherit; }
+/* grid.css sets these and their spans to caption with (0,3,2) !important: match it to get body text back */
+html.warm.g4 :is(.proto-hint, .proto-hint span, .to-top, .to-top span) { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
+
+html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .to-top, .slider-btn):hover:not(:disabled) {
+  background: var(--bg-inverse); border-color: var(--bg-inverse); color: var(--text-inverse);
+}
+/* :not(:disabled) keeps the same weight as the rule above, otherwise the secondary hover wins */
+html.warm.g4 :is(.wm-btn--fill, .contact-btn-primary, .nf-btn--main):hover:not(:disabled) {
+  background: var(--teal); border-color: var(--teal); color: var(--text-inverse);
+}
+html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .to-top, .slider-btn):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
-  html.warm.g4 :is(.to-top, .contact-row .contact-btn, .slider-btn, .ks-play, .proto-hint) { transition: none; }
-  html.warm.g4 :is(.to-top, .contact-row .contact-btn, .slider-btn, .ks-play, .proto-hint):hover { transform: none; }
+  html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .to-top, .slider-btn) { transition: none; }
 }

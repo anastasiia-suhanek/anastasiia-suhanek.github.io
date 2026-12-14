@@ -97,7 +97,8 @@
       var key = (row.getAttribute('data-href-en') || row.getAttribute('href') || '').split('#')[0];
       var src = row.getAttribute('href').indexOf('#ai') >= 0 ? null : PREVIEW[key];
       row.addEventListener('mouseenter', function (e) {
-        if (!src) return;
+        // An animated Warm cover already shows the flow: no second phone next to it
+        if (!src || (row.querySelector('.rb-flow') && document.documentElement.classList.contains('warm'))) return;
         img.src = src; peek.classList.toggle('is-wide', key === 'design-system/');
         p.x = p.tx = e.clientX; p.y = p.ty = e.clientY; on = true; peek.classList.add('is-on');
       });

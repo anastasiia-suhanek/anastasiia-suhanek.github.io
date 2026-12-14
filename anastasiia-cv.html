@@ -384,7 +384,7 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
    Print keeps the white Swiss sheet above: the PDF is a document for HR, not a page */
 @media screen {
   :root {
-    --bg: #F8F0E3; --text: #1F1B16; --text-mid: #4A433B; --text-dim: #675E53; --rule: #E2D7C6; --accent: #BD3F28;
+    --bg: #FAF7F2; --text: #1F1B16; --text-mid: #4A433B; --text-dim: #675E53; --rule: #E2D7C6; --accent: #BD3F28;
     --f: 'Onest', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   }
   html.g4 { --f: 'Onest', 'Helvetica Neue', Helvetica, Arial, sans-serif; --name-fit: 0.1070; }
@@ -394,8 +394,8 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
   .print-btn::after { color: inherit; }
   .print-btn:hover { color: var(--accent); }
 }
-/* The download link as the site's outlined pill; on phones it stays a plain «PDF ↓», the bar has no room */
-@media screen and (min-width: 481px) { .print-btn { border: 2px solid var(--text); border-radius: 999px; padding: var(--space-2) var(--space-4); } }
+/* The download link as the site's secondary S button (dev/buttons.html); on phones it stays a plain «PDF ↓», the bar has no room */
+@media screen and (min-width: 481px) { .print-btn { border: 2px solid var(--text); border-radius: var(--r-lg); padding: var(--space-2) var(--space-4); font-weight: 600; } .print-btn::after { color: inherit; } }
 </style>
 
 <div class="doc" data-lang="en" lang="en">

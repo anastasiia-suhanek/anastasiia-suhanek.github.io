@@ -545,12 +545,44 @@ html.warm .ab-doodle--star { z-index: 2; left: -24px; bottom: 32px; width: 48px;
   html.warm .ab-doodle--bloom { right: -40px; top: -56px; width: 112px; }
   html.warm .ab-doodle--star { left: -16px; width: 40px; }
 }
+/* ── UI review 2026-12-14 ── */
+/* Text only screen readers hear: the full photo caption next to the company name */
+.ab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The page under an open photo is no longer readable */
+.lightbox::backdrop { background: rgba(3, 2, 16, 0.96); }
+/* The marker flower 12 px lower: at -80 it touched the nav rule */
+@media (min-width: 901px) { html.warm .ab-doodle--bloom { top: -68px; } }
+/* Tablets: text and portrait side by side, not a portrait alone on half the screen */
+@media (min-width: 641px) and (max-width: 900px) {
+  html.warm.g4 body .ab-hero { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--space-10); align-items: center; }
+  html.warm.g4 body .ab-hero-text { grid-column: 1; }
+  html.warm.g4 body .ab-portrait { grid-column: 2; justify-self: center; width: 100%; margin: 0; }
+  html.warm .ab-doodle--bloom { right: -16px; }
+}
+/* Skills & tools: the line starts level with its label, and one line of tools no longer sits on a 96 px tail */
+html.warm.g4 body .about-section .tags-grid { margin-top: 0; }
+html.warm.g4 body .about-section:has(.tags-grid) { padding-bottom: var(--space-16) !important; }
+/* Contact sheet captions: one line, so every photo in a row ends level; the full text is in the lightbox and for screen readers */
+html.warm.g4 body .ab-sheet .ab-sheet-cap { display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.warm.g4 body .ab-sheet .ab-sheet-cap::first-letter { text-transform: uppercase; }
+/* Narrow columns: two lines kept for every caption, the row height grows by one line */
+@media (max-width: 900px) {
+  html.warm.g4 body .ab-sheet:not([hidden]) { --cap: 56px; }
+  html.warm.g4 body .ab-sheet .ab-sheet-cap { white-space: normal; height: 48px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+}
+/* Phones: three columns of ~100 px, so the caption step, still two lines */
+@media (max-width: 580px) {
+  html.warm.g4 body .ab-sheet:not([hidden]) { --cap: 40px; }
+  html.warm.g4 body .ab-sheet .ab-sheet-cap { --ts-caption: 12px; --lh-caption: 16px; height: 32px; }
+}
+/* The closing line: a section-size gap from the photos (it read as one more caption), upright, on the 4 px grid */
+html.warm.g4 body .ab-next-stop { margin-top: var(--space-16); font-style: normal; font-weight: var(--fw-semibold); font-size: var(--ts-lead); line-height: var(--lh-lead); }
 </style>
 <link rel="stylesheet" href="css/glass.css?v=4812ed06">
 <link rel="stylesheet" href="css/swiss.css?v=22223ae7">
-<link rel="stylesheet" href="css/grid.css?v=e04bb7f2">
+<link rel="stylesheet" href="css/grid.css?v=afde13a0">
 <link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
-<link rel="stylesheet" href="css/warm.css?v=7832bd5e">
+<link rel="stylesheet" href="css/warm.css?v=d4e676d2">
 
 <!-- ── NAV ── -->
 <nav class="nav" id="main-nav"></nav>
@@ -563,8 +595,8 @@ html.warm .ab-doodle--star { z-index: 2; left: -24px; bottom: 32px; width: 48px;
   <div class="ab-hero">
     <div class="ab-hero-text">
       <p class="ab-eyebrow"><span lang="en" class="t-en">About</span><span lang="ru" class="t-ru">Обо мне</span></p>
-      <h1 class="ab-title"><span lang="en" class="t-en">I care whether people make it to the end</span><span lang="ru" class="t-ru">Мне важно, дошёл ли человек до конца</span></h1>
-      <p class="ab-sub"><span lang="en" class="t-en">Senior product designer. Payments, verification, cards and transfer statuses</span><span lang="ru" class="t-ru">Senior продуктовый дизайнер. Платежи, верификация, карты и статусы переводов</span></p>
+      <h1 class="ab-title"><span lang="en" class="t-en">Senior product designer</span><span lang="ru" class="t-ru">Senior продуктовый дизайнер</span></h1>
+      <p class="ab-sub"><span lang="en" class="t-en">Payments, verification, cards and transfer statuses</span><span lang="ru" class="t-ru">Платежи, верификация, карты и статусы переводов</span></p>
       <ul class="ab-facts">
         <li><span lang="en" class="t-en">8 years in design · Profee, Sber, Beeline</span><span lang="ru" class="t-ru">8 лет в дизайне · Profee, Сбер, Билайн</span></li>
         <li><span lang="en" class="t-en">Prague, permanent residence · remote, CET</span><span lang="ru" class="t-ru">Прага, ПМЖ · удалённо</span></li>
@@ -597,8 +629,8 @@ html.warm .ab-doodle--star { z-index: 2; left: -24px; bottom: 32px; width: 48px;
     <h2 class="section-label"><span lang="en" class="t-en">Information</span><span lang="ru" class="t-ru">Коротко</span></h2>
     <div class="section-content">
       <div class="info-text">
-        <p lang="en" class="t-en">I’m a product designer in Prague. I’ve worked in fintech, telecom and e-commerce for 8 years</p>
-        <p lang="ru" class="t-ru">Я продуктовый дизайнер, живу в Праге. Восемь лет работаю в финтехе, телекоме и e-commerce</p>
+        <p lang="en" class="t-en">I’ve worked as a product designer in fintech, telecom and e-commerce for 8 years</p>
+        <p lang="ru" class="t-ru">Восемь лет работаю продуктовым дизайнером в финтехе, телекоме и e-commerce</p>
 
         <p lang="en" class="t-en">At Profee I worked under the head of design on a product for people who send money from Europe to India, Pakistan, Uzbekistan and other countries. My part was verification, cards, transfer statuses and wallet top-ups</p>
         <p lang="ru" class="t-ru">В Profee под руководством хеда дизайна работала над продуктом для тех, кто переводит деньги из Европы в Индию, Пакистан, Узбекистан и другие страны. Там я делала верификацию, карты, статусы переводов и пополнение кошелька</p>
@@ -606,8 +638,6 @@ html.warm .ab-doodle--star { z-index: 2; left: -24px; bottom: 32px; width: 48px;
         <p lang="en" class="t-en">I’ve also mentored other designers. I like seeing someone stop second-guessing their own decisions</p>
         <p lang="ru" class="t-ru">Ещё я была ментором для других дизайнеров. Мне нравится видеть, как человек перестаёт сомневаться в своих решениях</p>
 
-        <p lang="en" class="info-looking t-en">Complex flows – verification, transfers, cards. <strong>Senior product designer</strong>, Prague · remote, worldwide</p>
-        <p lang="ru" class="info-looking t-ru">Сложные сценарии — верификация, переводы, карты. <strong>Senior продуктовый дизайнер</strong>, Прага · удалённо</p>
 
         <p lang="en" class="t-en">I moved to Prague, so I know what it’s like to figure out a new country from scratch. That’s why I feel close to Profee’s users. Many of them live far from home too</p>
         <p lang="ru" class="t-ru">Я переехала в Прагу и знаю, каково разбираться в новой стране с нуля. Поэтому мне близки пользователи Profee. Многие из них тоже живут вдали от дома</p>
@@ -620,52 +650,11 @@ html.warm .ab-doodle--star { z-index: 2; left: -24px; bottom: 32px; width: 48px;
     <h2 class="section-label"><span lang="en" class="t-en">Experience</span><span lang="ru" class="t-ru">Опыт</span></h2>
     <div class="section-content">
       <ol class="ab-ledger">
-        <li><span class="ab-y">2025–2026</span><span lang="en" class="ab-co t-en">Profee</span><span lang="ru" class="ab-co t-ru">Profee</span><span lang="en" class="ab-role t-en">Product designer · payments, cards, verification</span><span lang="ru" class="ab-role t-ru">Продуктовый дизайнер · платежи, карты, верификация</span><span lang="en" class="ab-out t-en">Share of active senders opening the rebuilt Cards tab, in four months <b>×2</b></span><span lang="ru" class="ab-out t-ru">Доля активных отправителей, которые заходят в новую вкладку «Карты», за четыре месяца <b>×2</b></span></li>
+        <li><span class="ab-y">2025–2026</span><span lang="en" class="ab-co t-en">Profee</span><span lang="ru" class="ab-co t-ru">Profee</span><span lang="en" class="ab-role t-en">Product designer · verification, transfer statuses, cards, wallet top-ups</span><span lang="ru" class="ab-role t-ru">Продуктовый дизайнер · верификация, статусы переводов, карты, пополнение кошелька</span><span lang="en" class="ab-out t-en"><b>−54%</b> verification tickets per 1,000 new users<span class="ab-out-2">Share of senders topping up the wallet <b>≈×1.8</b> against iOS without the button</span></span><span lang="ru" class="ab-out t-ru"><b>−54%</b> обращений о верификации на 1 000 новичков<span class="ab-out-2">Доля пополняющих кошелёк выросла в <b>≈1,8 раза</b> против iOS без кнопки</span></span></li>
         <li><span class="ab-y">2023–2025</span><span lang="en" class="ab-co t-en">Beeline</span><span lang="ru" class="ab-co t-ru">Билайн</span><span lang="en" class="ab-role t-en">Product designer · digital services, gamification</span><span lang="ru" class="ab-role t-ru">Продуктовый дизайнер · цифровые сервисы, геймификация</span><span lang="en" class="ab-out t-en"><b>+1M</b> monthly active users</span><span lang="ru" class="ab-out t-ru"><b>+1 млн</b> активных пользователей в месяц</span></li>
-        <li><span class="ab-y">2022–2023</span><span lang="en" class="ab-co t-en">SberSpasibo</span><span lang="ru" class="ab-co t-ru">СберСпасибо</span><span lang="en" class="ab-role t-en">Lead designer · loyalty, 4 game products</span><span lang="ru" class="ab-role t-ru">Ведущий дизайнер · лояльность, 4 игровых продукта</span><span lang="en" class="ab-out t-en">Bonus redemption up to <b>×3</b> after the redesign</span><span lang="ru" class="ab-out t-ru">Бонусы тратят до <b>3 раз</b> чаще после редизайна</span></li>
+        <li><span class="ab-y">2022–2023</span><span lang="en" class="ab-co t-en">SberSpasibo</span><span lang="ru" class="ab-co t-ru">СберСпасибо</span><span lang="en" class="ab-role t-en">Lead designer · loyalty, 4 game products</span><span lang="ru" class="ab-role t-ru">Ведущий дизайнер · лояльность, 4 игровых продукта</span><span lang="en" class="ab-out t-en"><b>Up to ×3</b> bonus redemption after the redesign</span><span lang="ru" class="ab-out t-ru"><b>До 3 раз</b> чаще тратят бонусы после редизайна</span></li>
       </ol>
       <p class="ab-more"><a href="anastasiia-cv.html"><span lang="en" class="t-en">Full experience in the CV →</span><span lang="ru" class="t-ru">Подробнее — в резюме →</span></a></p>
-    </div>
-  </div>
-
-  <!-- ── PRINCIPLES ── -->
-  <div class="about-section" id="principles">
-    <h2 class="section-label"><span lang="en" class="t-en">Principles</span><span lang="ru" class="t-ru">Принципы</span></h2>
-    <div class="section-content">
-      <div class="beliefs-list">
-
-        <div class="belief-item">
-          <span class="belief-num">01</span>
-          <div class="belief-body">
-            <h3 lang="en" class="belief-title t-en">I ship once the flow works</h3>
-            <h3 lang="ru" class="belief-title t-ru">Выпускаю, когда сценарий работает</h3>
-            <p lang="en" class="belief-note t-en">A version goes out once it solves the problem. Then I check the numbers and fix it. Some mistakes only show up with real users</p>
-            <p lang="ru" class="belief-note t-ru">Версия уходит в релиз, когда решает задачу. Потом смотрю на цифры и правлю. Некоторые ошибки видно только на живых пользователях</p>
-          </div>
-        </div>
-
-        <div class="belief-item">
-          <span class="belief-num">02</span>
-          <div class="belief-body">
-            <h3 lang="en" class="belief-title t-en">I design the screen and the copy together</h3>
-            <h3 lang="ru" class="belief-title t-ru">Экран и текст делаю вместе</h3>
-            <p lang="en" class="belief-note t-en">Labels go into the mockup along with the screen. If a button doesn’t make clear what happens after the tap, the screen isn’t done</p>
-            <p lang="ru" class="belief-note t-ru">Подписи появляются в макете вместе с экраном. Если по кнопке непонятно, что будет после нажатия, экран ещё не готов</p>
-          </div>
-        </div>
-
-        <div class="belief-item">
-          <span class="belief-num">03</span>
-          <div class="belief-body">
-            <h3 lang="en" class="belief-title t-en">If someone has to struggle, let it be the team</h3>
-            <h3 lang="ru" class="belief-title t-ru">Если кому-то и должно быть сложно, то команде</h3>
-            <p lang="en" class="belief-note t-en">A clear flow often takes more engineering effort. I accept that so it’s easier for the person holding the phone</p>
-            <p lang="ru" class="belief-note t-ru">Понятный сценарий часто стоит разработке больше времени и сил. Я на это иду, чтобы человеку с телефоном в руках было проще</p>
-          </div>
-        </div>
-
-      </div>
-
     </div>
   </div>
 
@@ -733,33 +722,33 @@ html.warm .ab-doodle--star { z-index: 2; left: -24px; bottom: 32px; width: 48px;
         <div class="gallery-track">
 
           <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_9_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" alt="Selfie with colleagues from Sber at the office" data-alt-ru="Селфи с коллегами из Сбера в офисе">
+            <img src="images/about/photo_9_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" width="960" height="1280" alt="Selfie with colleagues from Sber at the office" data-alt-ru="Селфи с коллегами из Сбера в офисе">
             <span class="gallery-badge"><span lang="en" class="t-en">Sber</span><span lang="ru" class="t-ru">Сбер</span></span>
             <div class="gallery-cap"><span lang="en" class="t-en">Masha, Ksyusha and me</span><span lang="ru" class="t-ru">Маша, Ксюша и я</span></div>
           </div>
 
           <div class="gallery-item gallery-item--land">
-            <img style="aspect-ratio: auto 1280 / 960;" src="images/about/photo-profee-ux-editor.jpg" loading="lazy" decoding="async" alt="Selfie with a UX writer colleague from Profee in a bar" data-alt-ru="Селфи с коллегой — UX-редактором из Profee в баре">
+            <img src="images/about/photo-profee-ux-editor.jpg" loading="lazy" decoding="async" width="1280" height="960" alt="Selfie with a UX writer colleague from Profee in a bar" data-alt-ru="Селфи с коллегой — UX-редактором из Profee в баре">
             <span class="gallery-badge"><span lang="en" class="t-en">Profee</span><span lang="ru" class="t-ru">Profee</span></span>
             <div class="gallery-cap"><span lang="en" class="t-en">with my favourite UX writer</span><span lang="ru" class="t-ru">с любимым UX-редактором</span></div>
           </div>
 
           <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_24_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" alt="Abyssinian cat lying on the desk next to a laptop" data-alt-ru="Абиссинский кот лежит на столе рядом с ноутбуком">
+            <img src="images/about/photo_24_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" width="960" height="1280" alt="Abyssinian cat lying on the desk next to a laptop" data-alt-ru="Абиссинский кот лежит на столе рядом с ноутбуком">
             <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
             <div class="gallery-cap"><span lang="en" class="t-en">junior Texas</span><span lang="ru" class="t-ru">джуниор Техас</span></div>
           </div>
 
           <div class="gallery-item gallery-item--land">
-            <img style="aspect-ratio: auto 1280 / 960;" src="images/about/photo_17_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" alt="Selfie with former Beeline colleagues at a long table in a restaurant" data-alt-ru="Селфи с бывшими коллегами из Билайна за длинным столом в ресторане">
+            <img src="images/about/photo_17_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" width="1280" height="960" alt="Selfie with former Beeline colleagues at a long table in a restaurant" data-alt-ru="Селфи с бывшими коллегами из Билайна за длинным столом в ресторане">
             <span class="gallery-badge"><span lang="en" class="t-en">Beeline</span><span lang="ru" class="t-ru">Билайн</span></span>
             <div class="gallery-cap"><span lang="en" class="t-en">after-work hangout</span><span lang="ru" class="t-ru">посиделки после работы</span></div>
           </div>
 
           <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_16_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" alt="At a design exhibition, standing in a binary code projection" data-alt-ru="На дизайнерской выставке, в проекции двоичного кода">
+            <img src="images/about/photo_16_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" width="960" height="1280" alt="At a design exhibition, standing in a binary code projection" data-alt-ru="На дизайнерской выставке, в проекции двоичного кода">
             <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">at a design exhibition</span><span lang="ru" class="t-ru">на дизайнерской выставке</span></div>
+            <div class="gallery-cap"><span lang="en" class="t-en">at a design exhibition</span><span lang="ru" class="t-ru">на дизайн-выставке</span></div>
           </div>
 
           <div class="gallery-item gallery-item--feat">
@@ -771,15 +760,15 @@ html.warm .ab-doodle--star { z-index: 2; left: -24px; bottom: 32px; width: 48px;
           </div>
 
           <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_23_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" alt="White cat sitting on my lap while I work on Profee" data-alt-ru="Белая кошка сидит у меня на коленях, пока я работаю над Profee">
+            <img src="images/about/photo_23_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" width="960" height="1280" alt="White cat sitting on my lap while I work on Profee" data-alt-ru="Белая кошка сидит у меня на коленях, пока я работаю над Profee">
             <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
             <div class="gallery-cap"><span lang="en" class="t-en">junior Alaska</span><span lang="ru" class="t-ru">джуниор Аляска</span></div>
           </div>
 
           <div class="gallery-item gallery-item--port">
-            <img style="aspect-ratio: auto 960 / 1280;" src="images/about/photo_5_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" alt="Standing in the hall at DesignConf, facing the stage with a speaker on the big screen" data-alt-ru="В зале DesignConf, лицом к сцене, на большом экране спикер">
+            <img src="images/about/photo_5_2026-09-18_10-37-56.jpg" loading="lazy" decoding="async" width="960" height="1280" alt="Standing in the hall at DesignConf, facing the stage with a speaker on the big screen" data-alt-ru="В зале DesignConf, лицом к сцене, на большом экране спикер">
             <span class="gallery-badge"><span lang="en" class="t-en">Life</span><span lang="ru" class="t-ru">Жизнь</span></span>
-            <div class="gallery-cap"><span lang="en" class="t-en">at DesignConf</span><span lang="ru" class="t-ru">на конференции DesignConf</span></div>
+            <div class="gallery-cap"><span lang="en" class="t-en">at DesignConf</span><span lang="ru" class="t-ru">на DesignConf</span></div>
           </div>
 
         </div>
@@ -793,14 +782,10 @@ html.warm .ab-doodle--star { z-index: 2; left: -24px; bottom: 32px; width: 48px;
           <span lang="ru" class="t-ru">Связаться →</span>
         </a>
         <a href="https://www.linkedin.com/in/anastasiiasukhanek/" target="_blank" rel="noopener" class="contact-btn contact-btn-outline">
-          LinkedIn
+          LinkedIn <span aria-hidden="true">↗</span>
         </a>
         <a href="https://www.behance.net/anastasiiasukhanek" target="_blank" rel="noopener" class="contact-btn contact-btn-outline">
-          Behance
-        </a>
-        <a href="anastasiia-cv.html" class="contact-btn contact-btn-outline">
-          <span lang="en" class="t-en">CV →</span>
-          <span lang="ru" class="t-ru">Резюме →</span>
+          Behance <span aria-hidden="true">↗</span>
         </a>
       </div>
 
@@ -994,10 +979,15 @@ html.warm .ab-doodle--star { z-index: 2; left: -24px; bottom: 32px; width: 48px;
       }
     }
     else m.loading = 'lazy';
-    b.type = 'button'; b.setAttribute('aria-label', it.querySelector('.gallery-cap').textContent.trim());
+    b.type = 'button';
     b.appendChild(m);
+    // Caption without frame numbers (the big first tile put «01» after «04»): a work photo shows the company,
+    // a life photo its own caption instead of a fifth «Life». The rest of the caption is there for screen readers;
+    // both languages stay in the markup and the lang CSS hides the other one, so the name follows the switch
+    var badge = it.querySelector('.gallery-badge'), full = it.querySelector('.gallery-cap');
+    var life = badge.querySelector('.t-en') && badge.querySelector('.t-en').textContent.trim() === 'Life';
     var cap = document.createElement('span'); cap.className = 'ab-sheet-cap';
-    cap.innerHTML = '<i>' + String(i + 1).padStart(2, '0') + '</i>' + it.querySelector('.gallery-badge').innerHTML;
+    cap.innerHTML = life ? full.innerHTML : badge.innerHTML + '<span class="ab-sr">: ' + full.innerHTML + '</span>';
     b.appendChild(cap);
     b.addEventListener('click', function () { it.click(); });
     li.appendChild(b); sheet.appendChild(li);

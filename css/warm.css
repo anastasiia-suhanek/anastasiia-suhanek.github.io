@@ -455,6 +455,8 @@ html.warm.g4 :is(.wm-btn--fill, .contact-btn-primary, .nf-btn--main) {
   background: var(--bg-inverse); border-color: var(--bg-inverse); color: var(--text-inverse);
 }
 html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn) { display: inline-flex; }
+/* The nav button too, so its text sits in the middle; only where site.css shows it (it hides at ≤900) */
+@media (min-width: 901px) { html.warm.g4 .nav-cta { display: inline-flex; } }
 html.warm.g4 :is(.nav-cta, .ks-play, .proto-hint) { height: var(--btn-h-s); padding: var(--btn-pad-s); }
 html.warm.g4 :is(.to-top, .slider-btn) { width: var(--btn-icon) !important; height: var(--btn-icon) !important; padding: 0; }
 html.warm.g4 .nav-cta::after { color: inherit; }
@@ -469,6 +471,12 @@ html.warm.g4 :is(.wm-btn--fill, .contact-btn-primary, .nf-btn--main):hover:not(:
   background: var(--teal); border-color: var(--teal); color: var(--text-inverse);
 }
 html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .to-top, .slider-btn):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* One focus ring for every link and control (2026-12-14): the red ring the buttons use, not the browser's blue.
+   The lightbox keeps its white ring on the dark backdrop */
+html.warm.g4 :is(a, button, summary, [role="button"], [tabindex]):not(.lightbox-btn):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* Small text links and the EN/RU switch: a 44 px tall hit area around them, nothing changes on screen */
+html.warm.g4 :is(.lang-toggle .lang-btn, .footer-links a, .ab-more a) { position: relative; }
+html.warm.g4 :is(.lang-toggle .lang-btn, .footer-links a, .ab-more a)::after { content: ''; position: absolute; inset: -14px -4px; }
 @media (prefers-reduced-motion: reduce) {
   html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .to-top, .slider-btn) { transition: none; }
 }

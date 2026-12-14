@@ -4,12 +4,12 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-ru="Анастасия Суханек — senior продуктовый дизайнер, дизайн-системы">Anastasiia Sukhanek – Senior Product Designer, Design Systems</title>
-<meta name="description" content="Senior product designer who builds design systems: two-layer tokens in Figma Variables, components whose properties match code, accessibility checked in code. Prague or remote" data-ru="Senior продуктовый дизайнер, который строит дизайн-системы: токены в Figma Variables, компоненты, которые совпадают с кодом, и автопроверка доступности. Прага или удалённо">
+<meta name="description" content="Design systems in Figma and in code. Two-layer tokens in Figma Variables, components whose properties match the code, accessibility checked in code. Prague or remote" data-ru="Дизайн-системы в Figma и в коде. Двухслойные токены в Figma Variables, компоненты со свойствами как в коде и автопроверка доступности. Прага или удалённо">
 <meta name="author" content="Anastasiia Sukhanek">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Anastasiia Sukhanek – Design Systems">
 <meta property="og:description" content="Two-layer tokens, components whose properties match code, accessibility checked in code">
-<meta property="og:image" content="https://anastasiia-suhanek.github.io/og-image.jpg?v=1">
+<meta property="og:image" content="https://anastasiia-suhanek.github.io/images/og/systems.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -40,7 +40,7 @@ code, .mono { font-family: var(--mono); font-size: 12px; line-height: 16px; }
 /* Top bar */
 .top { border-bottom: 1px solid var(--rule); background: var(--bg); }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: 56px; font-size: 12px; line-height: 16px; }
-.top-home { font-weight: 600; }
+.top-home { font-weight: 600; padding-block: 4px; }
 .lang { display: flex; gap: 4px; margin-left: auto; }
 .lang-btn { background: none; border: 0; color: var(--muted); font: 500 12px/16px var(--sans); cursor: pointer; padding: 4px; }
 .lang-btn.lang-active, .lang-btn:hover { color: var(--text); }
@@ -105,10 +105,10 @@ h2 { font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.02
 .case h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
 .case p { color: var(--muted); margin-top: 8px; max-width: 640px; }
 .case p em { font-style: normal; color: var(--text); }
-.case-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; font-size: 12px; line-height: 16px; font-weight: 500; }
-.case-links a { color: var(--accent); border-bottom: 1px solid var(--accent-100); }
-.case-links a:hover { border-color: var(--accent); }
-.case figure { margin-top: 24px; border: 1px solid var(--rule); background: var(--bg-alt); }
+.case-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: 12px; line-height: 16px; font-weight: 500; }
+.case-links a { color: var(--accent); padding-block: 4px; text-decoration: underline 1px var(--accent-100); text-underline-offset: 4px; } /* 24 px tap height; margins around trimmed by 4 px so nothing moves */
+.case-links a:hover { text-decoration-color: var(--accent); }
+.case figure { margin-top: 20px; border: 1px solid var(--rule); background: var(--bg-alt); }
 .case figcaption { padding: 12px 16px; font-size: 12px; line-height: 16px; color: var(--muted); border-top: 1px solid var(--rule); background: var(--bg); }
 @media (max-width: 719px) { .case { grid-template-columns: 1fr; gap: 12px; } .case-side b { font-size: 36px; line-height: 40px; } }
 
@@ -140,6 +140,7 @@ h2 { font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.02
 .c-links span:first-child { font-size: 12px; color: var(--muted); }
 @media (max-width: 719px) { .contact { grid-template-columns: 1fr; } .c-links a { flex-direction: column; gap: 0; } }
 footer { padding-block: 24px; font-size: 12px; line-height: 16px; color: var(--muted); }
+footer a { display: inline-block; padding-block: 4px; margin-block: -4px; }
 /* The other facets: same block as on the home page, under the hero */
 .also { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 32px; font-size: 16px; line-height: 24px; color: var(--muted); }
 .also a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -148,7 +149,7 @@ footer { padding-block: 24px; font-size: 12px; line-height: 16px; color: var(--m
 
 <header class="top">
   <div class="wrap">
-    <a class="top-home" href="#"><span lang="en" class="t-en">Anastasiia Sukhanek</span><span lang="ru" class="t-ru">Анастасия Сух<span class="acute">а</span>нек</span></a>
+    <a class="top-home" href="../"><span lang="en" class="t-en">Anastasiia Sukhanek</span><span lang="ru" class="t-ru">Анастасия Сух<span class="acute">а</span>нек</span></a>
     <div class="lang"><button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button><button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button></div>
   </div>
 </header>
@@ -195,22 +196,22 @@ footer { padding-block: 24px; font-size: 12px; line-height: 16px; color: var(--m
 
   <section id="work">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-n">01 — <span lang="en" class="t-en">Work</span><span lang="ru" class="t-ru">Работы</span></span><h2><span lang="en" class="t-en">Systems I work on</span><span lang="ru" class="t-ru">Системы, над которыми работаю</span></h2></div>
+      <div class="sec-head"><span class="sec-n">01 — <span lang="en" class="t-en">Work</span><span lang="ru" class="t-ru">Работы</span></span><h2><span lang="en" class="t-en">Systems I’ve worked on</span><span lang="ru" class="t-ru">Системы, над которыми работала</span></h2></div>
       <div class="cases">
         <article class="case">
-          <div class="case-side"><span>Profee · 2025 – <span lang="en" class="t-en">now</span><span lang="ru" class="t-ru">сейчас</span></span><span>iOS · Android · Web</span></div>
+          <div class="case-side"><span>Profee · 2025–2026</span><span>iOS · Android · Web</span></div>
           <div>
             <h3><span lang="en" class="t-en">A new design system for a money transfer app</span><span lang="ru" class="t-ru">Новая дизайн-система приложения для денежных переводов</span></h3>
-            <p lang="en" class="t-en">I’ve been building it since summer 2025: components and tokens in Figma Variables, together with front-end developers, with the head of design reviewing and steering. The copy in components used to be done with UX writers, now it’s done with our AI agents. <em>The verification entry point I designed is one of its components, shared by app and web</em></p>
-            <p lang="ru" class="t-ru">Строю с лета 2025: вместе с фронтенд-разработчиками завожу компоненты и токены в Figma Variables, хед дизайна ревьюит и направляет. Тексты в компонентах раньше писали с UX-редакторами, теперь — с нашими AI-агентами. <em>Точка входа в верификацию, которую я придумала, — один из её компонентов, общий для приложения и веба</em></p>
+            <p lang="en" class="t-en">I built it from summer 2025 to October 2026 with front-end developers. We set up components and tokens in Figma Variables, and the head of design reviewed and steered. Copy in components was first written with UX writers, later with our AI agents. <em>The verification entry point I designed became one of its components, shared by app and web</em></p>
+            <p lang="ru" class="t-ru">Строила её с лета 2025 по октябрь 2026 вместе с фронтенд-разработчиками. Мы заводили компоненты и токены в Figma Variables, хед дизайна ревьюил и направлял. Тексты в компонентах сначала писали с UX-редакторами, потом с нашими AI-агентами. <em>Точка входа в верификацию, которую я придумала, стала одним из компонентов, общим для приложения и веба</em></p>
           </div>
         </article>
         <article class="case">
           <div class="case-side"><b>10</b><span lang="en" class="t-en">verification scenarios, one component</span><span lang="ru" class="t-ru">сценариев верификации, один компонент</span></div>
           <div>
             <h3><span lang="en" class="t-en">One component instead of ten screens</span><span lang="ru" class="t-ru">Один компонент вместо десяти экранов</span></h3>
-            <p lang="en" class="t-en">KYC had ten scenarios, each asking for something different. I designed one entry point in three forms – a card, a bottom sheet and a status banner – and built it into the system with the head of design. <em>Each scenario switches on its own illustration, text and buttons. Verification questions to support halved: −54%</em></p>
-            <p lang="ru" class="t-ru">В KYC было десять сценариев, и в каждом от человека нужно что-то своё. Я придумала одну точку входа в трёх формах — карточка, шторка и баннер статуса — и вместе с хедом дизайна завела её в систему. <em>Каждый сценарий включает свою иллюстрацию, текст и кнопки. Вопросов про верификацию в поддержку стало вдвое меньше: −54%</em></p>
+            <p lang="en" class="t-en">KYC had ten scenarios, each asking for something different. I designed one entry point and made it in three forms. They are a card, a bottom sheet and a status banner. With the head of design I built it into the system. <em>Each scenario switches on its own illustration, text and buttons. Verification questions to support dropped by 54%</em></p>
+            <p lang="ru" class="t-ru">В KYC было десять сценариев, и в каждом от человека нужно что-то своё. Я придумала одну точку входа и сделала её в трёх формах. Это карточка, шторка и баннер статуса. Вместе с хедом дизайна завела её в систему. <em>Каждый сценарий включает свою иллюстрацию, текст и кнопки. Вопросов про верификацию в поддержку стало на 54% меньше</em></p>
             <div class="case-links"><a href="../case-profee-verification.html"><span lang="en" class="t-en">Read the KYC case →</span><span lang="ru" class="t-ru">Кейс про KYC →</span></a></div>
             <figure>
               <img style="aspect-ratio: auto 1454 / 1042;" src="../images/ds/figma-bottom-sheet.png" alt="Bottom sheet component in Figma with its properties: type, illustration, subtitle, buttons" data-alt-ru="Компонент шторки в Figma со свойствами: тип, иллюстрация, подзаголовок, кнопки" loading="lazy">
@@ -223,8 +224,8 @@ footer { padding-block: 24px; font-size: 12px; line-height: 16px; color: var(--m
           <div class="case-side"><b>21/21</b><span lang="en" class="t-en">stories pass automated accessibility checks</span><span lang="ru" class="t-ru">примеров компонентов проходят проверку доступности</span></div>
           <div>
             <h3><span lang="en" class="t-en">The same components, checked in code</span><span lang="ru" class="t-ru">Те же компоненты с проверкой в коде</span></h3>
-            <p lang="en" class="t-en">An anonymised sample of the system rebuilt in React and Storybook. Tokens live in one JSON, props mirror the Figma properties one to one. <em>The tests caught secondary button text at 3.98:1 – it looked fine in Figma. A darker token fixed it: 5.3:1</em></p>
-            <p lang="ru" class="t-ru">Обезличенная часть системы, пересобранная на React и Storybook. Токены лежат в одном JSON, пропсы один в один повторяют свойства в Figma. <em>Тесты поймали текст вторичной кнопки с контрастом 3,98:1 — в Figma он выглядел нормально. Исправила более тёмным токеном: 5,3:1</em></p>
+            <p lang="en" class="t-en">An anonymised sample of the system rebuilt in React and Storybook. Tokens live in one JSON, props mirror the Figma properties one to one. <em>The tests caught secondary button text at 3.98:1, though it looked fine in Figma. A darker token raised it to 5.3:1</em></p>
+            <p lang="ru" class="t-ru">Обезличенная часть системы, пересобранная на React и Storybook. Токены лежат в одном JSON, пропсы один в один повторяют свойства в Figma. <em>Тесты поймали текст вторичной кнопки с контрастом 3,98:1, хотя в Figma он выглядел нормально. Более тёмный токен поднял его до 5,3:1</em></p>
             <div class="case-links"><a href="../design-system/" data-href-ru="../design-system/?globals=locale:ru">Storybook ↗</a><a href="https://www.figma.com/design/d8WTz9z1dh04l7Nm8dcRvG" target="_blank" rel="noopener">Figma ↗</a><a href="https://github.com/anastasiia-suhanek/design-system" target="_blank" rel="noopener">GitHub ↗</a></div>
           </div>
         </article>

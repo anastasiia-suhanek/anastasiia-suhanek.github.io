@@ -356,19 +356,18 @@ html.warm .rb-cover.rb-flow { position: relative; overflow: hidden; aspect-ratio
 .rb-flow .fl-burst { left: 236px; top: 12px; width: 120px; height: 120px; overflow: visible; opacity: 0; }
 .rb-flow .fl-burst path { fill: none; stroke: var(--ink, #1F1B16); stroke-width: 3; stroke-linecap: round; }
 
-/* ━━ Contact: each way to reach me is its own card ━━ */
+/* ━━ Contact: each way to reach me is its own card, drawn like the «Thin» buttons (2026-12-14):
+   1 px ink line, 8 px radius, no fill colour; was 2 px / 24 px with a butter CV card and looked like another system.
+   Padding takes the 1 px line back so the card height stays ÷4. Hover fills with sand, the CV card only stands apart by the gap */
 html.warm.g4 .contact-inner { border-top: 0; }
-html.warm .contact-links { display: grid; gap: var(--space-3); border-top: 0; }
+html.warm .contact-links { display: grid; gap: var(--space-2); border-top: 0; }
 /* swiss.css paints every contact border with the hairline colour, !important */
 html.warm.g4 .contact-links .contact-link { border-color: var(--border-strong) !important; }
-html.warm.g4 .contact-links .contact-link { padding: var(--space-4) var(--space-6) !important; background: var(--bg-card); border: var(--line); border-radius: var(--r-2xl); transition: background .15s; }
+html.warm.g4 .contact-links .contact-link { padding: calc(var(--space-4) - var(--btn-border)) calc(var(--space-5) - var(--btn-border)) !important; background: transparent; border: var(--btn-border) solid var(--border-strong); border-radius: var(--btn-radius); transition: background .15s; }
 html.warm.g4 .contact-links .contact-link:hover { background: var(--sand); }
-html.warm .contact-arrow { color: var(--accent); }
-html.warm.g4 .contact-links .contact-link--cv { margin-top: var(--space-3) !important; background: var(--highlight); }
-@media (max-width: 480px) {
-  html.warm.g4 .contact-links .contact-link { padding: var(--space-4) var(--space-5) !important; }
-  html.warm.g4 .contact-links .contact-link-value { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
-}
+html.warm.g4 .contact-links .contact-link-value { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
+html.warm .contact-arrow { color: var(--text); }
+html.warm.g4 .contact-links .contact-link--cv { margin-top: var(--space-4) !important; }
 @media (prefers-reduced-motion: reduce) { html.warm .contact-link, html.warm .rb-row { transition: none; } }
 
 /* ━━ Inner pages: one title style and sentence-case labels (2026-12-12) ━━

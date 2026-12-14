@@ -791,6 +791,13 @@ html.swiss.g4 .hero .sw-lead { font-weight: 300; }
   color: var(--text-mid);
   line-height: var(--lh-relaxed);
   max-width: 44ch;
+  text-wrap: pretty;
+}
+/* Where I work is its own line: the dot never hangs at a line break */
+.contact-text .contact-where {
+  display: block;
+  margin-top: var(--space-1);
+  white-space: nowrap;
 }
 
 .contact-links {
@@ -874,7 +881,7 @@ html.swiss.g4 .hero .sw-lead { font-weight: 300; }
 <link rel="stylesheet" href="css/swiss.css?v=22223ae7">
 <link rel="stylesheet" href="css/grid.css?v=afde13a0">
 <link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
-<link rel="stylesheet" href="css/warm.css?v=d4e676d2">
+<link rel="stylesheet" href="css/warm.css?v=8837bcb6">
 
 <!-- ── NAV ── -->
 <nav class="nav" id="main-nav"></nav>
@@ -987,7 +994,6 @@ html.swiss.g4 .hero .sw-lead { font-weight: 300; }
   </div>
   <p class="rb-facets"><span lang="en" class="t-en">More work</span><span lang="ru" class="t-ru">Ещё</span>
     <a href="design-system/" data-href-ru="design-system/?globals=locale:ru"><span lang="en" class="t-en">Design system in code →</span><span lang="ru" class="t-ru">Дизайн-система в коде →</span></a>
-    <a href="case-frame.html"><span lang="en" class="t-en">Frame: Figma → code →</span><span lang="ru" class="t-ru">Frame: Figma → код →</span></a>
     <a href="case-profee-cards.html#ai"><span lang="en" class="t-en">AI copy agents →</span><span lang="ru" class="t-ru">AI-агенты для текстов →</span></a></p>
   <script>
     // Rows with data-href-ru open the Russian version when the site is in Russian
@@ -1045,8 +1051,8 @@ html.swiss.g4 .hero .sw-lead { font-weight: 300; }
           <span lang="en" class="t-en">Get in touch</span>
           <span lang="ru" class="t-ru">Напишите мне</span>
         </h2>
-        <p lang="en" class="t-en">Complex flows – verification, transfers, cards. Prague · remote, worldwide</p>
-        <p lang="ru" class="t-ru">Сложные сценарии — верификация, переводы, карты. Прага · удалённо, из любой страны</p>
+        <p lang="en" class="t-en">Complex flows&nbsp;– verification, transfers, cards <span class="contact-where">Prague&nbsp;· remote, worldwide</span></p>
+        <p lang="ru" class="t-ru">Сложные сценарии&nbsp;— верификация, переводы, карты <span class="contact-where">Прага&nbsp;· удалённо, из&nbsp;любой страны</span></p>
       </div>
       <div class="contact-links">
         <a class="contact-link" href="https://t.me/suhastasiia" target="_blank" rel="noopener">

@@ -23,7 +23,6 @@ Pronunciation: Su-KHA-nek, stress on the «a» (Суха́нек)
 - [Top up in the transfer](https://anastasiia-suhanek.github.io/case-profee-topup.html): a Top up button right in the payment step, the share of Android senders who top up the wallet ×3.2 (2.1% → 6.7%), about ×1.8 against iOS, which didn't have the button yet
 - [Gamification at Sber](https://anastasiia-suhanek.github.io/case-sber-spasibo.html): games and tasks in the SberSpasibo loyalty programme, up to ×3 bonus redemption
 - [EaveAI](https://anastasiia-suhanek.github.io/case-eaveai.html): freelance redesign of a Telegram mini app for tracking X Spaces – navigation, host profiles, topic filter and a clearer subscription; design handed over to the client
-- [Frame](https://anastasiia-suhanek.github.io/case-frame.html): from a Figma component to a design-system React component with a story and tests, then a pull request; 81% of the settings rebuilt on average, 27 tests passing
 
 ## Other views
 

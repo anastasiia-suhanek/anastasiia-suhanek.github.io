@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <meta charset="UTF-8">
 <link rel="canonical" href="https://anastasiia-suhanek.github.io/case-profee-cards.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-ru="Раздел карт · Profee — Анастасия Суханек">Cards · Profee – Anastasiia Sukhanek</title>
 <meta name="description" content="Case study: rebuilding the Cards product area for Profee on iOS and Android – twice the share of senders opening the Cards tab, and what the card did not change" data-ru="Кейс: новый раздел карт Profee на iOS и Android — вдвое больше отправителей заходят во вкладку «Карты», и что карта не изменила">
@@ -165,7 +165,7 @@ body {
 <link rel="stylesheet" href="css/swiss.css?v=22223ae7">
 <link rel="stylesheet" href="css/grid.css?v=afde13a0">
 <link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
-<link rel="stylesheet" href="css/warm.css?v=9d82920c">
+<link rel="stylesheet" href="css/warm.css?v=b38bee8c">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>
@@ -177,11 +177,12 @@ body {
   <section class="hero">
     <p class="hero-eyebrow"><a class="eyebrow-link" href="profee.html">← Profee</a> · 2025–2026</p>
     <h1>
-      <span lang="en" class="t-en">Cards: everything about the card on one screen</span>
-      <span lang="ru" class="t-ru">Раздел карт: всё о карте на одном экране</span>
+      <span lang="en" class="t-en">Cards: everything about the card on&nbsp;one screen</span>
+      <span lang="ru" class="t-ru">Раздел карт: всё о&nbsp;карте на&nbsp;одном экране</span>
     </h1>
-    <p lang="en" class="hero-desc t-en">Profee already had cards. An abandoned tab left over from an older app: card tiles in a carousel and nothing about the money on them. The bet was that if the card looked and worked like a real product, people would keep money in Profee and pay with it. I redesigned the whole area for iOS and Android</p>
-    <p lang="ru" class="hero-desc t-ru">Карты в Profee уже были. Вкладка из старой версии приложения, заброшенная: карты плитками в карусели и ничего о деньгах на них. Ставка была на то, что если карта будет выглядеть и работать как нормальный продукт, люди начнут держать деньги в Profee и платить картой. Я заново спроектировала весь раздел для iOS и Android</p>
+    <p lang="en" class="hero-desc t-en">Profee already had cards, tucked away in an abandoned tab from an older app. The bet was that if the card looked and worked like a real product, people would keep money in Profee and pay with it</p>
+    <p lang="ru" class="hero-desc t-ru">Карты в Profee уже были, только жили в заброшенной вкладке из старой версии приложения. Ставка была на то, что если карта будет выглядеть и работать как нормальный продукт, люди начнут держать деньги в Profee и платить картой</p>
+    <figure class="hero-art"><img src="images/cards/flow/03.jpg" alt="Cards tab: the card with its linked EUR account and balance above it, Freeze, Card details and Reissue below" data-alt-ru="Вкладка «Карты»: карта, над ней привязанный счёт в евро и баланс, ниже «Заморозить», «Данные карты» и «Перевыпустить»" width="360" height="780"></figure>
     <dl class="case-brief">
       <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">A card spends from its own account, but the old tab never showed that account</span><span lang="ru" class="t-ru">Карта тратит деньги со своего счёта, но в старой вкладке этого счёта нигде не было видно</span></dd></div>
       <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">The whole area rebuilt for iOS and Android: information architecture, every flow, an unmoderated test, the new tab and linked-account screens</span><span lang="ru" class="t-ru">Раздел пересобран для iOS и Android: структура, все сценарии, немодерируемый тест, новая вкладка и экран привязанного счёта</span></dd></div>

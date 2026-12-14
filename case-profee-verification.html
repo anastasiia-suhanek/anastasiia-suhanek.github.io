@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <meta charset="UTF-8">
 <link rel="canonical" href="https://anastasiia-suhanek.github.io/case-profee-verification.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-ru="Подтверждение личности · Profee — Анастасия Суханек">ID verification · Profee – Anastasiia Sukhanek</title>
 <meta name="description" content="Case study: 10 KYC verification entry points in the Profee app and web, rebuilt as one design system component. Verification tickets per new user fell by 54%" data-ru="Кейс: 10 точек входа в верификацию Profee собраны в один компонент. Обращений о верификации на 1 000 новичков стало на 54% меньше">
@@ -288,7 +288,7 @@ body {
 <link rel="stylesheet" href="css/swiss.css?v=22223ae7">
 <link rel="stylesheet" href="css/grid.css?v=afde13a0">
 <link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
-<link rel="stylesheet" href="css/warm.css?v=9d82920c">
+<link rel="stylesheet" href="css/warm.css?v=b38bee8c">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>
@@ -301,10 +301,11 @@ body {
     <p class="hero-eyebrow"><a class="eyebrow-link" href="profee.html">← Profee</a> · 2025</p>
     <h1>
       <span lang="en" class="t-en">Clear ID verification inside the app</span>
-      <span lang="ru" class="t-ru">Понятное подтверждение личности в приложении</span>
+      <span lang="ru" class="t-ru">Понятное подтверждение личности в&nbsp;приложении</span>
     </h1>
-    <p lang="en" class="hero-desc t-en">Without verification, you can only send money up to a limit. When people hit that limit and can’t tell what we want from them, they leave. Or write to support</p>
-    <p lang="ru" class="hero-desc t-ru">Без верификации деньги можно переводить только в пределах лимита. А когда человек упирается в лимит и не понимает, чего от него хотят, он уходит. Или пишет в поддержку</p>
+    <p lang="en" class="hero-desc t-en">Until people verify their ID, Profee only lets them send up to a limit. Many hit it, can’t work out what we want from them and leave. We kept the verification bot as it was and rebuilt everything that leads people to it</p>
+    <p lang="ru" class="hero-desc t-ru">Без верификации в Profee деньги можно переводить только в пределах лимита. Человек упирается в лимит, не понимает, чего от него хотят, и уходит. Бота для проверки мы так и оставили, а переделали всё, что к нему ведёт</p>
+    <figure class="hero-art"><img src="images/verif/screen-finish-verif.png" alt="'Finish verification' modal with megaphone illustration" data-alt-ru="Шторка «Завершите верификацию» с иллюстрацией мегафона" width="360" height="780"></figure>
     <dl class="case-brief">
       <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">Verification turned up in ten places, and each one explained it its own way. The main reminder lived in an email that sent you off to some bot, and people wrote to support that it looked suspicious</span><span lang="ru" class="t-ru">Верификация всплывала в десяти местах, и везде её объясняли по-своему. Главное напоминание вообще жило в письме, откуда надо было перейти в какого-то бота. Люди так и писали в поддержку. Подозрительно</span></dd></div>
       <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">First I worked out where and why people run into verification at all, and put it all on one big map. Then the head of design and I moved verification out of emails and into the app. That became one component in three forms, and it lives in the design system</span><span lang="ru" class="t-ru">Сначала я разобралась, где и почему человек вообще упирается в верификацию, и собрала всё в большую карту. Потом мы с хедом вытащили верификацию из писем в приложение. Так появился один компонент в трёх формах, и он живёт в дизайн-системе</span></dd></div>

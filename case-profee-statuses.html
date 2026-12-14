@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <meta charset="UTF-8">
 <link rel="canonical" href="https://anastasiia-suhanek.github.io/case-profee-statuses.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://www.behance.net/anastasiiasukhanek", "https://t.me/suhastasiia"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-ru="Статусы перевода · Profee — Анастасия Суханек">Transfer statuses · Profee – Anastasiia Sukhanek</title>
 <meta name="description" content="Case study: an Updates timeline for Profee transfers – full transfer history and inline action cards, app and web" data-ru="Кейс: история перевода в Profee — полная хронология и карточки действий прямо в ней, в приложении и на сайте">
@@ -126,7 +126,7 @@ body {
 <link rel="stylesheet" href="css/swiss.css?v=22223ae7">
 <link rel="stylesheet" href="css/grid.css?v=afde13a0">
 <link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
-<link rel="stylesheet" href="css/warm.css?v=9d82920c">
+<link rel="stylesheet" href="css/warm.css?v=b38bee8c">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>
@@ -139,10 +139,11 @@ body {
     <p class="hero-eyebrow"><a class="eyebrow-link" href="profee.html">← Profee</a> · <span lang="en" class="t-en">Oct 2025 – Apr 2026</span><span lang="ru" class="t-ru">октябрь 2025 — апрель 2026</span></p>
     <h1>
       <span lang="en" class="t-en">Where the transfer is now and what it needs to go through</span>
-      <span lang="ru" class="t-ru">Где сейчас перевод и что нужно сделать, чтобы он дошёл</span>
+      <span lang="ru" class="t-ru">Где сейчас перевод и&nbsp;что нужно сделать, чтобы он дошёл</span>
     </h1>
-    <p lang="en" class="hero-desc t-en">Money is a touchy subject. Someone sends a transfer and closes the app. They come back and the transfer is stuck, because it needs a BLIK code. But the old screen showed a single status line, and you couldn’t tell where the transfer had stopped. I added an Updates tab with the transfer’s history and built the action the transfer is waiting for right into it. Later came a home-screen block that brings people back to such a transfer</p>
-    <p lang="ru" class="hero-desc t-ru">Деньги — тема щепетильная. Человек отправил перевод и закрыл приложение. Вернулся, а перевод завис, потому что нужно ввести код BLIK. Только старый экран показывал одну строку статуса, и где перевод застрял, было не понять. Я добавила вкладку «Статусы» с историей перевода и встроила в неё действие, которого перевод ждёт. А позже сделала блок на главной, который возвращает к такому переводу</p>
+    <p lang="en" class="hero-desc t-en">Someone sends a transfer and closes the app. They come back and it’s stuck, waiting for a BLIK code. The old screen didn’t show where it had stopped</p>
+    <p lang="ru" class="hero-desc t-ru">Человек отправил перевод и закрыл приложение. Вернулся, а перевод завис, потому что нужно ввести код BLIK. Где он застрял, по старому экрану было не понять</p>
+    <figure class="hero-art"><img src="images/statuses/transfer-flow-3.png" alt="Updates tab with the BLIK code action card" data-alt-ru="Вкладка «Статусы» с карточкой действия для кода BLIK" width="720" height="1628"></figure>
     <dl class="case-brief">
       <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">The transfer screen showed only the current status: no history, nothing about what came next</span><span lang="ru" class="t-ru">Экран перевода показывал только текущий статус: ни истории, ни того, что будет дальше</span></dd></div>
       <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">An Updates tab with the full history and the actions a transfer waits for, then a home-screen block that brings people back</span><span lang="ru" class="t-ru">Вкладка «Статусы» со всей историей перевода и действиями, которых он ждёт, а позже блок на главной, который возвращает к переводу</span></dd></div>

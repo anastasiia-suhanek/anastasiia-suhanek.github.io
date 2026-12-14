@@ -299,15 +299,6 @@ body {
 .contact-btn-outline:hover { border-color: var(--text); color: var(--text); }
 
 /* The last line of the route, kept from the old showreel */
-.ab-next-stop {
-  font-family: var(--f-display);
-  font-size: var(--fs-h4);
-  font-style: italic;
-  line-height: var(--lh-normal);
-  color: var(--text);
-  margin-top: var(--space-8);
-}
-
 /* ── FADE-IN ── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(10px); }
@@ -578,7 +569,7 @@ html.warm.g4 body .ab-sheet .ab-sheet-cap::first-letter { text-transform: upperc
   html.warm.g4 body .ab-sheet .ab-sheet-cap { --ts-caption: 12px; --lh-caption: 16px; height: 32px; }
 }
 /* The closing line: a section-size gap from the photos (it read as one more caption), upright, on the 4 px grid */
-html.warm.g4 body .ab-next-stop { margin-top: var(--space-16); font-style: normal; font-weight: var(--fw-semibold); font-size: var(--ts-lead); line-height: var(--lh-lead); }
+html.warm.g4 body .contact-row { margin-top: var(--space-16); }
 </style>
 <link rel="stylesheet" href="css/glass.css?v=4812ed06">
 <link rel="stylesheet" href="css/swiss.css?v=22223ae7">
@@ -683,21 +674,23 @@ html.warm.g4 body .ab-next-stop { margin-top: var(--space-16); font-style: norma
         <li class="core-item">
           <span lang="en" class="t-en">UX writing and localisation with Claude agents</span>
           <span lang="ru" class="t-ru">UX-тексты и локализация с&nbsp;агентами на Claude</span>
-          <span class="core-item-sub">Claude · ChatGPT · PR review</span>
+          <span class="core-item-sub">Claude · PR review</span>
+        </li>
+        <li class="core-item">
+          <span lang="en" class="t-en">Prototypes and design system in code</span>
+          <span lang="ru" class="t-ru">Прототипы и дизайн-система в&nbsp;коде</span>
+          <span class="core-item-sub">React · Storybook · Claude Code</span>
         </li>
       </ul>
       <div class="tags-grid tags-grid--after">
-        <span class="tag">Figma</span>
+        <span class="tag">Figma Variables</span>
         <span class="tag">ProtoPie</span>
         <span class="tag">Wynde</span>
         <span class="tag">Amplitude</span>
         <span class="tag">Metabase</span>
-        <span class="tag">Notion</span>
-        <span class="tag">Jira</span>
-        <span class="tag">Claude</span>
-        <span class="tag">ChatGPT</span>
-        <span class="tag">Gemini</span>
-        <span class="tag">Midjourney</span>
+        <span class="tag">Storybook</span>
+        <span class="tag">React</span>
+        <span class="tag">Claude Code</span>
       </div>
     </div>
   </div>
@@ -764,8 +757,6 @@ html.warm.g4 body .ab-next-stop { margin-top: var(--space-16); font-style: norma
         </div>
       </div>
 
-      <p class="ab-next-stop"><span lang="en" class="t-en">Next stop – your team</span><span lang="ru" class="t-ru">Следующая остановка — ваша команда</span></p>
-
       <div class="contact-row">
         <a href="mailto:anastasiia.suhanek@gmail.com" class="contact-btn contact-btn-primary">
           <span lang="en" class="t-en">Get in touch →</span>
@@ -776,11 +767,6 @@ html.warm.g4 body .ab-next-stop { margin-top: var(--space-16); font-style: norma
         </a>
       </div>
 
-      <!-- After reading about the person, the natural next step is the work -->
-      <section class="ab-next">
-        <p class="ab-next-label"><span lang="en" class="t-en">Cases</span><span lang="ru" class="t-ru">Кейсы</span></p>
-        <a href="index.html#work" class="ab-next-link"><span lang="en" class="t-en">See the cases&nbsp;<span class="ab-next-arrow" aria-hidden="true">→</span></span><span lang="ru" class="t-ru">Смотреть кейсы&nbsp;<span class="ab-next-arrow" aria-hidden="true">→</span></span></a>
-      </section>
     </div>
   </div>
 

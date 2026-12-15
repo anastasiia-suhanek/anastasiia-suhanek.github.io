@@ -16,6 +16,7 @@ html.warm {
   --ink:      #1F1B16;
   --coral:    #C62A22;   /* signal red (cockpit reference, 2026-12-13); was #BD3F28. Text accent: 5.2:1 on paper, 5.0:1 on --bg-alt, 5.5:1 on cards (AA for small text) */
   --teal:     #1E4A48;   /* cockpit metal (2026-12-13, moodboard): filled buttons. 9.2:1 with paper; replaced ultramarine #233A80 */
+  --violet:   #5046E5;   /* Profee case violet (2026-12-15): button hover and accent fills instead of teal. White text 6.2:1 */
   --sand:     #EEDCBC;   /* cockpit suit: hover and secondary plates. Text-dim 4.7:1, coral 4.2:1 (large/bold only) */
   --orange:   #E5793A;   /* doodles only */
   --pink:     #EFA9C3;
@@ -28,7 +29,7 @@ html.warm {
   --bg-deep:  #F1EDE6;
   --bg-alt:   #F5F1EB;
   --bg-card:  #FFFDF9;
-  --bg-inverse:   var(--ink);   /* filled button (Thin, 2026-12-14); was --ink, ultramarine, teal. Teal is now its hover */
+  --bg-inverse:   var(--ink);   /* filled button (Thin, 2026-12-14); was --ink, ultramarine, teal. Teal was its hover, violet since 2026-12-15 */
   --text-inverse: var(--paper);   /* text on --bg-inverse */
 
   --text:     var(--ink);
@@ -50,7 +51,7 @@ html.warm {
 
   --doodle-bloom:   var(--marigold);
   --doodle-star:    var(--orange);
-  --doodle-rainbow: var(--teal);  /* was --blue */
+  --doodle-rainbow: var(--violet);  /* was --teal, --blue */
 
   --orb-1: var(--bg); --orb-2: var(--bg); --orb-3: var(--bg);
   --glass-fill: var(--bg-card);
@@ -354,7 +355,7 @@ html.warm .rb-cover.rb-flow { position: relative; overflow: hidden; aspect-ratio
 .rb-flow .fl-touch { position: absolute; left: 0; top: 0; display: block; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; opacity: 0;
   background: rgba(31, 27, 22, .32); border: 2px solid #fff; box-shadow: 0 2px 8px rgba(31, 27, 22, .3); }
 .rb-flow .fl-check { left: 264px; top: 40px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; transform: scale(0);
-  background: #1E4A48; border: 2px solid var(--ink, #1F1B16); box-shadow: 4px 4px 0 var(--ink, #1F1B16); }
+  background: #5046E5; border: 2px solid var(--ink, #1F1B16); box-shadow: 4px 4px 0 var(--ink, #1F1B16); }
 .rb-flow .fl-check svg { width: 32px; }
 .rb-flow .fl-check path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; }
 .rb-flow .fl-burst { left: 236px; top: 12px; width: 120px; height: 120px; overflow: visible; opacity: 0; }
@@ -454,7 +455,7 @@ html.warm.g4 .ks-caption { min-height: 32px; }
 html.warm.g4 .proto-label { padding: var(--space-1) var(--space-2); font-size: var(--ts-caption); line-height: var(--lh-caption); }
 
 /* ━━ Buttons: one system, «Thin» (2026-12-14, her pick 2 on dev/buttons-minimal.html) ━━
-   Primary: solid ink, hover teal. Secondary: 1 px ink line on the page, no fill, hover fills with ink.
+   Primary: solid ink, hover violet. Secondary: 1 px ink line on the page, no fill, hover fills with ink.
    L 48 px: home hero, About contacts, 404. S 40 px: nav, case controls. Icon: 40 px square.
    Only colours change on hover, nothing moves. Text is the same everywhere: Onest 600 16/24.
    !important on size only: grid.css pins .to-top / .proto-hint to caption text and a 48 px .to-top */
@@ -484,7 +485,7 @@ html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint
 }
 /* :not(:disabled) keeps the same weight as the rule above, otherwise the secondary hover wins */
 html.warm.g4 :is(.wm-btn--fill, .contact-btn-primary, .nf-btn--main):hover:not(:disabled) {
-  background: var(--teal); border-color: var(--teal); color: var(--text-inverse);
+  background: var(--violet); border-color: var(--violet); color: var(--text-inverse);
 }
 html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .eyebrow-jump, .to-top, .slider-btn):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 /* One focus ring for every link and control (2026-12-14): the red ring the buttons use, not the browser's blue.

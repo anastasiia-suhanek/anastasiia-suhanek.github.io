@@ -224,7 +224,7 @@ html.swiss.g4 .ab-role { font-size: 15px; color: var(--text-mid); line-height: 1
 html.swiss.g4 .ab-out { font-size: 15px; color: var(--text); line-height: 1.4; }
 html.swiss.g4 .ab-out b { font-weight: var(--fw-semibold); color: var(--accent); }
 html.swiss.g4 .ab-out-2 { display: block; margin-top: var(--space-3); }
-html.swiss.g4 .ab-more { display: block; margin: var(--space-5) 0 0; font-size: 15px; }
+html.swiss.g4 .ab-more { display: block; margin: var(--space-5) 0 0; font-size: var(--ts-body); }
 html.swiss.g4 .ab-more a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 html.swiss.g4 .ab-more a:hover { color: var(--accent); }
 html.swiss.g4 .about-section:has(.ab-ledger) .section-content { max-width: none; }

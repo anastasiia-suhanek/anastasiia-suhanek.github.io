@@ -363,13 +363,16 @@ html.warm .rb-cover.rb-flow { position: relative; overflow: hidden; aspect-ratio
 
 /* ━━ Contact: each way to reach me is its own card, drawn like the «Thin» buttons (2026-12-14):
    1 px ink line, 8 px radius, no fill colour; was 2 px / 24 px with a butter CV card and looked like another system.
-   Padding takes the 1 px line back so the card height stays ÷4. Hover fills with sand, the CV card only stands apart by the gap */
+   Padding takes the 1 px line back so the card height stays ÷4. Hover = the «Thin» button hover: ink fill, light text
+   (was sand until 2026-12-15 and read as yellow, unlike the buttons). The CV card only stands apart by the gap */
 html.warm.g4 .contact-inner { border-top: 0; }
 html.warm .contact-links { display: grid; gap: var(--space-2); border-top: 0; }
 /* swiss.css paints every contact border with the hairline colour, !important */
 html.warm.g4 .contact-links .contact-link { border-color: var(--border-strong) !important; }
 html.warm.g4 .contact-links .contact-link { padding: calc(var(--space-4) - var(--btn-border)) calc(var(--space-5) - var(--btn-border)) !important; background: transparent; border: var(--btn-border) solid var(--border-strong); border-radius: var(--btn-radius); transition: background .15s; }
-html.warm.g4 .contact-links .contact-link:hover { background: var(--sand); }
+html.warm.g4 .contact-links .contact-link:hover { background: var(--bg-inverse); border-color: var(--bg-inverse) !important; }
+html.warm.g4 .contact-links .contact-link:hover :is(.contact-link-label, .contact-link-value, .contact-arrow) { color: var(--text-inverse); }
+html.warm.g4 .contact-links .contact-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 html.warm.g4 .contact-links .contact-link-value { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
 /* Label = the Warm label style (Onest 600 16/24), like the other sentence-case labels; grid.css pins 12/16 and 400 with !important */
 html.warm.g4 .contact-links .contact-link .contact-link-label {
@@ -381,8 +384,7 @@ html.warm.g4 .contact-links .contact-link .contact-link-label {
 html.warm .contact-arrow { color: var(--text); }
 html.warm.g4 .contact-links .contact-arrow { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
 html.warm.g4 .contact-links .contact-link--cv { margin-top: var(--space-4) !important; }
-/* Hover like «Thin»: only the fill changes. swiss.css turns the value coral (4.2:1 on sand, below AA), index.html slides the arrow */
-html.warm.g4 .contact-links .contact-link:hover .contact-link-value { color: var(--text); }
+/* swiss.css turns the value coral on hover and index.html slides the arrow: the ink hover above overrides both */
 html.warm .contact-link:hover .contact-arrow { transform: none; }
 @media (prefers-reduced-motion: reduce) { html.warm .contact-link, html.warm .rb-row { transition: none; } }
 

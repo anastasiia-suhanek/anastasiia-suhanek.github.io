@@ -614,9 +614,6 @@ a.pz-tag:hover { background: var(--highlight); }
 /* Whole cut-out, no crop and no fade (her call 2026-12-15): the figure takes the column plus both gaps, so it is as large as the row allows */
 .pz-crop { aspect-ratio: 1159 / 1356; }
 .pz-fig .me { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
-/* «Привет!» in the pen hand next to the head: the second place for Chickpeas after the home caption (her call 2026-12-15, trial). The name badge is gone */
-.pz-hi { position: absolute; bottom: 32%; left: 28%; margin: 0; color: var(--accent); font-family: var(--f-hand); -webkit-text-stroke: var(--hand-stroke); font-weight: var(--fw-regular); font-size: var(--ts-title); line-height: var(--lh-title); transform: rotate(-8deg); pointer-events: none; }
-.pz-hi * { -webkit-text-stroke: inherit; }
 /* Right column: three short blocks with heavy headings */
 .pz-side { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-2); }
 .pz-h { font-family: var(--f-display); font-weight: var(--fw-heavy); font-size: var(--ts-heading) !important; line-height: var(--lh-heading) !important; letter-spacing: var(--ls-display); color: var(--text); margin-bottom: var(--space-3) !important; }
@@ -645,18 +642,17 @@ a.pz-tag:hover { background: var(--highlight); }
 /* ── Lower page in the poster voice: heavy headings, number cards, a big closing line ── */
 html.warm.g4 body .about-section > .section-label { font-family: var(--f-display) !important; font-weight: var(--fw-heavy) !important; font-size: var(--ts-heading) !important; line-height: var(--lh-heading) !important; letter-spacing: var(--ls-display) !important; color: var(--text) !important; }
 /* Results: four columns, no boxes – a 1px ink line on top, company and years, the number in ink, what changed */
-.pz-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--g-gap, var(--space-6)); row-gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
-.pz-num { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--text); }
+.pz-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--g-gap, var(--space-6)); row-gap: 0; margin: 0; padding: 0; list-style: none; }
+/* Each column is a subgrid of three rows, so company, headline and caption start on the same line in every column */
+.pz-num { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--space-2); padding-top: var(--space-4); }
 .pz-num small { font-size: var(--ts-caption); line-height: var(--lh-caption); color: var(--text-mid); }
-.pz-num b { margin-top: var(--space-4); font-family: var(--f-display); font-weight: var(--fw-heavy); font-size: var(--ts-title); line-height: var(--lh-title); letter-spacing: var(--ls-tighter); color: var(--text); white-space: nowrap; }
-/* A result without a number: the words take the number's place one step smaller and may wrap */
-.pz-num--word b { font-size: var(--ts-heading); line-height: var(--lh-heading); white-space: normal; }
+.pz-num b { margin-top: var(--space-4); font-family: var(--f-display); font-weight: var(--fw-heavy); font-size: var(--ts-heading); line-height: var(--lh-heading); letter-spacing: var(--ls-tighter); color: var(--text); white-space: nowrap; }
 .pz-num span.c { font-size: var(--ts-body); line-height: var(--lh-body); color: var(--text-mid); }
 .pz-nums + .ab-more { margin-top: var(--space-8) !important; }
 /* The columns take the full width under the heading, like the gallery */
 html.swiss.g4 .about-section:has(.pz-nums) > .section-content { grid-column: 1 / -1; margin-top: var(--space-8); }
 html.warm.g4 body .contact-row { margin-top: var(--space-24); }
-@media (max-width: 1200px) { .pz-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1200px) { .pz-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pz-num span.c { padding-bottom: var(--space-8); } }
 @media (max-width: 580px)  { .pz-nums { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
@@ -692,7 +688,6 @@ html.warm.g4 body .contact-row { margin-top: var(--space-24); }
       </div>
       <figure class="pz-fig">
         <div class="pz-crop"><img class="me" src="images/about/photo-about-cutout.webp" alt="Anastasiia Sukhanek, portrait" data-alt-ru="Анастасия Суханек, портрет" width="1159" height="1356" fetchpriority="high"></div>
-        <p class="pz-hi" aria-hidden="true"><span lang="en" class="t-en">Hello!</span><span lang="ru" class="t-ru">Привет!</span></p>
       </figure>
       <div class="pz-side">
         <div>
@@ -741,9 +736,9 @@ html.warm.g4 body .contact-row { margin-top: var(--space-24); }
     <div class="section-content">
       <ol class="pz-nums">
         <li class="pz-num"><small>Profee&nbsp;· 2025–2026</small><b>−54%</b><span class="c"><span lang="en" class="t-en">verification tickets per 1,000 new users</span><span lang="ru" class="t-ru">обращений о&nbsp;верификации на&nbsp;1&nbsp;000 новичков</span></span></li>
-        <li class="pz-num"><small>Profee&nbsp;· 2025–2026</small><b><span lang="en" class="t-en">≈×1.8</span><span lang="ru" class="t-ru">≈×1,8</span></b><span class="c"><span lang="en" class="t-en">more senders top up on Android, where the button came first</span><span lang="ru" class="t-ru">больше пополняющих на Android, где кнопка появилась раньше</span></span></li>
-        <li class="pz-num pz-num--word"><small>Profee&nbsp;· 2026</small><b><span lang="en" class="t-en">Cards tab</span><span lang="ru" class="t-ru">Вкладка «Карты»</span></b><span class="c"><span lang="en" class="t-en">launched on iOS and Android in March, by August twice as many senders open it</span><span lang="ru" class="t-ru">вышла на iOS и Android в&nbsp;марте, к&nbsp;августу в&nbsp;неё заходят вдвое больше людей</span></span></li>
-        <li class="pz-num pz-num--word"><small>Profee&nbsp;· 2025–2026</small><b><span lang="en" class="t-en">Design system</span><span lang="ru" class="t-ru">Дизайн-система</span></b><span class="c"><span lang="en" class="t-en">built under the head of design: components, tokens and Figma Variables, kept in sync with front-end developers</span><span lang="ru" class="t-ru">строила под руководством хеда дизайна: компоненты, токены и Figma Variables, синхронизировала их скомпоненты, токены и Figma Variables в&nbsp;синхроне с&nbsp;фронтендомnbsp;фронтендом</span></span></li>
+        <li class="pz-num"><small>Profee&nbsp;· 2025–2026</small><b><span lang="en" class="t-en">×1.8</span><span lang="ru" class="t-ru">×1,8</span></b><span class="c"><span lang="en" class="t-en">more senders top up on Android, where the button came first</span><span lang="ru" class="t-ru">больше пополняющих на Android, где кнопка появилась раньше</span></span></li>
+        <li class="pz-num"><small>Profee&nbsp;· 2026</small><b><span lang="en" class="t-en">Cards</span><span lang="ru" class="t-ru">Карты</span></b><span class="c"><span lang="en" class="t-en">a new tab on iOS and Android, by August twice as many senders open it</span><span lang="ru" class="t-ru">новая вкладка на iOS и Android, к&nbsp;августу в&nbsp;неё заходят вдвое больше людей</span></span></li>
+        <li class="pz-num"><small>Profee&nbsp;· 2025–2026</small><b><span lang="en" class="t-en">Design system</span><span lang="ru" class="t-ru">Дизайн-система</span></b><span class="c"><span lang="en" class="t-en">built under the head of design: components, tokens and Figma Variables</span><span lang="ru" class="t-ru">строила под руководством хеда дизайна: компоненты, токены и Figma Variables</span></span></li>
       </ol>
       <p class="ab-more"><a href="anastasiia-cv.html"><span lang="en" class="t-en">Full experience in the CV →</span><span lang="ru" class="t-ru">Подробнее — в резюме →</span></a></p>
     </div>

@@ -299,6 +299,15 @@ body {
 .contact-btn-outline:hover { border-color: var(--text); color: var(--text); }
 
 /* The last line of the route, kept from the old showreel */
+.ab-next-stop {
+  font-family: var(--f-display);
+  font-size: var(--fs-h4);
+  font-style: italic;
+  line-height: var(--lh-normal);
+  color: var(--text);
+  margin-top: var(--space-8);
+}
+
 /* ── FADE-IN ── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(10px); }
@@ -569,13 +578,84 @@ html.warm.g4 body .ab-sheet .ab-sheet-cap::first-letter { text-transform: upperc
   html.warm.g4 body .ab-sheet .ab-sheet-cap { --ts-caption: 12px; --lh-caption: 16px; height: 32px; }
 }
 /* The closing line: a section-size gap from the photos (it read as one more caption), upright, on the 4 px grid */
-html.warm.g4 body .contact-row { margin-top: var(--space-16); }
+html.warm.g4 body .ab-next-stop { margin-top: var(--space-16); font-style: normal; font-weight: var(--fw-semibold); font-size: var(--ts-lead); line-height: var(--lh-lead); }
 </style>
 <link rel="stylesheet" href="css/glass.css?v=4812ed06">
 <link rel="stylesheet" href="css/swiss.css?v=22223ae7">
 <link rel="stylesheet" href="css/grid.css?v=afde13a0">
 <link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
 <link rel="stylesheet" href="css/warm.css?v=5b2ff056">
+<style>
+html { overflow-x: clip; }
+/* Variant G (2026-12-15): a poster first screen – facts as thin tags on the left, the cut-out in the middle with a name badge,
+   experience, languages and tools on the right; a giant surname in paper tone behind. Thin lines only, no shadows, sizes ÷4 */
+html.warm.g4 body .pz { position: relative; isolation: isolate; margin: var(--space-8) 0 var(--space-24); }
+.pz p, .pz h1, .pz h2, .pz ul, .pz ol, .pz dl, .pz dd, .pz figure { margin: 0; padding: 0; }
+.pz ul, .pz ol { list-style: none; }
+.pz-bg { position: absolute; z-index: -1; inset: var(--space-16) 0 auto; overflow: hidden; text-align: center; white-space: nowrap; font-family: var(--f-display); font-weight: var(--fw-heavy); font-size: 200px; line-height: 200px; letter-spacing: var(--ls-tighter); color: var(--bg-deep); user-select: none; }
+.pz-grid { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr) minmax(0, 288px); gap: var(--space-8); align-items: start; }
+.pz-t { font-family: var(--f-display); font-weight: var(--fw-heavy); font-size: var(--ts-title) !important; line-height: var(--lh-title) !important; letter-spacing: var(--ls-tighter); color: var(--text); }
+.pz-t em { font-style: normal; color: var(--accent); }
+/* Two fixed lines (her call 2026-12-15): the first may run past the 320 column into the free space above the portrait */
+.pz-t { white-space: nowrap; position: relative; z-index: 2; }
+.pz-tags { margin-top: var(--space-8) !important; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pz-tag { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--space-8); padding: 0 calc(var(--space-3) - var(--btn-border)); box-sizing: border-box; border: var(--btn-border) solid var(--border-strong); border-radius: var(--btn-radius); background: var(--bg-card); font-size: var(--ts-body); line-height: var(--lh-body); color: var(--text); white-space: nowrap; }
+a.pz-tag { text-decoration: none; }
+a.pz-tag:hover { background: var(--highlight); }
+/* CV solid, Telegram outline (her call 2026-12-15), LinkedIn a plain underlined link next to it (her call 2026-12-15) */
+.pz-acts { margin-top: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-2); }
+.pz-link { position: relative; font-size: var(--ts-body); line-height: var(--lh-body); font-weight: var(--fw-semibold); color: var(--text); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.pz-link:hover { color: var(--accent); }
+.pz-link::after { content: ''; position: absolute; inset: -12px -4px; }
+.pz-tag--ok::before { content: ""; flex: none; width: var(--space-2); height: var(--space-2); border-radius: 50%; background: var(--ok); }
+.pz-bio { margin-top: var(--space-6) !important; display: flex; flex-direction: column; gap: var(--space-3); font-size: var(--ts-body); line-height: var(--lh-body); color: var(--text); }
+/* Middle: the portrait in black and white, the badge is the only colour on the screen */
+.pz-fig { position: relative; z-index: 1; align-self: end; margin-inline: calc(-1 * var(--space-4)) !important; }
+/* Closer crop (2026-12-15): frame x 180–1110, y 0–1050 of the 1159×1356 cut-out – the face ≈1.25× larger, hair whole, shoulders and chest cut */
+.pz-crop { overflow: hidden; aspect-ratio: 930 / 1050; }
+.pz-fig .me { display: block; width: calc(100% * 1159 / 930); max-width: none; height: auto; margin-left: calc(-100% * 180 / 930); filter: grayscale(1) contrast(1.05); }
+/* «Привет!» in the pen hand next to the head: the second place for Chickpeas after the home caption (her call 2026-12-15, trial). The name badge is gone */
+.pz-hi { position: absolute; top: var(--space-8); right: calc(-1 * var(--space-4)); margin: 0; color: var(--accent); font-family: var(--f-hand); -webkit-text-stroke: var(--hand-stroke); font-weight: var(--fw-regular); font-size: var(--ts-title); line-height: var(--lh-title); transform: rotate(-8deg); pointer-events: none; }
+.pz-hi * { -webkit-text-stroke: inherit; }
+/* Right column: three short blocks with heavy headings */
+.pz-side { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-2); }
+.pz-h { font-family: var(--f-display); font-weight: var(--fw-heavy); font-size: var(--ts-heading) !important; line-height: var(--lh-heading) !important; letter-spacing: var(--ls-display); color: var(--text); margin-bottom: var(--space-3) !important; }
+/* No rules between jobs (her call 2026-12-15: the lines felt heavy) – air does the separating, like «Языки» */
+.pz-jobs { display: grid; gap: var(--space-4); }
+.pz-jobs li { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--space-3); padding: 0; border: 0; font-size: var(--ts-body); line-height: var(--lh-body); }
+.pz-jobs b { font-weight: var(--fw-heavy); }
+.pz-jobs .y { color: var(--text-mid); font-variant-numeric: tabular-nums; }
+.pz-jobs .r { grid-column: 1 / -1; color: var(--text-mid); }
+.pz-lang { font-size: var(--ts-body); line-height: var(--lh-body); }
+.pz-lang b { font-weight: var(--fw-heavy); }
+.pz-side .pz-tags { margin-top: 0 !important; }
+@media (max-width: 1200px) {
+  .pz-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pz-fig { grid-row: 1 / span 2; grid-column: 2; align-self: start; margin-inline: 0 !important; }
+  .pz-side { grid-column: 1; }
+  .pz-bg { font-size: 160px; line-height: 160px; }
+}
+@media (max-width: 720px) {
+  .pz-grid { grid-template-columns: minmax(0, 1fr); }
+  .pz-fig, .pz-side { grid-row: auto; grid-column: auto; }
+  .pz-fig { max-width: 440px; justify-self: center; margin-inline: 0 !important; }
+  .pz-bg { font-size: 96px; line-height: 96px; inset: var(--space-4) 0 auto; }
+}
+
+/* ── Lower page in the poster voice: heavy headings, number cards, a big closing line ── */
+html.warm.g4 body .about-section > .section-label { font-family: var(--f-display) !important; font-weight: var(--fw-heavy) !important; font-size: var(--ts-heading) !important; line-height: var(--lh-heading) !important; letter-spacing: var(--ls-display) !important; color: var(--text) !important; }
+.pz-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.pz-num { display: flex; flex-direction: column; gap: var(--space-2); padding: calc(var(--space-6) - var(--btn-border)); border: var(--btn-border) solid var(--border-strong); border-radius: var(--btn-radius); background: var(--bg-card); }
+.pz-num b { font-family: var(--f-display); font-weight: var(--fw-heavy); font-size: var(--ts-title); line-height: var(--lh-title); letter-spacing: var(--ls-tighter); color: var(--accent); white-space: nowrap; }
+.pz-num span.c { font-size: var(--ts-body); line-height: var(--lh-body); color: var(--text); }
+.pz-num small { margin-top: auto; padding-top: var(--space-4); font-size: var(--ts-caption); line-height: var(--lh-caption); font-weight: var(--fw-semibold); color: var(--text-mid); }
+.pz-nums + .ab-more { margin-top: var(--space-6) !important; }
+/* Cards take the full width under the heading, like the gallery */
+html.swiss.g4 .about-section:has(.pz-nums) > .section-content { grid-column: 1 / -1; margin-top: var(--space-8); }
+html.warm.g4 body .contact-row { margin-top: var(--space-24); }
+@media (max-width: 1200px) { .pz-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px)  { .pz-nums { grid-template-columns: minmax(0, 1fr); } }
+</style>
 
 <!-- ── NAV ── -->
 <nav class="nav" id="main-nav"></nav>
@@ -584,15 +664,55 @@ html.warm.g4 body .contact-row { margin-top: var(--space-16); }
 <div class="about-body">
 <main class="about-left">
 
-  <!-- ── Grid layout (?grid): a short statement and a large portrait ── -->
-  <div class="ab-hero">
-    <div class="ab-hero-text">
-      <h1 class="ab-title"><span lang="en" class="t-en">About</span><span lang="ru" class="t-ru">Обо мне</span></h1>
-      <p class="ab-sub"><span lang="en" class="t-en">I moved to Prague, so I know what it’s like to figure out a new country from scratch. That’s why I feel close to Profee’s users. Many of them live far from home too</span><span lang="ru" class="t-ru">Я переехала в Прагу и знаю, каково разбираться в новой стране с нуля. Поэтому мне близки пользователи Profee. Многие из них тоже живут вдали от дома</span></p>
-      <ul class="ab-facts"><li><span lang="en" class="t-en">Czech permanent residence, no work permit needed</span><span lang="ru" class="t-ru">ПМЖ в Чехии, разрешение на работу не нужно</span></li></ul>
+  <!-- ── Poster first screen (variant G) ── -->
+  <section class="pz" aria-labelledby="pz-t">
+    <p class="pz-bg" aria-hidden="true"><span lang="en" class="t-en">SUKHANEK</span><span lang="ru" class="t-ru">СУХАНЕК</span></p>
+    <div class="pz-grid">
+      <div class="pz-left">
+        <h1 class="pz-t" id="pz-t"><span lang="en" class="t-en">8 years <em>in love</em><br>with design</span><span lang="ru" class="t-ru">8 лет <em>любви</em><br>к&nbsp;дизайну</span></h1>
+        <ul class="pz-tags">
+          <li class="pz-tag">Senior Product Designer</li>
+          <li class="pz-tag"><span lang="en" class="t-en">iOS&nbsp;· Android&nbsp;· web</span><span lang="ru" class="t-ru">iOS&nbsp;· Android&nbsp;· веб</span></li>
+          <li class="pz-tag"><span lang="en" class="t-en">Prague, permanent residence</span><span lang="ru" class="t-ru">Прага, ПМЖ</span></li>
+          <li class="pz-tag pz-tag--ok"><span lang="en" class="t-en">Available now&nbsp;· remote</span><span lang="ru" class="t-ru">Готова выйти сейчас&nbsp;· удалённо</span></li>
+        </ul>
+        <div class="pz-acts">
+          <a lang="en" class="wm-btn wm-btn--fill t-en" href="anastasiia-sukhanek-cv.pdf" download>CV · PDF ↓</a>
+          <a lang="ru" class="wm-btn wm-btn--fill t-ru" href="anastasiia-sukhanek-cv-ru.pdf" download>Резюме · PDF ↓</a>
+          <a class="wm-btn" href="https://t.me/suhastasiia" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
+          <a class="pz-link" href="https://www.linkedin.com/in/anastasiiasukhanek/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="pz-bio">
+          <p><span lang="en" class="t-en">At Profee I designed verification, cards, transfer statuses and wallet top-ups in an app for sending money from Europe</span><span lang="ru" class="t-ru">В Profee делала верификацию, карты, статусы переводов и пополнение кошелька в приложении для денежных переводов из Европы</span></p>
+          <p><span lang="en" class="t-en">I take tangled things apart and make sure what we planned is what ships. I&nbsp;love fast iterations</span><span lang="ru" class="t-ru">Разбираю запутанное и слежу, чтобы до релиза дошло то, что задумали. Люблю быстрые итерации</span></p>
+        </div>
+      </div>
+      <figure class="pz-fig">
+        <div class="pz-crop"><img class="me" src="images/about/photo-about-cutout.webp" alt="Anastasiia Sukhanek, portrait" data-alt-ru="Анастасия Суханек, портрет" width="1159" height="1356" fetchpriority="high"></div>
+        <p class="pz-hi" aria-hidden="true"><span lang="en" class="t-en">Hello!</span><span lang="ru" class="t-ru">Привет!</span></p>
+      </figure>
+      <div class="pz-side">
+        <div>
+          <h2 class="pz-h"><span lang="en" class="t-en">Experience</span><span lang="ru" class="t-ru">Опыт</span></h2>
+          <ol class="pz-jobs">
+            <li><b>Profee</b><span class="r"><span lang="en" class="t-en">Product designer, fintech</span><span lang="ru" class="t-ru">Продуктовый дизайнер, финтех</span></span></li>
+            <li><b><span lang="en" class="t-en">Beeline</span><span lang="ru" class="t-ru">Билайн</span></b><span class="r"><span lang="en" class="t-en">Product designer, telecom</span><span lang="ru" class="t-ru">Продуктовый дизайнер, телеком</span></span></li>
+            <li><b><span lang="en" class="t-en">SberSpasibo</span><span lang="ru" class="t-ru">СберСпасибо</span></b><span class="r"><span lang="en" class="t-en">Lead designer, loyalty</span><span lang="ru" class="t-ru">Ведущий дизайнер, лояльность</span></span></li>
+          </ol>
+        </div>
+        <div>
+          <h2 class="pz-h"><span lang="en" class="t-en">Languages</span><span lang="ru" class="t-ru">Языки</span></h2>
+          <p class="pz-lang"><span lang="en" class="t-en"><b>Russian</b> native<br><b>English</b> B2, working</span><span lang="ru" class="t-ru"><b>Русский</b> родной<br><b>English</b> B2, рабочий</span></p>
+        </div>
+        <div>
+          <h2 class="pz-h"><span lang="en" class="t-en">Tools</span><span lang="ru" class="t-ru">Инструменты</span></h2>
+          <ul class="pz-tags">
+            <li class="pz-tag">Figma</li><li class="pz-tag">ProtoPie</li><li class="pz-tag">Amplitude</li><li class="pz-tag">Metabase</li><li class="pz-tag">Jira</li><li class="pz-tag">React</li><li class="pz-tag">Storybook</li><li class="pz-tag">Claude Code</li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <figure class="ab-portrait"><svg class="ab-doodle ab-doodle--bloom" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="ab-rough"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs><path d="M96.9 94.9C99.4 42.9 94.2 34.8 119.8 44.5C145.5 54.1 138.1 57.4 105.7 98.2Q100.0 100.0 105.8 98.7C151.2 117.7 158.5 115.0 142.3 135.4C126.0 155.7 128.5 146.1 100.0 106.0Q100.0 100.0 102.0 105.7C90.0 146.1 96.3 154.7 71.8 139.2C47.3 123.6 62.5 128.7 94.0 100.6Q100.0 100.0 94.1 100.8C46.2 78.5 31.7 77.4 52.5 55.9C73.2 34.4 76.5 47.1 100.6 94.0M100 108Q112 150 86 196" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#ab-rough)"/></svg><svg class="ab-doodle ab-doodle--star" viewBox="0 0 100 100" aria-hidden="true"><g stroke="var(--doodle-star)" stroke-width="9" stroke-linecap="round"><path d="M50 8v84M8 50h84M20 20l60 60M80 20 20 80"/></g></svg><img src="images/about/photo-about-prague.jpg" alt="Anastasiia Sukhanek on a street in Prague with a yellow tram behind" data-alt-ru="Анастасия Суханек на улице в Праге, позади жёлтый трамвай" width="1110" height="1298"></figure>
-  </div>
+  </section>
 
   <!-- ── INTRO ── -->
   <div class="about-header">
@@ -611,87 +731,17 @@ html.warm.g4 body .contact-row { margin-top: var(--space-16); }
     </figure>
   </div>
 
-  <!-- ── INFORMATION ── -->
-  <div class="about-section">
-    <h2 class="section-label"><span lang="en" class="t-en">Information</span><span lang="ru" class="t-ru">Коротко</span></h2>
-    <div class="section-content">
-      <div class="info-text">
-        <p lang="en" class="t-en">At Profee I worked under the head of design on a product for people who send money from Europe to India, Pakistan, Uzbekistan and other countries. My part was verification, cards, transfer statuses and wallet top-ups</p>
-        <p lang="ru" class="t-ru">В Profee под руководством хеда дизайна работала над продуктом для тех, кто переводит деньги из Европы в Индию, Пакистан, Узбекистан и другие страны. Там я делала верификацию, карты, статусы переводов и пополнение кошелька</p>
-
-        <p lang="en" class="t-en">I’ve also mentored other designers. I like seeing someone stop second-guessing their own decisions</p>
-        <p lang="ru" class="t-ru">Ещё я была ментором для других дизайнеров. Мне нравится видеть, как человек перестаёт сомневаться в своих решениях</p>
-
-      </div>
-    </div>
-  </div>
-
   <!-- ── EXPERIENCE ── -->
   <div class="about-section">
-    <h2 class="section-label"><span lang="en" class="t-en">Experience</span><span lang="ru" class="t-ru">Опыт</span></h2>
+    <h2 class="section-label"><span lang="en" class="t-en">Results</span><span lang="ru" class="t-ru">Результаты</span></h2>
     <div class="section-content">
-      <ol class="ab-ledger">
-        <li><span class="ab-y">2025–2026</span><span lang="en" class="ab-co t-en">Profee</span><span lang="ru" class="ab-co t-ru">Profee</span><span lang="en" class="ab-role t-en">Product designer · verification, transfer statuses, cards, wallet top-ups</span><span lang="ru" class="ab-role t-ru">Продуктовый дизайнер · верификация, статусы переводов, карты, пополнение кошелька</span><span lang="en" class="ab-out t-en"><b>−54%</b> verification tickets per 1,000 new users<span class="ab-out-2">Share of senders topping up the wallet <b>≈×1.8</b> against iOS without the button</span></span><span lang="ru" class="ab-out t-ru"><b>−54%</b> обращений о верификации на 1 000 новичков<span class="ab-out-2">Доля пополняющих кошелёк выросла в <b>≈1,8 раза</b> против iOS без кнопки</span></span></li>
-        <li><span class="ab-y">2023–2025</span><span lang="en" class="ab-co t-en">Beeline</span><span lang="ru" class="ab-co t-ru">Билайн</span><span lang="en" class="ab-role t-en">Product designer · digital services, gamification</span><span lang="ru" class="ab-role t-ru">Продуктовый дизайнер · цифровые сервисы, геймификация</span><span lang="en" class="ab-out t-en"><b>+1M</b> monthly active users</span><span lang="ru" class="ab-out t-ru"><b>+1 млн</b> активных пользователей в месяц</span></li>
-        <li><span class="ab-y">2022–2023</span><span lang="en" class="ab-co t-en">SberSpasibo</span><span lang="ru" class="ab-co t-ru">СберСпасибо</span><span lang="en" class="ab-role t-en">Lead designer · loyalty, 4 game products</span><span lang="ru" class="ab-role t-ru">Ведущий дизайнер · лояльность, 4 игровых продукта</span><span lang="en" class="ab-out t-en"><b>Up to ×3</b> bonus redemption after the redesign</span><span lang="ru" class="ab-out t-ru"><b>До 3 раз</b> чаще тратят бонусы после редизайна</span></li>
+      <ol class="pz-nums">
+        <li class="pz-num"><b>−54%</b><span class="c"><span lang="en" class="t-en">verification tickets per 1,000 new users</span><span lang="ru" class="t-ru">обращений о&nbsp;верификации на&nbsp;1&nbsp;000 новичков</span></span><small>Profee&nbsp;· 2025–2026</small></li>
+        <li class="pz-num"><b><span lang="en" class="t-en">≈×1.8</span><span lang="ru" class="t-ru">≈×1,8</span></b><span class="c"><span lang="en" class="t-en">senders topping up the wallet, against iOS without the button</span><span lang="ru" class="t-ru">пополняющих кошелёк против iOS без кнопки</span></span><small>Profee&nbsp;· 2025–2026</small></li>
+        <li class="pz-num"><b><span lang="en" class="t-en">+1M</span><span lang="ru" class="t-ru">+1&nbsp;млн</span></b><span class="c"><span lang="en" class="t-en">monthly active users</span><span lang="ru" class="t-ru">активных пользователей в&nbsp;месяц</span></span><small><span lang="en" class="t-en">Beeline</span><span lang="ru" class="t-ru">Билайн</span>&nbsp;· 2023–2025</small></li>
+        <li class="pz-num"><b>×3</b><span class="c"><span lang="en" class="t-en">bonus spending in Sea Treasures after the redesign</span><span lang="ru" class="t-ru">чаще тратят бонусы в&nbsp;«Морских сокровищах» после редизайна</span></span><small><span lang="en" class="t-en">SberSpasibo</span><span lang="ru" class="t-ru">СберСпасибо</span>&nbsp;· 2022–2023</small></li>
       </ol>
       <p class="ab-more"><a href="anastasiia-cv.html"><span lang="en" class="t-en">Full experience in the CV →</span><span lang="ru" class="t-ru">Подробнее — в резюме →</span></a></p>
-    </div>
-  </div>
-
-  <!-- ── SKILLS & TOOLS ── -->
-  <div class="about-section">
-    <h2 class="section-label"><span lang="en" class="t-en">Skills & tools</span><span lang="ru" class="t-ru">Навыки и инструменты</span></h2>
-    <div class="section-content">
-      <ul class="core-list">
-        <li class="core-item">
-          <span lang="en" class="t-en">Conversion & payment flows</span>
-          <span lang="ru" class="t-ru">Платёжные сценарии и конверсия</span>
-          <span class="core-item-sub">Profee · <span lang="en" class="t-en">Beeline</span><span lang="ru" class="t-ru">Билайн</span></span>
-        </li>
-        <li class="core-item">
-          <span lang="en" class="t-en">UX research & usability testing</span>
-          <span lang="ru" class="t-ru">UX-исследования и юзабилити-тесты</span>
-          <span lang="en" class="core-item-sub t-en">Wynde · usability sessions</span>
-          <span lang="ru" class="core-item-sub t-ru">Wynde · юзабилити-сессии</span>
-        </li>
-        <li class="core-item">
-          <span lang="en" class="t-en">Design systems (multi-platform)</span>
-          <span lang="ru" class="t-ru">Дизайн-системы для нескольких платформ</span>
-          <span class="core-item-sub">iOS · Android · Web</span>
-        </li>
-        <li class="core-item">
-          <span lang="en" class="t-en">Localisation</span>
-          <span lang="ru" class="t-ru">Локализация</span>
-          <span lang="en" class="core-item-sub t-en">13 languages</span>
-          <span lang="ru" class="core-item-sub t-ru">13 языков</span>
-        </li>
-        <li class="core-item">
-          <span lang="en" class="t-en">A/B experiments & analytics</span>
-          <span lang="ru" class="t-ru">A/B-тесты и аналитика</span>
-          <span class="core-item-sub">Amplitude · Metabase</span>
-        </li>
-        <li class="core-item">
-          <span lang="en" class="t-en">UX writing and localisation with Claude agents</span>
-          <span lang="ru" class="t-ru">UX-тексты и локализация с&nbsp;агентами на Claude</span>
-          <span class="core-item-sub">Claude · PR review</span>
-        </li>
-        <li class="core-item">
-          <span lang="en" class="t-en">Prototypes and design system in code</span>
-          <span lang="ru" class="t-ru">Прототипы и дизайн-система в&nbsp;коде</span>
-          <span class="core-item-sub">React · Storybook · Claude Code</span>
-        </li>
-      </ul>
-      <div class="tags-grid tags-grid--after">
-        <span class="tag">Figma Variables</span>
-        <span class="tag">ProtoPie</span>
-        <span class="tag">Wynde</span>
-        <span class="tag">Amplitude</span>
-        <span class="tag">Metabase</span>
-        <span class="tag">Storybook</span>
-        <span class="tag">React</span>
-        <span class="tag">Claude Code</span>
-      </div>
     </div>
   </div>
 
@@ -757,15 +807,6 @@ html.warm.g4 body .contact-row { margin-top: var(--space-16); }
         </div>
       </div>
 
-      <div class="contact-row">
-        <a href="mailto:anastasiia.suhanek@gmail.com" class="contact-btn contact-btn-primary">
-          <span lang="en" class="t-en">Get in touch →</span>
-          <span lang="ru" class="t-ru">Связаться →</span>
-        </a>
-        <a href="https://www.linkedin.com/in/anastasiiasukhanek/" target="_blank" rel="noopener" class="contact-btn contact-btn-outline">
-          LinkedIn <span aria-hidden="true">↗</span>
-        </a>
-      </div>
 
     </div>
   </div>

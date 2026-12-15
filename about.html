@@ -622,9 +622,9 @@ a.pz-tag:hover { background: var(--highlight); }
 .pz-h { font-family: var(--f-display); font-weight: var(--fw-heavy); font-size: var(--ts-heading) !important; line-height: var(--lh-heading) !important; letter-spacing: var(--ls-display); color: var(--text); margin-bottom: var(--space-3) !important; }
 /* No rules between jobs (her call 2026-12-15: the lines felt heavy) – air does the separating, like «Языки» */
 .pz-jobs { display: grid; gap: var(--space-4); }
-.pz-jobs li { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--space-3); padding: 0; border: 0; font-size: var(--ts-body); line-height: var(--lh-body); }
+.pz-jobs li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 var(--space-2); padding: 0; border: 0; font-size: var(--ts-body); line-height: var(--lh-body); }
 .pz-jobs b { font-weight: var(--fw-heavy); }
-.pz-jobs .y { color: var(--text-mid); font-variant-numeric: tabular-nums; }
+.pz-jobs .y { font-size: var(--ts-caption); line-height: var(--lh-caption); color: var(--text-mid); font-variant-numeric: tabular-nums; }
 .pz-jobs .r { grid-column: 1 / -1; color: var(--text-mid); }
 .pz-lang { font-size: var(--ts-body); line-height: var(--lh-body); }
 .pz-lang b { font-weight: var(--fw-heavy); }

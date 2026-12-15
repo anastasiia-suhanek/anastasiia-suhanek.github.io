@@ -312,5 +312,23 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', function () { readingTime(); jumpToResults(); toc(); sliders(); holdAnchor(); anchors(); lightbox(); toTop(); });
+  // Full-bleed cover: the nav sits on the case colour while the cover is under it, then goes back to the page colour
+  function coverNav() {
+    var hero = document.querySelector('.hero--bleed');
+    if (!hero) return;
+    var root = document.documentElement;
+    root.style.setProperty('--tint', hero.style.getPropertyValue('--tint'));
+    // The cover's colour runs to the window edges: the page width without the scrollbar gutter, which 100vw would count
+    function vw() { root.style.setProperty('--vw', root.getBoundingClientRect().width + 'px'); }
+    vw(); addEventListener('resize', vw);
+    root.classList.add('nav-on-tint');
+    if (!('IntersectionObserver' in window)) return;
+    // The phones are display:none below 900px: an observer on them never fires and the nav would leave the tint at once
+    function visible(el) { return el && el.getClientRects().length ? el : null; }
+    var navH = (document.getElementById('main-nav') || {}).offsetHeight || 64;
+    new IntersectionObserver(function (e) { root.classList.toggle('nav-on-tint', e[0].isIntersecting); },
+      { rootMargin: '-' + navH + 'px 0px 0px 0px' }).observe(visible(hero.querySelector('.cover-num')) || visible(hero.querySelector('.cover-art')) || hero);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () { readingTime(); jumpToResults(); toc(); sliders(); holdAnchor(); anchors(); lightbox(); toTop(); coverNav(); });
 })();

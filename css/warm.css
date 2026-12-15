@@ -409,14 +409,16 @@ html.warm :is(.hero-eyebrow, .eyebrow-link, .ab-eyebrow, .page-eyebrow, .ab-next
 html.warm.g4 .section > .section-label:not(.section-label--sub),
 html.warm.g4 .about-section > .section-label { --ts-caption: var(--ts-hand); --lh-caption: var(--lh-hand); font-size: var(--ts-hand); line-height: var(--lh-hand); font-weight: var(--fw-semibold); }
 html.warm :is(.case-brief dt, .case-facts dt) { color: var(--text-dim); }
-/* Jump link: a marker underline instead of the Swiss rule */
-html.warm .eyebrow-jump { border-bottom: 0; color: var(--text); background: linear-gradient(transparent 60%, var(--highlight) 60%, var(--highlight) 92%, transparent 92%); }
-html.warm .eyebrow-jump:hover { color: var(--accent); }
+/* Jump to results: the ghost «Thin» button S (2026-12-15; was a marker-underlined link). Size and type from the Buttons block,
+   no line and no fill; hover fills with sand. .hero-eyebrow lifts it over the Buttons block, which comes later */
+html.warm.g4 .hero-eyebrow .eyebrow-jump { display: inline-flex; margin-block: 0; margin-right: calc(-1 * var(--space-4)); border-color: transparent; } /* the 16px side padding hangs outside: the text sits on the column edge */
+html.warm.g4 .hero-eyebrow .eyebrow-jump:hover { background: var(--sand); }
+html.warm.g4 .hero-eyebrow:has(.eyebrow-jump) { align-items: center; }
 html.warm .hero-eyebrow::before { content: none; }
 /* Phones: the meta line fills the width, so «Results ↓» gets its own line on the left instead of hanging alone at the right edge */
 @media (max-width: 580px) {
   html.warm.g4 .hero-eyebrow:has(.eyebrow-jump) { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
-  html.warm.g4 .eyebrow-jump { margin-left: 0; }
+  html.warm.g4 .hero-eyebrow .eyebrow-jump { margin-left: calc(-1 * var(--space-4)); margin-right: 0; }
 }
 
 /* 404: solid ink like the Warm titles; the portrait-through-letters fill was the Swiss home recipe. Steps instead of a vw clamp keep size and line height ÷4 */
@@ -456,7 +458,7 @@ html.warm.g4 .proto-label { padding: var(--space-1) var(--space-2); font-size: v
    L 48 px: home hero, About contacts, 404. S 40 px: nav, case controls. Icon: 40 px square.
    Only colours change on hover, nothing moves. Text is the same everywhere: Onest 600 16/24.
    !important on size only: grid.css pins .to-top / .proto-hint to caption text and a 48 px .to-top */
-html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .to-top, .slider-btn) {
+html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .eyebrow-jump, .to-top, .slider-btn) {
   align-items: center; justify-content: center; gap: var(--space-2);
   height: var(--btn-h-l); padding: var(--btn-pad-l);
   border: var(--btn-border) solid var(--border-strong); border-radius: var(--btn-radius);
@@ -471,7 +473,7 @@ html.warm.g4 :is(.wm-btn--fill, .contact-btn-primary, .nf-btn--main) {
 html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn) { display: inline-flex; }
 /* The nav button too, so its text sits in the middle; only where site.css shows it (it hides at ≤900) */
 @media (min-width: 901px) { html.warm.g4 .nav-cta { display: inline-flex; } }
-html.warm.g4 :is(.nav-cta, .ks-play, .proto-hint) { height: var(--btn-h-s); padding: var(--btn-pad-s); }
+html.warm.g4 :is(.nav-cta, .ks-play, .proto-hint, .eyebrow-jump) { height: var(--btn-h-s); padding: var(--btn-pad-s); }
 html.warm.g4 :is(.to-top, .slider-btn) { width: var(--btn-icon) !important; height: var(--btn-icon) !important; padding: 0; }
 html.warm.g4 .nav-cta::after { color: inherit; }
 /* grid.css sets these and their spans to caption with (0,3,2) !important: match it to get body text back */
@@ -484,7 +486,7 @@ html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint
 html.warm.g4 :is(.wm-btn--fill, .contact-btn-primary, .nf-btn--main):hover:not(:disabled) {
   background: var(--teal); border-color: var(--teal); color: var(--text-inverse);
 }
-html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .to-top, .slider-btn):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .eyebrow-jump, .to-top, .slider-btn):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 /* One focus ring for every link and control (2026-12-14): the red ring the buttons use, not the browser's blue.
    The lightbox keeps its white ring on the dark backdrop */
 html.warm.g4 :is(a, button, summary, [role="button"], [tabindex]):not(.lightbox-btn):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -492,7 +494,7 @@ html.warm.g4 :is(a, button, summary, [role="button"], [tabindex]):not(.lightbox-
 html.warm.g4 :is(.lang-toggle .lang-btn, .footer-links a, .ab-more a) { position: relative; }
 html.warm.g4 :is(.lang-toggle .lang-btn, .footer-links a, .ab-more a)::after { content: ''; position: absolute; inset: -14px -4px; }
 @media (prefers-reduced-motion: reduce) {
-  html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .to-top, .slider-btn) { transition: none; }
+  html.warm.g4 :is(.wm-btn, .contact-btn, .nf-btn, .nav-cta, .ks-play, .proto-hint, .eyebrow-jump, .to-top, .slider-btn) { transition: none; }
 }
 
 /* ━━ Case cards on the home page (2026-12-14): replaced .rb-list, approved in dev/home-preview.html ━━ */
@@ -556,3 +558,125 @@ html.warm .hero-art img { display: block; width: 100%; height: auto; border: 1px
 /* 2026-12-15: the title runs up to the shot, not to half the page: long RU titles («подтверждение») broke into 4 lines */
 html.warm.g4 .container > .hero:has(.hero-art) > h1 { grid-column: 1 / -1; grid-row: 2; max-width: none; padding-right: calc(256px + 48px); }
 @media (max-width: 900px) { html.warm.g4 .container > .hero:has(.hero-art) > h1 { padding-right: 0; } }
+
+/* ━━ Case cover (2026-12-15, prototype on verification): the hero is the home tile grown wide — tint panel, white title, the tile's number and its picture ━━ */
+html.warm.g4 .container > .hero--cover { --pad: var(--space-12); position: relative; isolation: isolate; grid-template-rows: auto auto auto 1fr; margin-top: var(--space-6); padding-top: var(--pad) !important; padding-inline: var(--pad); }
+html.warm.g4 .container > .hero--cover > .cover-bg { grid-column: 1 / -1; grid-row: 1 / 5; align-self: stretch; z-index: -1; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)); border-radius: 28px; pointer-events: none; background: var(--tint); }
+html.warm.g4 .container > .hero--cover > .hero-eyebrow { grid-column: 1 / -1; grid-row: 1; }
+html.warm.g4 .container > .hero--cover > h1 { grid-column: 1 / 4; grid-row: 2; max-width: none; padding-right: 0; color: #fff; }
+html.warm.g4 .container > .hero--cover > .hero-desc { grid-column: 1 / 3; grid-row: 3; color: rgba(255,255,255,.88); }
+html.warm.g4 .hero--cover :is(.hero-eyebrow, .eyebrow-link, .eyebrow-meta) { color: rgba(255,255,255,.8); }
+html.warm.g4 .hero--cover .eyebrow-link:hover { color: #fff; }
+/* Ghost button on the tint: white text, hover a light white fill */
+html.warm.g4 .hero--cover .eyebrow-jump { color: #fff; }
+html.warm.g4 .hero--cover .eyebrow-jump:hover { background: rgba(255,255,255,.16); }
+html.warm.g4 .hero--cover .eyebrow-jump:focus-visible { outline-color: #fff; }
+.cover-num { grid-column: 1 / 3; grid-row: 4; align-self: end; display: flex; gap: 16px; align-items: flex-end; margin: var(--space-10) 0 0; color: #fff; }
+.cover-num b { flex: none; font-size: 88px; line-height: 80px; font-weight: 800; letter-spacing: -0.03em; }
+.cover-num > span { max-width: 200px; padding-bottom: 8px; font-size: 16px; line-height: 24px; opacity: .88; }
+html.warm.g4 .container > .hero--cover > .cover-art { grid-column: 3 / -1; grid-row: 2 / 5; justify-self: end; align-self: end; position: relative; width: 360px; height: 360px; margin: 0 0 calc(-1 * var(--pad)); clip-path: inset(-80px -80px 0 -80px); }
+.cover-art--sheet .vc-sheet { left: 0; right: 0; height: auto; padding: 40px 32px 40px; animation: cover-up .9s .2s both cubic-bezier(.2,.8,.2,1); }
+.cover-art--sheet .vc-sheet em { animation: none; }
+@keyframes cover-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .cover-art--sheet .vc-sheet { animation: none; } }
+html.warm.g4 .container > .hero--cover > :not(.cover-bg, .hero-eyebrow, h1, .hero-desc, .cover-num, .cover-art) { margin-inline: calc(-1 * var(--pad)); }
+html.warm.g4 .container > .hero--cover > .case-brief { margin-top: calc(var(--pad) + var(--space-10)); }
+@media (max-width: 900px) {
+  html.warm.g4 .container > .hero--cover { --pad: var(--space-6); }
+  html.warm.g4 .container > .hero--cover > :is(h1, .hero-desc, .cover-num) { grid-column: 1 / -1; }
+  html.warm.g4 .container > .hero--cover > .cover-art { display: none; }
+  .cover-num b { font-size: 64px; line-height: 64px; }
+}
+
+/* ━━ Case cover, variant B «bleed» (2026-12-15): the colour runs edge to edge from the very top of the page, the nav sits on it ━━ */
+html:has(.hero--bleed) body { overflow-x: clip; }
+html.warm.g4 .container > .hero--bleed { margin-top: 0; padding-inline: 0; overflow: visible; }
+/* --vw: the window width without a classic scrollbar (js/case.js coverNav). 100vw counts the scrollbar, and the extra 16px let a mouse wheel slide the page sideways */
+html.warm.g4 .container > .hero--bleed > .cover-bg { margin: calc(-1 * (var(--pad) + var(--nav-h, 64px))) calc((100% - var(--vw, 100vw)) / 2) calc(-1 * var(--pad)); border-radius: 0; }
+html.warm.g4 .container > .hero--bleed > :not(.cover-bg, .hero-eyebrow, h1, .hero-desc, .cover-num, .cover-art) { margin-inline: 0; }
+html.warm.g4 .container > .hero--bleed > .hero-desc { grid-column: 1 / 3; }
+/* Below 900 the hero has one column: 1 / 3 there would add an implicit column, and the cover's 1 / -1 (explicit lines only) would stop short of it, shifting the colour 8px left */
+@media (max-width: 900px) { html.warm.g4 .container > .hero--bleed > .hero-desc { grid-column: 1 / -1; } }
+html.warm.nav-on-tint .nav { background: var(--tint); border-bottom-color: transparent; transition: background-color .3s; }
+html.warm.nav-on-tint .nav :is(.nav-name, .nav-seg, .lang-btn) { color: #fff; }
+html.warm.nav-on-tint .nav .lang-btn:not(.lang-active) { color: rgba(255,255,255,.64); }
+html.warm.nav-on-tint .nav .nav-seg.active { border-bottom-color: #fff; text-decoration-color: #fff; }
+html.warm.g4.nav-on-tint .nav .nav-cta { color: #fff; border-color: #fff; background: transparent; }
+html.warm.nav-on-tint .nav .nav-hamburger span { background: #fff; }
+/* A gradient tint (EaveAI) would restart inside the nav's 64px: the nav stays clear over the cover, a blur keeps it readable once the page scrolls under it */
+html.warm.nav-on-tint:has(.hero--grad) .nav { background: transparent; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+@media (max-width: 900px) {
+  html.warm.g4 .container > .hero--bleed { padding-inline: 0; }
+}
+html.warm.g4.nav-on-tint .nav .lang-toggle { color: rgba(255,255,255,.64); }
+html.warm.g4.nav-on-tint .nav .lang-btn.lang-active { color: #fff; }
+html.warm.g4 .container > .hero--cover > .cover-num { grid-column: 1 / 3; grid-row: 4; }
+@media (max-width: 900px) { html.warm.g4 .container > .hero--cover > .cover-num { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .cover-num > span { min-width: 0; max-width: none; font-size: 14px; line-height: 20px; } }
+
+/* Verification cover: three of the case's bottom sheets in a fan, the finish sheet in front (2026-12-15). The fan fills columns 3–4 and never crosses the lead */
+html.warm.g4 .container > .hero--cover > .cover-art--fan { --sw: 280px; --sx: 128px; justify-self: stretch; width: auto; height: 400px; clip-path: inset(-200px -400px 0 -200px); }
+.cover-art--fan .vc-sheet { left: calc(50% - var(--sw) / 2); right: calc(50% - var(--sw) / 2); padding: 32px 20px 80px; transform-origin: 50% 100%; }
+.cover-art--fan .vc-sheet img { width: 120px; height: 72px; }
+.cover-art--fan .vc-sheet b { font-size: 16px; line-height: 24px; }
+.cover-art--fan .fan-l, .cover-art--fan .fan-r { z-index: 2; box-shadow: 0 8px 32px rgba(16,12,32,.28); }
+.cover-art--fan .fan-l { --fan: translate(calc(-1 * var(--sx)), 24px) rotate(-10deg); transform: var(--fan); animation: fan-out 1s .3s both cubic-bezier(.2,.8,.2,1); }
+.cover-art--fan .fan-r { --fan: translate(var(--sx), 24px) rotate(10deg); transform: var(--fan); animation: fan-out 1s .3s both cubic-bezier(.2,.8,.2,1); }
+.cover-art--fan .fan-c { z-index: 4; animation: cover-up .8s .1s both cubic-bezier(.2,.8,.2,1); }
+@keyframes fan-out { from { transform: translateY(100%); } to { transform: var(--fan); } }
+@media (prefers-reduced-motion: reduce) { .cover-art--fan .vc-sheet { animation: none; } }
+@media (max-width: 1200px) { html.warm.g4 .container > .hero--cover > .cover-art--fan { --sw: 248px; --sx: 88px; } }
+
+/* ━━ Home tile → case cover transition (2026-12-15, js/page-transition.js) ━━ */
+@view-transition { navigation: auto; }
+/* An even curve: the old one covered half the way in the first 80ms and then crawled, so the box jumped (2026-12-15) */
+::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+::view-transition-group(cover-bg) { z-index: 1; }
+::view-transition-group(cover-sheet) { z-index: 2; }
+::view-transition-group(cover-num) { z-index: 3; }
+/* The tile and the cover share only their colour: snapshots with text would stretch, so the group paints a plain box */
+::view-transition-group(cover-bg) { background: var(--vt-tint, #5046E5); }
+::view-transition-old(cover-bg), ::view-transition-new(cover-bg) { display: none; }
+/* The cover's words ride above the box. The tile's small text fades out at once, the cover's text fades in on the last half,
+   when its box is near full size; parts the tile lacks (the lead, a cover's caption) rise 16px as they fade in */
+::view-transition-group(cover-eye), ::view-transition-group(cover-title), ::view-transition-group(cover-desc), ::view-transition-group(cover-cap) { z-index: 3; }
+::view-transition-old(cover-eye), ::view-transition-old(cover-title), ::view-transition-old(cover-cap) { animation: vt-out .16s both; }
+::view-transition-new(cover-eye), ::view-transition-new(cover-title), ::view-transition-new(cover-cap) { animation: vt-in .32s .28s both; }
+::view-transition-new(cover-desc):only-child, ::view-transition-new(cover-cap):only-child { animation: vt-rise .4s .32s both cubic-bezier(.2,0,0,1); }
+::view-transition-old(cover-cap):only-child { animation: vt-out .16s both; }
+/* The tile's phone has a frame, the cover's has none: no cross-fade of two phones, the cover's one takes over */
+::view-transition-old(cover-sheet) { animation: vt-out .16s both; }
+::view-transition-new(cover-sheet) { animation: none; }
+::view-transition-new(cover-sheet):only-child { animation: vt-rise .48s .16s both cubic-bezier(.2,0,0,1); }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+@keyframes vt-rise { from { opacity: 0; transform: translateY(16px); } }
+html.vt-in .cover-art--fan .fan-c { animation: none; }
+html.vt-in .cover-art--fan :is(.fan-l, .fan-r) { animation-delay: .5s; animation-duration: .7s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+/* Front sheet: equal space above and below its content, same height as the side sheets (2026-12-15) */
+.cover-art--fan .fan-c { padding-top: 56px; padding-bottom: 56px; }
+
+/* ━━ Phone screens (2026-12-15, her pick: variant 1 of dev/cover-phones-*.html): cases without a sheet show three real screens, frameless, the key screen in front and higher, the side ones smaller and tucked under it. Entrance comes from .cover-art--fan ━━ */
+html.warm.g4 .container > .hero--cover:has(> .cover-art--phones) { --pw: 248px; --sx: 168px; }
+html.warm.g4 .container > .hero--cover > .cover-art--phones { height: 520px; }
+/* The front screen starts at the title: the title stops 24px short of it (half the screen less half the 32px column gap) */
+html.warm.g4 .container > .hero--cover:has(> .cover-art--phones) > h1 { padding-right: calc(var(--pw) / 2 + 8px); }
+/* A case with no brief: the facts keep the brief's distance from the cover */
+html.warm.g4 .container > .hero--cover > .cover-art + .case-facts { margin-top: calc(var(--pad) + var(--space-10)); }
+.cover-art--fan.cover-art--phones .tp-phone { left: calc(50% - var(--pw) / 2); top: 8px; width: var(--pw); padding: 0; border-radius: 28px; background: none; box-shadow: 0 24px 56px rgba(16,12,32,.32); transform-origin: 50% 100%; transition: none; }
+.cover-art--phones .tp-scr { border-radius: 28px; }
+.cover-art--phones .tp-scr img { display: block; width: 100%; height: auto; }
+.cover-art--phones .tp-scr img.cut-dim { margin-top: -8.88%; } /* top-up screens open over a dimmed sheet: its 48px grey strip goes */
+.cover-art--fan.cover-art--phones .fan-c { transform: none; }
+.cover-art--fan.cover-art--phones .fan-l { --fan: translate(calc(-1 * var(--sx)), 80px) scale(.88); }
+.cover-art--fan.cover-art--phones .fan-r { --fan: translate(var(--sx), 80px) scale(.88); }
+.cover-art--fan.cover-art--phones :is(.fan-l, .fan-r) { box-shadow: 0 16px 40px rgba(16,12,32,.24); }
+/* Dark screens on a dark tint: a hairline edge */
+.cover-art--phones-dark .tp-scr::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); pointer-events: none; }
+@media (max-width: 1200px) {
+  html.warm.g4 .container > .hero--cover:has(> .cover-art--phones) { --pw: 200px; --sx: 124px; }
+  html.warm.g4 .container > .hero--cover > .cover-art--phones { height: 440px; }
+}
+@media (max-width: 900px) { html.warm.g4 .container > .hero--cover:has(> .cover-art--phones) > h1 { padding-right: 0; } }

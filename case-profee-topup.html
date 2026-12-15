@@ -18,6 +18,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="js/lang.js?v=e6069843"></script>
 <script src="js/motion.js?v=cdfe3038"></script>
+<script src="js/page-transition.js?v=f19d810b"></script>
+<link rel="expect" href="#cover" blocking="render">
 <link rel="stylesheet" href="css/tokens.css?v=2ec0338a">
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
 <link rel="stylesheet" href="css/buttons.css?v=0055ba6c">
@@ -126,7 +128,7 @@ body {
 <link rel="stylesheet" href="css/swiss.css?v=22223ae7">
 <link rel="stylesheet" href="css/grid.css?v=afde13a0">
 <link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
-<link rel="stylesheet" href="css/warm.css?v=9f796197">
+<link rel="stylesheet" href="css/warm.css?v=5b2ff056">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>
@@ -135,7 +137,8 @@ body {
 
 <!-- HERO -->
 <div class="container">
-  <section class="hero">
+  <section id="cover" class="hero hero--cover hero--bleed" style="--tint:#5E78D0">
+    <div class="cover-bg" aria-hidden="true"></div>
     <p class="hero-eyebrow"><span lang="en" class="t-en">Profee · money transfers · May – Jun 2026</span><span lang="ru" class="t-ru">Profee · денежные переводы · май–июнь 2026</span></p>
     <h1>
       <span lang="en" class="t-en">Top up the wallet without leaving the transfer</span>
@@ -143,7 +146,8 @@ body {
     </h1>
     <p lang="en" class="hero-desc t-en">In Profee, the wallet was the best way to pay for a transfer, with no fee. But you couldn’t top it up without dropping the transfer halfway. I made the first fix quick and not very pretty, just to check the idea, and the answer came a few days after launch</p>
     <p lang="ru" class="hero-desc t-ru">В Profee кошелёк был самым выгодным способом оплатить перевод, без комиссии. Но пополнить его, не бросая перевод на середине, было нельзя. Первую версию я сделала быстрой и не очень красивой, только чтобы проверить идею, и ответ пришёл через несколько дней после запуска</p>
-    <figure class="hero-art"><img src="images/topup/quick.png" alt="A Top up button on the wallet row with Top up your wallet to continue and a Low cost tag" data-alt-ru="Кнопка «Пополнить» в строке кошелька, подпись «Пополните кошелёк, чтобы продолжить» и метка «Выгодно»" width="360" height="780"></figure>
+    <p class="cover-num"><b><span lang="en" class="t-en">≈×1.8</span><span lang="ru" class="t-ru">≈×1,8</span></b><span><span lang="en" class="t-en">share of Android senders topping up, against iOS without the button</span><span lang="ru" class="t-ru">доля пополняющих на&nbsp;Android против iOS без кнопки</span></span></p>
+    <figure class="cover-art cover-art--fan cover-art--phones" aria-hidden="true"><div class="tp-phone fan-l"><div class="tp-scr"><img style="aspect-ratio: auto 540 / 1170;" src="images/covers/topup-flow/amount.webp" alt="" class="cut-dim"></div></div><div class="tp-phone fan-r"><div class="tp-scr"><img style="aspect-ratio: auto 540 / 1170;" src="images/covers/topup-flow/success.webp" alt="" class="cut-dim"></div></div><div class="tp-phone fan-c"><div class="tp-scr"><img style="aspect-ratio: auto 540 / 1170;" src="images/covers/topup-flow/method.webp" alt=""></div></div></figure>
     <dl class="case-brief">
       <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">When the wallet balance was short, people left the transfer, topped up and started again</span><span lang="ru" class="t-ru">Если денег на кошельке не хватало, человек выходил из перевода, пополнял его и начинал заново</span></dd></div>
       <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">A Top up button on the wallet in the payment step: first a quick version to test the idea, then a more visible one</span><span lang="ru" class="t-ru">Кнопка «Пополнить» у кошелька на шаге оплаты: сначала быстрая версия, чтобы проверить идею, потом заметная</span></dd></div>
@@ -327,7 +331,7 @@ body {
     </span>
   </div>
 </footer>
-<script src="js/case.js?v=3589a31a"></script>
+<script src="js/case.js?v=ddcbc077"></script>
 <script src="js/scroll-reveal.js?v=5f20c115" defer></script>
 
 <script src="js/eggs.js?v=443f677a" defer></script>

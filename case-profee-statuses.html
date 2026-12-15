@@ -18,6 +18,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="js/lang.js?v=e6069843"></script>
 <script src="js/motion.js?v=cdfe3038"></script>
+<script src="js/page-transition.js?v=f19d810b"></script>
+<link rel="expect" href="#cover" blocking="render">
 <link rel="stylesheet" href="css/tokens.css?v=2ec0338a">
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
 <link rel="stylesheet" href="css/buttons.css?v=0055ba6c">
@@ -126,7 +128,7 @@ body {
 <link rel="stylesheet" href="css/swiss.css?v=22223ae7">
 <link rel="stylesheet" href="css/grid.css?v=afde13a0">
 <link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
-<link rel="stylesheet" href="css/warm.css?v=9f796197">
+<link rel="stylesheet" href="css/warm.css?v=5b2ff056">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>
@@ -135,7 +137,8 @@ body {
 
 <!-- HERO -->
 <div class="container">
-  <section class="hero">
+  <section id="cover" class="hero hero--cover hero--bleed" style="--tint:#13777A">
+    <div class="cover-bg" aria-hidden="true"></div>
     <p class="hero-eyebrow"><span lang="en" class="t-en">Profee · money transfers · Oct 2025 – Apr 2026</span><span lang="ru" class="t-ru">Profee · денежные переводы · октябрь 2025 — апрель 2026</span></p>
     <h1>
       <span lang="en" class="t-en">Where the transfer is now and what it needs to go through</span>
@@ -143,7 +146,8 @@ body {
     </h1>
     <p lang="en" class="hero-desc t-en">Someone sends a transfer and closes the app. They come back and it’s stuck, waiting for a BLIK code. The old screen didn’t show where it had stopped</p>
     <p lang="ru" class="hero-desc t-ru">Человек отправил перевод и закрыл приложение. Вернулся, а перевод завис, потому что нужно ввести код BLIK. Где он застрял, по старому экрану было не понять</p>
-    <figure class="hero-art"><img src="images/statuses/transfer-flow-3.png" alt="Updates tab with the BLIK code action card" data-alt-ru="Вкладка «Статусы» с карточкой действия для кода BLIK" width="720" height="1628"></figure>
+    <p class="cover-num"><b>~70%</b><span><span lang="en" class="t-en">tap “Continue transfer” within a day</span><span lang="ru" class="t-ru">нажимают «Продолжить перевод» в&nbsp;течение суток</span></span></p>
+    <figure class="cover-art cover-art--fan cover-art--phones" aria-hidden="true"><div class="tp-phone fan-l"><div class="tp-scr"><img style="aspect-ratio: auto 720 / 1560;" src="images/statuses/transfer-flow-1.png" alt=""></div></div><div class="tp-phone fan-r"><div class="tp-scr"><img style="aspect-ratio: auto 720 / 1644;" src="images/statuses/transfer-flow-2.png" alt=""></div></div><div class="tp-phone fan-c"><div class="tp-scr"><img style="aspect-ratio: auto 720 / 1628;" src="images/statuses/transfer-flow-3.png" alt=""></div></div></figure>
     <dl class="case-brief">
       <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">The transfer screen showed only the current status: no history, nothing about what came next</span><span lang="ru" class="t-ru">Экран перевода показывал только текущий статус: ни истории, ни того, что будет дальше</span></dd></div>
       <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">An Updates tab with the full history and the actions a transfer waits for, then a home-screen block that brings people back</span><span lang="ru" class="t-ru">Вкладка «Статусы» со всей историей перевода и действиями, которых он ждёт, а позже блок на главной, который возвращает к переводу</span></dd></div>
@@ -437,7 +441,7 @@ body {
     </span>
   </div>
 </footer>
-<script src="js/case.js?v=3589a31a"></script>
+<script src="js/case.js?v=ddcbc077"></script>
 <script src="js/scroll-reveal.js?v=5f20c115" defer></script>
 
 <script src="js/eggs.js?v=443f677a" defer></script>

@@ -18,6 +18,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="js/lang.js?v=e6069843"></script>
 <script src="js/motion.js?v=cdfe3038"></script>
+<script src="js/page-transition.js?v=f19d810b"></script>
+<link rel="expect" href="#cover" blocking="render">
 <link rel="stylesheet" href="css/tokens.css?v=2ec0338a">
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
 <link rel="stylesheet" href="css/buttons.css?v=0055ba6c">
@@ -288,7 +290,7 @@ body {
 <link rel="stylesheet" href="css/swiss.css?v=22223ae7">
 <link rel="stylesheet" href="css/grid.css?v=afde13a0">
 <link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
-<link rel="stylesheet" href="css/warm.css?v=9f796197">
+<link rel="stylesheet" href="css/warm.css?v=5b2ff056">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>
@@ -297,15 +299,17 @@ body {
 
 <!-- HERO -->
 <div class="container">
-  <section class="hero">
-    <p class="hero-eyebrow"><a class="eyebrow-link" href="profee.html">← Profee</a> · 2025</p>
+  <section id="cover" class="hero hero--cover hero--bleed" style="--tint:#5046E5">
+    <div class="cover-bg" aria-hidden="true"></div>
+    <p class="hero-eyebrow"><span lang="en" class="t-en">Profee · money transfers · 2025</span><span lang="ru" class="t-ru">Profee · денежные переводы · 2025</span></p>
     <h1>
       <span lang="en" class="t-en">Clear ID verification inside the app</span>
       <span lang="ru" class="t-ru">Понятное подтверждение личности в&nbsp;приложении</span>
     </h1>
     <p lang="en" class="hero-desc t-en">Until people verify their ID, Profee only lets them send up to a limit. Many hit it, can’t work out what we want from them and leave. We kept the verification bot as it was and rebuilt everything that leads people to it</p>
     <p lang="ru" class="hero-desc t-ru">Без верификации в Profee деньги можно переводить только в пределах лимита. Человек упирается в лимит, не понимает, чего от него хотят, и уходит. Бота для проверки мы так и оставили, а переделали всё, что к нему ведёт</p>
-    <figure class="hero-art"><img src="images/verif/screen-entry-banner.png" alt="Transfers home with an Extra documents needed card and an Open bot button" data-alt-ru="Главный экран переводов с карточкой «Нужны дополнительные документы» и кнопкой «Открыть бота»" width="360" height="780"></figure>
+    <p class="cover-num"><b>−54%</b><span><span lang="en" class="t-en">verification tickets per 1,000 new users</span><span lang="ru" class="t-ru">обращений о&nbsp;верификации на&nbsp;тысячу новичков</span></span></p>
+    <figure class="cover-art cover-art--sheet cover-art--fan" aria-hidden="true"><div class="vc-sheet fan-l"><img style="aspect-ratio: auto 107 / 101;" src="images/covers/verif-limit-ill.png" alt=""><b><span lang="en" class="t-en">Today’s limit reached</span><span lang="ru" class="t-ru">Лимит на&nbsp;сегодня исчерпан</span></b><p><span lang="en" class="t-en">Verify in the bot to send more</span><span lang="ru" class="t-ru">Подтвердите личность в&nbsp;боте, чтобы отправить больше</span></p><em><span lang="en" class="t-en">Open bot</span><span lang="ru" class="t-ru">Открыть бота</span></em></div><div class="vc-sheet fan-r"><img style="aspect-ratio: auto 156 / 101;" src="images/covers/verif-failed-ill.png" alt=""><b><span lang="en" class="t-en">Verification didn’t go through</span><span lang="ru" class="t-ru">Верификация не&nbsp;прошла</span></b><p><span lang="en" class="t-en">Upload different documents to continue</span><span lang="ru" class="t-ru">Загрузите другие документы, чтобы продолжить</span></p><em><span lang="en" class="t-en">Open bot</span><span lang="ru" class="t-ru">Открыть бота</span></em></div><div class="vc-sheet fan-c"><img style="aspect-ratio: auto 118 / 114;" src="images/covers/verif-finish-ill.png" alt=""><b><span lang="en" class="t-en">Finish verification</span><span lang="ru" class="t-ru">Завершите верификацию</span></b><p><span lang="en" class="t-en">Finish uploading your documents to keep sending money</span><span lang="ru" class="t-ru">Загрузите документы до конца, чтобы и&nbsp;дальше отправлять деньги</span></p><em><span lang="en" class="t-en">Finish</span><span lang="ru" class="t-ru">Завершить</span></em></div></figure>
     <dl class="case-brief">
       <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">Verification turned up in ten places, and each one explained it its own way. The main reminder lived in an email that sent you off to some bot, and people wrote to support that it looked suspicious</span><span lang="ru" class="t-ru">Верификация всплывала в десяти местах, и везде её объясняли по-своему. Главное напоминание вообще жило в письме, откуда надо было перейти в какого-то бота. Люди так и писали в поддержку. Подозрительно</span></dd></div>
       <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">First I worked out where and why people run into verification at all, and put it all on one big map. Then the head of design and I moved verification out of emails and into the app. That became one component in three forms, and it lives in the design system</span><span lang="ru" class="t-ru">Сначала я разобралась, где и почему человек вообще упирается в верификацию, и собрала всё в большую карту. Потом мы с хедом вытащили верификацию из писем в приложение. Так появился один компонент в трёх формах, и он живёт в дизайн-системе</span></dd></div>
@@ -893,7 +897,7 @@ body {
     </span>
   </div>
 </footer>
-<script src="js/case.js?v=3589a31a"></script>
+<script src="js/case.js?v=ddcbc077"></script>
 <script>
   (function () {
     document.querySelectorAll('.mail-card').forEach(function (card) {

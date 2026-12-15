@@ -18,6 +18,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="js/lang.js?v=e6069843"></script>
 <script src="js/motion.js?v=cdfe3038"></script>
+<script src="js/page-transition.js?v=f19d810b"></script>
+<link rel="expect" href="#cover" blocking="render">
 <link rel="stylesheet" href="css/tokens.css?v=2ec0338a">
 <link rel="stylesheet" href="css/scroll-reveal.css?v=11311e85">
 <link rel="stylesheet" href="css/buttons.css?v=0055ba6c">
@@ -135,7 +137,7 @@ html.swiss .web-shots img { box-shadow: none; }
 <link rel="stylesheet" href="css/swiss.css?v=22223ae7">
 <link rel="stylesheet" href="css/grid.css?v=afde13a0">
 <link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
-<link rel="stylesheet" href="css/warm.css?v=9f796197">
+<link rel="stylesheet" href="css/warm.css?v=5b2ff056">
 
 <!-- NAV -->
 <nav class="nav" id="main-nav"></nav>
@@ -144,7 +146,8 @@ html.swiss .web-shots img { box-shadow: none; }
 
 <!-- HERO -->
 <div class="container">
-  <section class="hero">
+  <section id="cover" class="hero hero--cover hero--bleed" style="--tint:#1F8A3A">
+    <div class="cover-bg" aria-hidden="true"></div>
     <p class="hero-eyebrow"><span lang="en" class="t-en">SberSpasibo, Sber bonuses · 2022–2023</span><span lang="ru" class="t-ru">СберСпасибо, бонусы Сбера · 2022–2023</span></p>
     <h1>
       <span lang="en" class="t-en">A bank’s bonus games in one place</span>
@@ -152,7 +155,8 @@ html.swiss .web-shots img { box-shadow: none; }
     </h1>
     <p lang="en" class="hero-desc t-en">Sber gives SberSpasibo bonuses for paying by card, and people spend them with partners and in games. We brought the games into one section and shipped it. A few weeks later the app was removed from the stores</p>
     <p lang="ru" class="hero-desc t-ru">Сбер начисляет бонусы СберСпасибо за оплату картой, а тратят их у партнёров и в играх. Мы собрали игры в один раздел и выкатили его. Через несколько недель приложение удалили из сторов</p>
-    <figure class="hero-art"><img src="images/sber/app-games.png" alt="Games section: bonuses won in games, rewards on offer, game list" data-alt-ru="Раздел «Игры»: выигранные бонусы, доступные награды, список игр" width="651" height="1353"></figure>
+    <p class="cover-num"><b>×3</b><span><span lang="en" class="t-en">bonus spending in Sea Treasures after the redesign</span><span lang="ru" class="t-ru">чаще тратят бонусы в&nbsp;«Морских сокровищах» после редизайна</span></span></p>
+    <figure class="cover-art cover-art--fan cover-art--phones" aria-hidden="true"><div class="tp-phone fan-l"><div class="tp-scr"><img style="aspect-ratio: auto 651 / 1353;" src="images/sber/app-games.png" alt=""></div></div><div class="tp-phone fan-r"><div class="tp-scr"><img style="aspect-ratio: auto 651 / 1760;" src="images/sber/app-game-page.png" alt=""></div></div><div class="tp-phone fan-c"><div class="tp-scr"><img style="aspect-ratio: auto 651 / 1410;" src="images/sber/app-all-games.png" alt=""></div></div></figure>
     <dl class="case-brief">
       <div><dt><span lang="en" class="t-en">Problem</span><span lang="ru" class="t-ru">Задача</span></dt><dd><span lang="en" class="t-en">Tasks, bonuses and progress lived inside each game, so people missed events they didn’t know about</span><span lang="ru" class="t-ru">Задания, бонусы и прогресс жили внутри каждой игры, и люди пропускали события, о которых не знали</span></dd></div>
       <div><dt><span lang="en" class="t-en">What I did</span><span lang="ru" class="t-ru">Что сделала</span></dt><dd><span lang="en" class="t-en">A Games section where tasks give moves and moves are spent in the games. Plus redesigns of Sea Treasures and SberPrimeCity</span><span lang="ru" class="t-ru">Раздел «Игры», где задания дают ходы, а ходы тратятся в играх. И редизайн «Морских сокровищ» и SberPrimeCity</span></dd></div>
@@ -411,7 +415,7 @@ html.swiss .web-shots img { box-shadow: none; }
     </span>
   </div>
 </footer>
-<script src="js/case.js?v=3589a31a"></script>
+<script src="js/case.js?v=ddcbc077"></script>
 <script src="js/scroll-reveal.js?v=5f20c115" defer></script>
 
 <script src="js/eggs.js?v=443f677a" defer></script>

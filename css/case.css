@@ -172,7 +172,7 @@
 .ledger-cell.context { color: var(--text); font-weight: var(--fw-medium); }
 .ledger-cell.cta { color: var(--text); }
 .ledger-cell.cta .arrow { color: var(--accent); }
-@media (max-width: 700px) {
+@media (max-width: 640px) {
   .ledger-row { grid-template-columns: 1fr; gap: var(--space-2); }
   .ledger-row.header { display: none; }
   .ledger-cell.cta::before { content: "→ "; color: var(--accent); }

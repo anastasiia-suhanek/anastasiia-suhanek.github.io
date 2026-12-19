@@ -590,15 +590,6 @@ html.swiss .work-cover img,
 html.swiss .work-card--wide .work-cover img { width: 96px; border-radius: 10px; }
 html.swiss .work-cover img:nth-child(3) { display: none; }
 html.swiss .work-card:hover .work-title { color: var(--accent); }
-@media (max-width: 760px) {
-  html.swiss .work-card,
-  html.swiss .work-card--wide {
-    grid-template-columns: 40px 1fr;
-    grid-template-areas: "num body" ". cover";
-    row-gap: var(--space-5);
-  }
-  html.swiss .work-cover { height: 180px; }
-}
 
 /* Facts, not buttons: chips lose their box and read as a line of metadata */
 /* Each chip carries its separator in a 24px slot to its left; the list clips its own left edge,
@@ -923,20 +914,6 @@ html.swiss .platform-label { border-top: 0; background: none; padding: var(--spa
 html.swiss .clip video { border-radius: 16px; border: 1px solid var(--border); }
 
 /* ── Phone layout ─────────────────────────────────────────────────── */
-@media (max-width: 760px) {
-  /* Work index: the desktop 3-column rule above wins by order, so restate the stack */
-  html.swiss .work-card,
-  html.swiss .work-card--wide {
-    grid-template-columns: 32px 1fr;
-    grid-template-areas: "num body" ". cover";
-    row-gap: var(--space-5);
-    column-gap: var(--space-3);
-    align-items: start;
-  }
-  html.swiss .work-cover,
-  html.swiss .work-card--wide .work-cover { width: 100%; height: 150px; }
-  html.swiss .work-meta { flex-wrap: wrap; row-gap: var(--space-1); }
-}
 @media (max-width: 640px) {
   /* Feature metric: the number sits in the flow instead of floating over the caption */
   html.swiss .hero-metric { min-height: 0; justify-content: flex-start; padding: var(--space-6); }
@@ -1269,11 +1246,7 @@ html.swiss ol.goals li {
   column-gap: var(--num-gap); align-items: baseline; padding-left: 0;
 }
 html.swiss ol.goals li::before { content: counter(goal, decimal-leading-zero); }
-@media (max-width: 760px) {
-  html.swiss .work-card,
-  html.swiss .work-card--wide { grid-template-columns: var(--num-col) 1fr; column-gap: var(--num-gap); }
-}
-@media (max-width: 700px) {
+@media (max-width: 640px) {
   html.swiss .scope-item { grid-template-columns: var(--num-col) 1fr; }
 }
 

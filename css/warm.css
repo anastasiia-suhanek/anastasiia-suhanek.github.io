@@ -503,7 +503,7 @@ html.warm.g4 :is(.lang-toggle .lang-btn, .footer-links a, .ab-more a)::after { c
 /* ━━ Case cards on the home page (2026-12-14): replaced .rb-list, approved in dev/home-preview.html ━━ */
 /* Case cards (2026-12-14, from dev/home-preview.py): video or art on a tint. Every size is a multiple of 4 */
 .vc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-@media (max-width: 960px) { .vc-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1200px) { .vc-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .vc-grid { grid-template-columns: 1fr; } }
 .vc { position: relative; display: block; height: 560px; overflow: hidden; border-radius: 28px; background: #1B1830; color: #fff; text-decoration: none; isolation: isolate; }
 .vc video, .vc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
@@ -613,6 +613,9 @@ html.warm.nav-on-tint:has(.hero--grad) .nav { background: transparent; -webkit-b
 }
 html.warm.g4.nav-on-tint .nav .lang-toggle { color: rgba(255,255,255,.64); }
 html.warm.g4.nav-on-tint .nav .lang-btn.lang-active { color: #fff; }
+/* The open mobile sheet is paper, not tint: its EN / RU keep the regular ink colours */
+html.warm.g4.nav-on-tint .nav .nav-sheet-lang :is(.lang-toggle, .lang-btn) { color: var(--text-dim); }
+html.warm.g4.nav-on-tint .nav .nav-sheet-lang .lang-btn.lang-active { color: var(--text); }
 html.warm.g4 .container > .hero--cover > .cover-num { grid-column: 1 / 3; grid-row: 4; }
 @media (max-width: 900px) { html.warm.g4 .container > .hero--cover > .cover-num { grid-column: 1 / -1; } }
 @media (max-width: 900px) { .cover-num > span { min-width: 0; max-width: none; font-size: 14px; line-height: 20px; } }

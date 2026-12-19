@@ -371,7 +371,7 @@ body {
 @media (max-width: 900px) {
   .about-header { grid-template-columns: minmax(0, 1fr) 240px; gap: var(--space-10); }
 }
-@media (max-width: 720px) {
+@media (max-width: 640px) {
   .about-header { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
   .about-portrait { max-width: 320px; }
   .about-section { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
@@ -581,43 +581,21 @@ html.warm.g4 body .ab-sheet .ab-sheet-cap::first-letter { text-transform: upperc
 html.warm.g4 body .ab-next-stop { margin-top: var(--space-16); font-style: normal; font-weight: var(--fw-semibold); font-size: var(--ts-lead); line-height: var(--lh-lead); }
 </style>
 <link rel="stylesheet" href="css/glass.css?v=4812ed06">
-<link rel="stylesheet" href="css/swiss.css?v=22223ae7">
-<link rel="stylesheet" href="css/grid.css?v=7bc02ae7">
+<link rel="stylesheet" href="css/swiss.css?v=e139591c">
+<link rel="stylesheet" href="css/grid.css?v=b7777fd9">
 <link rel="stylesheet" href="css/motion.css?v=74d6a6cc">
-<link rel="stylesheet" href="css/warm.css?v=600a04a8">
+<link rel="stylesheet" href="css/warm.css?v=6ea09307">
 <style>
 html { overflow-x: clip; }
-/* Variant G (2026-12-15): a poster first screen – facts as thin tags on the left, the cut-out in the middle with a name badge,
-   experience, languages and tools on the right; a giant surname in paper tone behind. Thin lines only, no shadows, sizes ÷4 */
-html.warm.g4 body .pz { position: relative; isolation: isolate; margin: var(--space-8) 0 var(--space-24); }
-.pz p, .pz h1, .pz h2, .pz ul, .pz ol, .pz dl, .pz dd, .pz figure { margin: 0; padding: 0; }
-.pz ul, .pz ol { list-style: none; }
-.pz-bg { position: absolute; z-index: -1; inset: var(--space-16) 0 auto; overflow: hidden; text-align: center; white-space: nowrap; font-family: var(--f-display); font-weight: var(--fw-heavy); font-size: 200px; line-height: 200px; letter-spacing: var(--ls-tighter); color: var(--bg-deep); user-select: none; }
-.pz-grid { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr) minmax(0, 288px); gap: var(--space-8); align-items: start; }
-.pz-t { font-family: var(--f-display); font-weight: var(--fw-heavy); font-size: var(--ts-title) !important; line-height: var(--lh-title) !important; letter-spacing: var(--ls-tighter); color: var(--text); }
-.pz-t em { font-style: normal; color: var(--accent); }
-/* Two fixed lines (her call 2026-12-15): the first may run past the 320 column into the free space above the portrait */
-.pz-t { white-space: nowrap; position: relative; z-index: 2; }
-.pz-tags { margin-top: var(--space-8) !important; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.pz-tag { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--space-8); padding: 0 calc(var(--space-3) - var(--btn-border)); box-sizing: border-box; border: var(--btn-border) solid var(--border-strong); border-radius: var(--btn-radius); background: var(--bg-card); font-size: var(--ts-body); line-height: var(--lh-body); color: var(--text); white-space: nowrap; }
-a.pz-tag { text-decoration: none; }
-a.pz-tag:hover { background: var(--highlight); }
+/* Spread (2026-12-19, her pick of dev/about-b.html, replaces poster G): the Prague photo is the left page and stays put on scroll,
+   on the right a small meta line, the big heading, two lead paragraphs, status and buttons, the facts at the foot as a colophon.
+   Plain text instead of pill tags, no watermark surname. Draft source – dev/about-ab.py */
 /* CV solid, Telegram outline (her call 2026-12-15), LinkedIn a plain underlined link next to it (her call 2026-12-15) */
 /* .pz-link is the one text link on the page: LinkedIn and «Подробнее — в резюме», regular weight (her call 2026-12-15) */
 .pz-acts { margin-top: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-2); }
 .pz-link { position: relative; font-size: var(--ts-body); line-height: var(--lh-body); font-weight: var(--fw-regular); color: var(--text); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .pz-link:hover { color: var(--accent); }
 .pz-link::after { content: ''; position: absolute; inset: -12px -4px; }
-.pz-tag--ok::before { content: ""; flex: none; width: var(--space-2); height: var(--space-2); border-radius: 50%; background: var(--ok); }
-.pz-bio { margin-top: var(--space-6) !important; display: flex; flex-direction: column; gap: var(--space-3); font-size: var(--ts-body); line-height: var(--lh-body); color: var(--text); }
-/* Middle: the portrait in black and white, the badge is the only colour on the screen */
-.pz-fig { position: relative; z-index: 1; align-self: start; margin-inline: calc(-1 * var(--space-8)) !important; }
-/* Whole cut-out, no crop and no fade (her call 2026-12-15): the figure takes the column plus both gaps, so it is as large as the row allows */
-.pz-crop { aspect-ratio: 1159 / 1356; }
-.pz-fig .me { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
-/* Right column: three short blocks with heavy headings */
-.pz-side { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-2); }
-.pz-h { font-family: var(--f-display); font-weight: var(--fw-heavy); font-size: var(--ts-heading) !important; line-height: var(--lh-heading) !important; letter-spacing: var(--ls-display); color: var(--text); margin-bottom: var(--space-3) !important; }
 /* No rules between jobs (her call 2026-12-15: the lines felt heavy) – air does the separating, like «Языки» */
 .pz-jobs { display: grid; gap: var(--space-4); }
 .pz-jobs li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 var(--space-2); padding: 0; border: 0; font-size: var(--ts-body); line-height: var(--lh-body); }
@@ -626,19 +604,43 @@ a.pz-tag:hover { background: var(--highlight); }
 .pz-jobs .r { grid-column: 1 / -1; color: var(--text-mid); }
 .pz-lang { font-size: var(--ts-body); line-height: var(--lh-body); }
 .pz-lang b { font-weight: var(--fw-heavy); }
-.pz-side .pz-tags { margin-top: 0 !important; }
-@media (max-width: 1200px) {
-  .pz-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .pz-fig { grid-row: 1 / span 2; grid-column: 2; align-self: start; margin-inline: 0 !important; }
-  .pz-side { grid-column: 1; }
-  .pz-bg { font-size: 160px; line-height: 160px; }
+.sp-meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); font-size: var(--ts-body); line-height: var(--lh-body); color: var(--text-mid); }
+.sp-meta > span + span::before { content: "·"; margin-right: var(--space-2); color: var(--text-dim); }
+.sp-ok { display: flex; align-items: center; gap: var(--space-2); font-size: var(--ts-body); line-height: var(--lh-body); font-weight: var(--fw-semibold); color: var(--text); }
+.sp-ok::before { content: ""; width: var(--space-2); height: var(--space-2); border-radius: 50%; background: var(--ok); }
+.sp-tools { font-size: var(--ts-body); line-height: var(--lh-body); color: var(--text); }
+/* Gallery: eight equal frames, 4 × 2 (was a big first frame and a wide fourth) */
+html.swiss.g4 .ab-sheet:not([hidden]) { --cols: 4 !important; }
+html.swiss.g4 .ab-sheet > li:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+@media (max-width: 580px) { html.swiss.g4 .ab-sheet:not([hidden]) { --cols: 2 !important; } }
+
+.sp { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-16); align-items: stretch; margin: var(--space-8) 0 var(--space-24); }
+.sp p, .sp h1, .sp h2, .sp ol, .sp figure { margin: 0; padding: 0; }
+.sp ol { list-style: none; }
+/* The photo is the whole left page: as tall as the screen under the nav */
+.sp-photo { position: sticky; top: var(--space-24); height: calc(100svh - 128px); min-height: 560px; max-height: 880px; border-radius: 8px; overflow: hidden; }
+.sp-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.sp-text { display: flex; flex-direction: column; padding-top: var(--space-4); min-height: clamp(560px, calc(100svh - 128px), 880px); }
+.sp-t { margin-top: var(--space-6) !important; font-family: var(--f-display); font-weight: var(--fw-heavy); font-size: 88px; line-height: 88px; letter-spacing: var(--ls-tighter); color: var(--text); }
+.sp-t em { font-style: normal; color: var(--accent); }
+.sp-lead { margin-top: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4); max-width: 560px; font-size: var(--ts-lead); line-height: var(--lh-lead); color: var(--text); }
+.sp .sp-ok { margin-top: var(--space-8); }
+.sp .pz-acts { margin-top: var(--space-4); margin-bottom: var(--space-12); }
+/* Facts at the foot of the page, small, like a magazine colophon */
+.sp-colophon { margin-top: auto; padding-top: var(--space-8); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); border-top: 1px solid var(--text); }
+.sp-col2 { display: flex; flex-direction: column; gap: var(--space-6); }
+.sp-h { margin-bottom: var(--space-3) !important; font-size: var(--ts-caption); line-height: var(--lh-caption); font-weight: var(--fw-semibold); letter-spacing: .08em; text-transform: uppercase; color: var(--text-mid); }
+.sp .pz-jobs { gap: var(--space-3); }
+@media (max-width: 1200px) { .sp-t { font-size: 64px; line-height: 64px; } .sp { gap: var(--space-8); } }
+@media (max-width: 900px) {
+  .sp-text { min-height: 0; }
+  .sp .sp-meta { flex-direction: column; }
+  .sp .sp-meta > span + span::before { content: none; }
+  .sp { grid-template-columns: minmax(0, 1fr); }
+  .sp-photo { position: static; height: auto; min-height: 0; aspect-ratio: 4 / 5; max-height: 560px; }
+  .sp-t { font-size: 48px; line-height: 52px; }
 }
-@media (max-width: 720px) {
-  .pz-grid { grid-template-columns: minmax(0, 1fr); }
-  .pz-fig, .pz-side { grid-row: auto; grid-column: auto; }
-  .pz-fig { max-width: 440px; justify-self: center; margin-inline: 0 !important; }
-  .pz-bg { font-size: 96px; line-height: 96px; inset: var(--space-4) 0 auto; }
-}
+@media (max-width: 580px) { .sp-colophon { grid-template-columns: minmax(0, 1fr); } .sp-t { font-size: 40px; line-height: 44px; } }
 
 /* ── Lower page in the poster voice: heavy headings, number cards, a big closing line ── */
 html.warm.g4 body .about-section > .section-label { font-family: var(--f-display) !important; font-weight: var(--fw-heavy) !important; font-size: var(--ts-heading) !important; line-height: var(--lh-heading) !important; letter-spacing: var(--ls-display) !important; color: var(--text) !important; }
@@ -664,51 +666,32 @@ html.warm.g4 body .contact-row { margin-top: var(--space-24); }
 <div class="about-body">
 <main class="about-left">
 
-  <!-- ── Poster first screen (variant G) ── -->
-  <section class="pz" aria-labelledby="pz-t">
-    <p class="pz-bg" aria-hidden="true"><span lang="en" class="t-en">SUKHANEK</span><span lang="ru" class="t-ru">СУХАНЕК</span></p>
-    <div class="pz-grid">
-      <div class="pz-left">
-        <h1 class="pz-t" id="pz-t"><span lang="en" class="t-en">8 years <em>in love</em><br>with design</span><span lang="ru" class="t-ru">8 лет <em>любви</em><br>к&nbsp;дизайну</span></h1>
-        <ul class="pz-tags">
-          <li class="pz-tag">Senior Product Designer</li>
-          <li class="pz-tag"><span lang="en" class="t-en">iOS&nbsp;· Android&nbsp;· web</span><span lang="ru" class="t-ru">iOS&nbsp;· Android&nbsp;· веб</span></li>
-          <li class="pz-tag"><span lang="en" class="t-en">Prague, permanent residence</span><span lang="ru" class="t-ru">Прага, ПМЖ</span></li>
-          <li class="pz-tag pz-tag--ok"><span lang="en" class="t-en">Available now&nbsp;· remote</span><span lang="ru" class="t-ru">Готова выйти сейчас&nbsp;· удалённо</span></li>
-        </ul>
-        <div class="pz-acts">
+  <!-- ── Spread first screen (2026-12-19) ── -->
+  <section class="sp" aria-labelledby="sp-t">
+    <figure class="sp-photo">
+      <img src="images/about/photo-about-prague.jpg" alt="Anastasiia Sukhanek on a street in Prague with a yellow tram behind" data-alt-ru="Анастасия Суханек на улице в Праге, позади жёлтый трамвай" width="1110" height="1298" fetchpriority="high">
+    </figure>
+    <div class="sp-text">
+      <p class="sp-meta"><span>Senior Product Designer</span><span lang="en" class="t-en">iOS&nbsp;· Android&nbsp;· web</span><span lang="ru" class="t-ru">iOS&nbsp;· Android&nbsp;· веб</span><span lang="en" class="t-en">Prague, permanent residence</span><span lang="ru" class="t-ru">Прага, ПМЖ</span></p>
+      <h1 class="sp-t" id="sp-t"><span lang="en" class="t-en">8 years <em>in love</em><br>with design</span><span lang="ru" class="t-ru">8 лет <em>любви</em><br>к&nbsp;дизайну</span></h1>
+      <div class="sp-lead"><p><span lang="en" class="t-en">At Profee I designed verification, cards, transfer statuses and wallet top-ups in an app for sending money from Europe</span><span lang="ru" class="t-ru">В Profee делала верификацию, карты, статусы переводов и пополнение кошелька в приложении для денежных переводов из Европы</span></p><p><span lang="en" class="t-en">I take tangled things apart and make sure what we planned is what ships. I&nbsp;love fast iterations</span><span lang="ru" class="t-ru">Разбираю запутанное и слежу, чтобы до релиза дошло то, что задумали. Люблю быстрые итерации</span></p></div>
+      <p class="sp-ok"><span lang="en" class="t-en">Available now&nbsp;· remote</span><span lang="ru" class="t-ru">Готова выйти сейчас&nbsp;· удалённо</span></p>
+      <div class="pz-acts">
           <a lang="en" class="wm-btn wm-btn--fill t-en" href="anastasiia-sukhanek-cv.pdf" download>CV · PDF ↓</a>
           <a lang="ru" class="wm-btn wm-btn--fill t-ru" href="anastasiia-sukhanek-cv-ru.pdf" download>Резюме · PDF ↓</a>
           <a class="wm-btn" href="https://t.me/suhastasiia" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
           <a class="pz-link" href="https://www.linkedin.com/in/anastasiiasukhanek/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="pz-bio">
-          <p><span lang="en" class="t-en">At Profee I designed verification, cards, transfer statuses and wallet top-ups in an app for sending money from Europe</span><span lang="ru" class="t-ru">В Profee делала верификацию, карты, статусы переводов и пополнение кошелька в приложении для денежных переводов из Европы</span></p>
-          <p><span lang="en" class="t-en">I take tangled things apart and make sure what we planned is what ships. I&nbsp;love fast iterations</span><span lang="ru" class="t-ru">Разбираю запутанное и слежу, чтобы до релиза дошло то, что задумали. Люблю быстрые итерации</span></p>
-        </div>
-      </div>
-      <figure class="pz-fig">
-        <div class="pz-crop"><img class="me" src="images/about/photo-about-cutout.webp" alt="Anastasiia Sukhanek, portrait" data-alt-ru="Анастасия Суханек, портрет" width="1159" height="1356" fetchpriority="high"></div>
-      </figure>
-      <div class="pz-side">
-        <div>
-          <h2 class="pz-h"><span lang="en" class="t-en">Experience</span><span lang="ru" class="t-ru">Опыт</span></h2>
-          <ol class="pz-jobs">
+      <div class="sp-colophon">
+        <div><h2 class="sp-h"><span lang="en" class="t-en">Experience</span><span lang="ru" class="t-ru">Опыт</span></h2><ol class="pz-jobs">
             <li><b>Profee</b><span class="y">2025–2026</span><span class="r"><span lang="en" class="t-en">Product designer, fintech</span><span lang="ru" class="t-ru">Продуктовый дизайнер, финтех</span></span></li>
             <li><b><span lang="en" class="t-en">Beeline</span><span lang="ru" class="t-ru">Билайн</span></b><span class="y">2023–2025</span><span class="r"><span lang="en" class="t-en">Product designer, telecom</span><span lang="ru" class="t-ru">Продуктовый дизайнер, телеком</span></span></li>
             <li><b><span lang="en" class="t-en">SberSpasibo</span><span lang="ru" class="t-ru">СберСпасибо</span></b><span class="y">2022–2023</span><span class="r"><span lang="en" class="t-en">Lead designer, loyalty</span><span lang="ru" class="t-ru">Ведущий дизайнер, лояльность</span></span></li>
             <li><b>TOY.RU</b><span class="y">2018–2021</span><span class="r"><span lang="en" class="t-en">UX/UI designer, e-commerce</span><span lang="ru" class="t-ru">UX/UI-дизайнер, e-commerce</span></span></li>
-          </ol>
-        </div>
-        <div>
-          <h2 class="pz-h"><span lang="en" class="t-en">Languages</span><span lang="ru" class="t-ru">Языки</span></h2>
-          <p class="pz-lang"><span lang="en" class="t-en"><b>Russian</b> native<br><b>English</b> B2, working</span><span lang="ru" class="t-ru"><b>Русский</b> родной<br><b>English</b> B2, рабочий</span></p>
-        </div>
-        <div>
-          <h2 class="pz-h"><span lang="en" class="t-en">Tools</span><span lang="ru" class="t-ru">Инструменты</span></h2>
-          <ul class="pz-tags">
-            <li class="pz-tag">Figma</li><li class="pz-tag">ProtoPie</li><li class="pz-tag">Amplitude</li><li class="pz-tag">Metabase</li><li class="pz-tag">Jira</li><li class="pz-tag">React</li><li class="pz-tag">Storybook</li><li class="pz-tag">Claude Code</li>
-          </ul>
+          </ol></div>
+        <div class="sp-col2">
+          <div><h2 class="sp-h"><span lang="en" class="t-en">Languages</span><span lang="ru" class="t-ru">Языки</span></h2><p class="pz-lang"><span lang="en" class="t-en"><b>Russian</b> native<br><b>English</b> B2, working</span><span lang="ru" class="t-ru"><b>Русский</b> родной<br><b>English</b> B2, рабочий</span></p></div>
+          <div><h2 class="sp-h"><span lang="en" class="t-en">Tools</span><span lang="ru" class="t-ru">Инструменты</span></h2><p class="sp-tools">Figma, ProtoPie, Amplitude, Metabase, Jira, React, Storybook, Claude Code</p></div>
         </div>
       </div>
     </div>

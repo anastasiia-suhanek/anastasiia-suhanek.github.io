@@ -3,7 +3,7 @@
 <link rel="canonical" href="https://anastasiia-suhanek.github.io/anastasiia-cv.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anastasiia Sukhanek", "alternateName": ["Анастасия Суханек", "Anastasiia Suhanek"], "jobTitle": "Senior Product Designer", "url": "https://anastasiia-suhanek.github.io/", "image": "https://anastasiia-suhanek.github.io/og-image.jpg", "email": "mailto:anastasiia.suhanek@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ"}, "worksFor": {"@type": "Organization", "name": "Profee"}, "knowsLanguage": ["en", "ru"], "knowsAbout": ["Product design", "UX design", "Fintech", "Payments", "KYC verification", "Design systems", "Figma", "React", "Storybook", "UX writing", "Product analytics"], "sameAs": ["https://www.linkedin.com/in/anastasiiasukhanek/", "https://t.me/suhastasiia"]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-en="Anastasiia Sukhanek – CV">Anastasiia Sukhanek – CV</title>
+<title data-ru="Анастасия Суханек — резюме">Anastasiia Sukhanek – CV</title>
 <meta name="description" content="CV of Anastasiia Sukhanek, Senior Product Designer (fintech, payments). Prague · Remote, worldwide. Profee, Beeline, SberSpasibo" data-ru="Резюме Анастасии Суханек, Senior Product Designer в финтехе и платежах. Прага · удалённо, из любой страны. Profee, Билайн, СберСпасибо">
 <meta name="author" content="Anastasiia Sukhanek">
 <meta property="og:type" content="article">
@@ -20,33 +20,13 @@
 <link rel="stylesheet" href="fonts/warm.css?v=dff1e4d2">
 <link rel="stylesheet" href="css/tokens.css?v=2ec0338a">
 <script>
-/* One CV, two languages: opens in the language the visitor chose on the site */
+/* ?lang=en|ru (links from the PDF and messages) wins over the saved language: lang.js reads localStorage */
 (function () {
-  var q = (location.search.match(/[?&]lang=(en|ru)/) || [])[1], saved = null;
-  try { saved = localStorage.getItem('lang'); } catch (e) {}
-  var lang = q || saved || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
-  if (lang !== 'ru') lang = 'en';
-  document.documentElement.lang = lang;
-  // Same modular-grid layout as the site, the only one since the style switcher was removed
-  document.documentElement.classList.add('g4');
-  document.title = lang === 'ru' ? 'Анастасия Суханек — резюме' : 'Anastasiia Sukhanek – CV';
-  // The description meta comes after this script: switch it once the head is parsed, and on every toggle
-  function desc(l) {
-    var d = document.querySelector('meta[name="description"]'); if (!d || !d.hasAttribute('data-ru')) return;
-    if (!d.hasAttribute('data-en')) d.setAttribute('data-en', d.content);
-    d.content = d.getAttribute(l === 'ru' ? 'data-ru' : 'data-en');
-  }
-  document.addEventListener('DOMContentLoaded', function () { desc(document.documentElement.lang); });
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-set-lang]'); if (!b) return;
-    var l = b.getAttribute('data-set-lang');
-    try { localStorage.setItem('lang', l); } catch (err) {}
-    document.documentElement.lang = l;
-    document.title = l === 'ru' ? 'Анастасия Суханек — резюме' : 'Anastasiia Sukhanek – CV';
-    desc(l);
-  });
+  var q = (location.search.match(/[?&]lang=(en|ru)/) || [])[1];
+  if (q) try { localStorage.setItem('lang', q); } catch (e) {}
 })();
 </script>
+<script src="js/lang.js?v=e6069843"></script>
 
 
 <style>
@@ -398,22 +378,59 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
 @media screen and (min-width: 481px) { .print-btn { border: 2px solid var(--text); border-radius: var(--r-lg); padding: var(--space-2) var(--space-4); font-weight: 600; } .print-btn::after { color: inherit; } }
 </style>
 
+<!-- The site's stack, as on about.html, screen only: the PDF is printed from the page's own print rules -->
+<link rel="stylesheet" href="css/buttons.css?v=0055ba6c" media="screen">
+<link rel="stylesheet" href="css/base.css?v=3ed26907" media="screen">
+<link rel="stylesheet" href="css/site.css?v=f71526ff" media="screen">
+<link rel="stylesheet" href="css/glass.css?v=4812ed06" media="screen">
+<link rel="stylesheet" href="css/swiss.css?v=e139591c" media="screen">
+<link rel="stylesheet" href="css/grid.css?v=b7777fd9" media="screen">
+<link rel="stylesheet" href="css/warm.css?v=6ea09307" media="screen">
+<style>
+/* CV on the site (2026-12-20): after the site stack, so it wins without !important wars.
+   Site nav full-bleed, page title on the site's hero step, PDF as the «Thin» L button */
+@media screen {
+  html.g4 body { padding-inline: 0; }
+  html.g4 .doc { padding-inline: var(--space-8); padding-top: var(--page-top) !important; }
+  /* 1136 of text like the nav row: the padding now sits inside .doc */
+  html.g4 .doc { max-width: calc(1136px + 2 * var(--space-8)) !important; }
+  html.warm.g4 .name {
+    font-family: var(--f-display); font-size: var(--ts-hero) !important; line-height: var(--lh-hero) !important;
+    font-weight: var(--fw-heavy); letter-spacing: var(--ls-display); white-space: normal; margin-bottom: var(--space-4);
+  }
+  html.warm.g4 .role-tag { margin-bottom: var(--space-8); color: var(--text-mid); }
+  html.warm.g4 .cv-header { margin-bottom: var(--space-24); }
+  html.warm.g4 .cv-header .contact-block { margin-top: var(--space-16); }
+}
+@media screen and (max-width: 680px) {
+  html.g4 .doc { padding-inline: var(--space-6); }
+  html.warm.g4 .cv-header .contact-block { margin-top: var(--space-8); }
+}
+/* Labels like the site's Warm labels: Onest 600 16/24, sentence case; sidebar text on body 16/24, only the category stays caption */
+@media screen {
+  html.warm.g4 body :is(.sec-label, .outcomes-hd) {
+    font-size: var(--ts-body) !important; line-height: var(--lh-body) !important;
+    font-weight: var(--fw-semibold); letter-spacing: var(--ls-normal) !important; text-transform: none;
+  }
+  html.warm.g4 body :is(.skill-items, .edu-org, .lang-row, .lang-level) { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
+  html.warm.g4 body .edu-detail { font-size: var(--ts-body) !important; line-height: var(--lh-body) !important; }
+}
+@media print { #main-nav, .cv-pdf { display: none !important; } }
+</style>
+
+
+<nav class="nav" id="main-nav"></nav>
+<script src="js/nav.js?v=2f773883"></script>
+
 <div class="doc" data-lang="en" lang="en">
 
-  <!-- Print helper -->
-  <nav class="print-bar" aria-label="CV">
-    <a class="cv-back" href="index.html">Anastasiia Sukhanek</a>
-    <div class="bar-right">
-      <div class="cv-lang"><button type="button" data-set-lang="en" class="is-on">EN</button><button type="button" data-set-lang="ru">RU</button></div>
-      <a class="print-btn" href="anastasiia-sukhanek-cv.pdf" download><span class="pb-word">Download </span>PDF</a>
-    </div>
-  </nav>
 
   <!-- ── HEADER ── -->
   <header class="cv-header">
     <div>
       <h1 class="name">Anastasiia Sukhanek</h1>
       <p class="role-tag">Senior Product Designer</p>
+      <a class="wm-btn cv-pdf" href="anastasiia-sukhanek-cv.pdf" download>Download PDF ↓</a>
     </div>
     <ul class="contact-block">
       <li><a href="https://t.me/suhastasiia" target="_blank" rel="noopener">Telegram @suhastasiia</a></li>
@@ -617,18 +634,12 @@ html:not([lang="ru"]) .doc[data-lang="ru"] { display: none; }
 
 <div class="doc" data-lang="ru" lang="ru">
 
-  <nav class="print-bar" aria-label="CV">
-    <a class="cv-back" href="index.html">Анастасия Сух<span class="acute">а</span>нек</a>
-    <div class="bar-right">
-      <div class="cv-lang"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="ru" class="is-on">RU</button></div>
-      <a class="print-btn" href="anastasiia-sukhanek-cv-ru.pdf" download><span class="pb-word">Скачать </span>PDF</a>
-    </div>
-  </nav>
 
   <header class="cv-header">
     <div>
       <h1 class="name">Анастасия Сух<span class="acute">а</span>нек</h1>
       <p class="role-tag">Senior Product Designer</p>
+      <a class="wm-btn cv-pdf" href="anastasiia-sukhanek-cv-ru.pdf" download>Скачать PDF ↓</a>
     </div>
     <ul class="contact-block">
       <li><a href="https://t.me/suhastasiia" target="_blank" rel="noopener">Telegram @suhastasiia</a></li>

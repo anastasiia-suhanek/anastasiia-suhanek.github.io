@@ -592,10 +592,15 @@ html { overflow-x: clip; }
    Plain text instead of pill tags, no watermark surname. Draft source – dev/about-ab.py */
 /* CV solid, Telegram outline (her call 2026-12-15), LinkedIn a plain underlined link next to it (her call 2026-12-15) */
 /* .pz-link is the one text link on the page: LinkedIn and «Подробнее — в резюме», regular weight (her call 2026-12-15) */
-.pz-acts { margin-top: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-2); }
+.pz-acts { margin-top: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-3); }
 .pz-link { position: relative; font-size: var(--ts-body); line-height: var(--lh-body); font-weight: var(--fw-regular); color: var(--text); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .pz-link:hover { color: var(--accent); }
 .pz-link::after { content: ''; position: absolute; inset: -12px -4px; }
+/* Buttons 12 px apart, as on home and 404. A text link after them sits 16 px away: 12 px gap + 4 px, so it does not stick to the frame */
+.pz-acts .wm-btn + .pz-link { margin-left: var(--space-1); }
+/* ↗ as an icon: Onest has no ↗, the fallback glyph came out smaller and lower than ↓. 12 px = cap height, sits on the baseline, takes the text colour */
+.ico-ne { display: inline-block; width: 12px; height: 12px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 9.5 9.5 2.5M3.5 2.5h6v6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 9.5 9.5 2.5M3.5 2.5h6v6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.wm-btn .ico-ne { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 9.5 9.5 2.5M3.5 2.5h6v6'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 9.5 9.5 2.5M3.5 2.5h6v6'/%3E%3C/svg%3E"); }
 /* No rules between jobs (her call 2026-12-15: the lines felt heavy) – air does the separating, like «Языки» */
 .pz-jobs { display: grid; gap: var(--space-4); }
 .pz-jobs li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 var(--space-2); padding: 0; border: 0; font-size: var(--ts-body); line-height: var(--lh-body); }
@@ -679,8 +684,8 @@ html.warm.g4 body .contact-row { margin-top: var(--space-24); }
       <div class="pz-acts">
           <a lang="en" class="wm-btn wm-btn--fill t-en" href="anastasiia-sukhanek-cv.pdf" download>CV · PDF ↓</a>
           <a lang="ru" class="wm-btn wm-btn--fill t-ru" href="anastasiia-sukhanek-cv-ru.pdf" download>Резюме · PDF ↓</a>
-          <a class="wm-btn" href="https://t.me/suhastasiia" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
-          <a class="pz-link" href="https://www.linkedin.com/in/anastasiiasukhanek/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="wm-btn" href="https://t.me/suhastasiia" target="_blank" rel="noopener"><span>Telegram <span class="ico-ne" aria-hidden="true"></span></span></a>
+          <a class="pz-link" href="https://www.linkedin.com/in/anastasiiasukhanek/" target="_blank" rel="noopener">LinkedIn <span class="ico-ne" aria-hidden="true"></span></a>
         </div>
       <div class="sp-colophon">
         <div><h2 class="sp-h"><span lang="en" class="t-en">Experience</span><span lang="ru" class="t-ru">Опыт</span></h2><ol class="pz-jobs">
